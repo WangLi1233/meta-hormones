@@ -12,6 +12,6 @@ export struct WebComponent {
       .onlineImageAccess(this.config.onlineImageAccess)
       .domStorageAccess(this.config.domStorageAccess)
       .databaseAccess(this.config.databaseAccess)
-      .javaScriptProxy(this.config.javaScriptProxy)
+      .javaScriptProxy(this.config.getJavaScriptProxy())
   }
 }

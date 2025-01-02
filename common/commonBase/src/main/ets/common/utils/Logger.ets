@@ -1,5 +1,7 @@
 import hilog from '@ohos.hilog';
 import { HashMap } from '@kit.ArkTS';
+import { DataUtils } from './DataUtils';
+import { Level } from '@ohos/hypium';
 
 enum LogLevel {
   INFO,
@@ -9,44 +11,50 @@ enum LogLevel {
   FATAL
 }
 
-export default class Logger {
+export class Logger {
   private static HORIZONTAL_LINE = '│';
-  private static DIVIDER = "─────────────────────────────────────────────────────────────────────────────────────────────────────────────────";
-  private static TOP_BORDER = "┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────";
-  private static BOTTOM_BORDER = "└────────────────────────────────────────────────────────────────────────────────────────────────────────────────";
+  private static DIVIDER =
+    "----------------------------------------------------------------------------------------------------------------";
+  private static TOP_BORDER =
+    "┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────";
+  private static BOTTOM_BORDER =
+    "└────────────────────────────────────────────────────────────────────────────────────────────────────────────────";
+
   static info(tag: string, ...content: Object[]) {
-    Logger.preLogContent(LogLevel.INFO, tag, false, content)
+    Logger.preLogContent(LogLevel.INFO, tag, false, ...content)
   }
 
   static debug(tag: string, ...content: Object[]) {
-    Logger.preLogContent(LogLevel.DEBUG, tag, false, content)
+    Logger.preLogContent(LogLevel.DEBUG, tag, false, ...content)
   }
 
   static warn(tag: string, ...content: Object[]) {
-    Logger.preLogContent(LogLevel.WARN, tag, false, content)
+    Logger.preLogContent(LogLevel.WARN, tag, false, ...content)
   }
 
   static error(tag: string, ...content: Object[]) {
-    Logger.preLogContent(LogLevel.ERROR, tag, false, content)
+    Logger.preLogContent(LogLevel.ERROR, tag, false, ...content)
   }
 
   static fatal(tag: string, ...content: Object[]) {
-    Logger.preLogContent(LogLevel.FATAL, tag, false, content)
+    Logger.preLogContent(LogLevel.FATAL, tag, false, ...content)
   }
 
   static infoForce(tag: string, ...content: Object[]) {
-    Logger.preLogContent(LogLevel.INFO, tag, true, content)
+    Logger.preLogContent(LogLevel.INFO, tag, true, ...content)
   }
 
   static errorForce(tag: string, ...content: Object[]) {
-    Logger.preLogContent(LogLevel.ERROR, tag, true, content)
+    Logger.preLogContent(LogLevel.ERROR, tag, true, ...content)
   }
 
 
   /*******************************************************************************/
   public static printLength = 800;
   public static isPrint = true
-  public static baseTag = "testTag_"
+  public static baseTag = "ZenHotel_"
+  public static ignoreCount = 2
+  public static showErrorStack = true
 
   /*******************************************************************************/
 
@@ -54,22 +62,13 @@ export default class Logger {
     if (!forceLog && !Logger.isPrint) {
       return
     }
-    /*    if (content == null || content == undefined) {
-          content=""
-        }
-        if (content == null) {
-          content = "null"
-        }
-        if (content == undefined) {
-          content = "undefined"
-        }*/
     if (Logger.baseTag) {
       tag = Logger.baseTag + tag
     }
-    if(content==undefined||content==null){
-      Logger.logContent(level,tag, Logger.TOP_BORDER)
-      Logger.logContent(level,tag, Logger.DIVIDER+"")
-      Logger.logContent(level,tag, Logger.BOTTOM_BORDER)
+    if (content == undefined || content == null) {
+      Logger.print(level, tag, Logger.TOP_BORDER)
+      Logger.print(level, tag, Logger.HORIZONTAL_LINE + "")
+      Logger.print(level, tag, Logger.BOTTOM_BORDER)
       return
     }
     /*let length = content.length
@@ -79,41 +78,77 @@ export default class Logger {
       Logger.logContent(level,tag, Logger.BOTTOM_BORDER)
       return
     }*/
-    let typeStr=""
-    content.forEach((value)=>{
-      if(value instanceof Map){
-        value.forEach(()=>{
+    let typeStr = ""
 
-        })
-      }else if(value instanceof HashMap){
+    Logger.print(level, tag, Logger.TOP_BORDER)
 
-      }else{
-
+    if (Logger.showErrorStack) {
+      if (level == LogLevel.ERROR) {
+        try {
+          throw new Error();
+        } catch (e) {
+          let stackStr: string[] = e.stack.split("\n")
+          let size = stackStr.length
+          let stackContent: string = ""
+          // let count: number = 0
+          let ignoreCount=Logger.ignoreCount
+          if(ignoreCount>=size){
+            ignoreCount=0
+          }
+          for (let i = ignoreCount; i < size; i++) {
+            let item: string = stackStr[i]
+            if (item.indexOf(".ets") >= 0 || item.indexOf(".ts") >= 0) {
+              // count++
+              if(stackContent){
+                stackContent = item +"\n"+ stackContent
+              }else{
+                stackContent = item
+              }
+            }
+          }
+          Logger.logContent(level, tag, stackContent)
+          Logger.logContent(level, tag, Logger.DIVIDER)
+        }
       }
-      typeStr=typeof value
-      if(typeStr=="string"){
+    }
 
-      }else if(true){
-
+    const length = content.length
+    for (let i = 0; i < length; i++) {
+      const value = content[i]
+      if (value instanceof Map || value instanceof HashMap) {
+        Logger.logContent(level, tag, JSON.stringify(DataUtils.mapToRecord(value)))
+      } else if (typeof value == "string") {
+        Logger.logContent(level, tag, value)
+      } else {
+        try {
+          Logger.logContent(level, tag, JSON.stringify(value))
+        } catch (err) {
+          Logger.logContent(LogLevel.ERROR, tag, JSON.stringify(err))
+        }
       }
-    })
-    /*let split: string[] = content.split("\n")
-    split.forEach((value) => {
-      for (let i = 0; i < length; i += Logger.printLength) {
-        Logger.logContent(level,tag, value.slice(i, i + Math.min(length - i, Logger.printLength)))
+      if (i != length - 1) {
+        Logger.logContent(level, tag, Logger.DIVIDER)
       }
-    })*/
-
+    }
+    Logger.print(level, tag, Logger.BOTTOM_BORDER)
   }
 
-  private static logContent(level: LogLevel,tag: string, content: string) {
+  private static logContent(level: LogLevel, tag: string, content: string) {
     let split: string[] = content.split("\n")
     split.forEach((value) => {
-      Logger.print(level,tag, value)
+      let length = value.length
+      if (length <= Logger.printLength) {
+        Logger.print(level, tag, Logger.HORIZONTAL_LINE + value)
+        return
+      }
+      for (let i = 0; i < length; i += Logger.printLength) {
+        Logger.print(level, tag,
+          Logger.HORIZONTAL_LINE + value.slice(i, i + Math.min(length - i, Logger.printLength)))
+      }
     })
   }
 
-  public static print(level: LogLevel,tag: string, content: string) {
+  public static print(level: LogLevel, tag: string, content: string) {
     if (!level) {
       level = LogLevel.INFO
     }

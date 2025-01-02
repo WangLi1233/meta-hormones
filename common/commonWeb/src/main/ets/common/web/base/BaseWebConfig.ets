@@ -7,8 +7,8 @@ export class BaseWebConfig {
   protected modifier?: BaseWebAttributeModifier
   public controller?: webview.WebviewController;
   public src?: string | Resource;
-  public jsBridge?: BaseJSBridgeObject = new BaseJSBridgeObject()
-  public javaScriptProxy?: JavaScriptProxy = {
+  private jsBridge?: BaseJSBridgeObject = new BaseJSBridgeObject()
+  private javaScriptProxy: JavaScriptProxy = {
     object: this.jsBridge,
     name: this.getBridgeMethodName(),
     methodList: ["bridgeMethod"],
@@ -23,11 +23,32 @@ export class BaseWebConfig {
   constructor(src?: string | Resource, controller?: webview.WebviewController) {
     this.src = src
     this.controller = controller
+    if (this.jsBridge?.jsCallback) {
+      this.jsBridge.jsCallback = (jsMethodName: string, data: Object) => {
+        this.controller?.runJavaScript(jsMethodName + "(" + data + ")")
+      }
+    }
   }
 
   init(src: string | Resource, controller: webview.WebviewController) {
     this.src = src
     this.controller = controller
+  }
+
+  public setJSBridgeObj(jsBridge: BaseJSBridgeObject) {
+    this.jsBridge = jsBridge
+    this.jsBridge.jsCallback = (jsMethodName: string, data: Object) => {
+      this.controller?.runJavaScript(jsMethodName + "(" + data + ")")
+    }
+    this.javaScriptProxy.object = jsBridge
+  }
+
+  public getJavaScriptProxy(): JavaScriptProxy {
+    return this.javaScriptProxy
+  }
+
+  public setJavaScriptProxy(javaScriptProxy: JavaScriptProxy) {
+    this.javaScriptProxy = javaScriptProxy
   }
 
   public setModifier(modifier: BaseWebAttributeModifier) {
@@ -49,6 +70,6 @@ export class BaseWebConfig {
   }
 
   public getBridgeMethodName() {
-    return "jsBridgeMethod"
+    return "jsBridge"
   }
 }

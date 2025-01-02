@@ -1,0 +1,43 @@
+import { Logger, SPUtils, Toast } from "commonbase"
+import { SPKey } from "../constant/Constant"
+import { locationPermissionsArray } from "../utils/Location"
+import { permissionManager } from "../utils/PermissionManager"
+
+export const TAG = "IndexViewModel"
+
+export class IndexViewModel {
+  private locationState: boolean = false
+
+  locationStateManage() {
+    try {
+      this.locationState = permissionManager.checkPermissions(locationPermissionsArray)
+      let locationStorage = SPUtils.getBoolean(SPKey.PERMISSION_REQUEST_STATUS, false)
+      if (!this.locationState) {
+        if (!locationStorage) {
+          AlertDialog.show({
+            title: '开启权限',
+            message: '位置权限已关闭，请允许我们访问您的位置信息，否则将无法使用部分功能。',
+            primaryButton: {
+              value: '打开设置页',
+              action: () => {
+                permissionManager.openPermissionSettingPage()
+              }
+            },
+            secondaryButton: {
+              value: '取消',
+              action: () => {
+                SPUtils.putBoolean(SPKey.PERMISSION_REQUEST_STATUS, true)
+                Toast.show('由于您拒绝了定位请求我们无法为您提供基于位置的服务，请在设置中重新考虑。')
+              }
+            },
+            cancel: () => {
+              SPUtils.putBoolean(SPKey.PERMISSION_REQUEST_STATUS, true)
+            }
+          })
+        }
+      }
+    } catch (err) {
+      Logger.error(TAG, 'locationStateManage异常错误')
+    }
+  }
+}
