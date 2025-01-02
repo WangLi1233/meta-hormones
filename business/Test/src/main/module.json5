@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "Test",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "tablet"
+    ]
+  }
+}

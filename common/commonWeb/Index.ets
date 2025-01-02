@@ -1,0 +1,9 @@
+export { BaseJSBridgeObject } from "./src/main/ets/common/web/base/BaseJSBridgeObject"
+
+export { BaseWebAttributeModifier } from "./src/main/ets/common/web/base/BaseWebAttributeModifier"
+
+export { WebComponent } from "./src/main/ets/common/web/WebComponent"
+
+export { BaseWebConfig } from "./src/main/ets/common/web/base/BaseWebConfig"
+
+export { WebConfig } from "./src/main/ets/common/web/WebConfig"

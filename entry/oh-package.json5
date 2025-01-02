@@ -1,0 +1,15 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Please describe the basic information.",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "library": "file:../lib/library.har",
+    "the_http": "file:../lib/the_http.har",
+    "commonweb": "file:../common/commonWeb",
+    "commonbase": "file:../common/commonBase"
+  }
+}
+

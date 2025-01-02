@@ -1,0 +1,11 @@
+{
+  "module": {
+    "name": "commonBase",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "phone",
+      "tablet"
+    ]
+  }
+}

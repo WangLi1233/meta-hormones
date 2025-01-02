@@ -1,0 +1,15 @@
+/node_modules
+/oh_modules
+/.idea
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+/.appanalyzer
+oh-package-lock.json5
+ts/temp
+_app
+_hap

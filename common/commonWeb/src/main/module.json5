@@ -1,0 +1,11 @@
+{
+  "module": {
+    "name": "commonWeb",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "phone",
+      "tablet"
+    ]
+  }
+}
