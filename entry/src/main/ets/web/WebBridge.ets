@@ -2,10 +2,12 @@ import { BaseJSBridgeObject } from "commonweb/src/main/ets/common/web/base/BaseJ
 import { hilog } from "@kit.PerformanceAnalysisKit";
 import { webview } from "@kit.ArkWeb";
 import { Logger } from "commonbase/src/main/ets/common/utils/Logger";
+import { WebBridgeListener, WebBridgeType } from "./listener/WebBridgeListener";
 
 const TAG = "jsBridge"
 
 export class WebBridge extends BaseJSBridgeObject {
+  listener?:WebBridgeListener
   controller?: webview.WebviewController
 
   constructor(controller?: webview.WebviewController) {
@@ -42,9 +44,16 @@ export class WebBridge extends BaseJSBridgeObject {
       webview.WebCookieManager.configCookieSync(url, value, incognito);
       callback.onSuccess({})
     })
+    this.addMethod("showNetworkError", (data: Record<string, Object>, callback) => {
+      this.listener?.callback(WebBridgeType.showNetwork,"")
+      return callback.onSuccess({})
+    })
   }
 
   public log(...data: Object[]): void {
     Logger.info(TAG, ...data)
+  }
+  public setListener(listener:WebBridgeListener){
+    this.listener=this.listener
   }
 }

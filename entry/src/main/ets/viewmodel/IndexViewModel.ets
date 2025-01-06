@@ -4,8 +4,10 @@ import { locationPermissionsArray } from "../utils/Location"
 import { permissionManager } from "../utils/PermissionManager"
 
 export const TAG = "IndexViewModel"
-
+@ObservedV2
 export class IndexViewModel {
+  @Trace errorRetryCount=3
+  @Trace errorReceiveState=false
   private locationState: boolean = false
 
   locationStateManage() {
