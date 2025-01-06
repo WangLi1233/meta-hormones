@@ -54,6 +54,6 @@ export class WebBridge extends BaseJSBridgeObject {
     Logger.info(TAG, ...data)
   }
   public setListener(listener:WebBridgeListener){
-    this.listener=this.listener
+    this.listener=listener
   }
 }
