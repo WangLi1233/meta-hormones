@@ -1,0 +1,36 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html>
+<meta charset="utf-8">
+<body>
+<button type="button" onclick="bridge()" style="width:200px;height:200px;"  >Click Me!同步方法</button>
+<button type="button" onclick="htmlTest()" style="width:200px;height:200px;">Click Me!异步方法</button>
+<p id="demo"></p>
+<p id="webDemo"></p>
+</body>
+<script type="text/javascript">
+
+    function bridge() {
+      window.jsBridge.jsBridgeMethod({
+          "appMethodName": "showNetworkError",
+          "bridgeData": {},
+          "jsMethodName": "showNetworkErrorCb",
+          "bridgeFlagData": {},
+          "bridgeFlagData": {},
+          "bridgeCode": "",
+        })
+    }
+
+    function htmlTest() {
+      window.jsBridge.asyncJsBridgeMethod({
+          "appMethodName": "showNetworkError",
+          "bridgeData": {},
+          "jsMethodName": "showNetworkErrorCb",
+          "bridgeFlagData": {},
+          "bridgeFlagData": {},
+          "bridgeCode": "",
+        })
+    }
+
+</script>
+</html>

@@ -28,7 +28,8 @@ asyncBridgeMethod
 bridgeCode
 bridgeData
 appMethodName
-jsMethodName
+jsBridgeMethod
+asyncJsBridgeMethod
 bridgeFlagData
 noFastClick
 clickInterval

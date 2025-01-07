@@ -11,8 +11,8 @@ export class BaseWebConfig {
   private javaScriptProxy: JavaScriptProxy = {
     object: this.jsBridge,
     name: this.getBridgeMethodName(),
-    methodList: ["bridgeMethod"],
-    asyncMethodList: ["asyncBridgeMethod"],
+    methodList: ["jsBridgeMethod"],
+    asyncMethodList: ["asyncJsBridgeMethod"],
     controller: this.controller,
   } as JavaScriptProxy
   javaScriptAccess: boolean = true
@@ -23,6 +23,9 @@ export class BaseWebConfig {
   constructor(src?: string | Resource, controller?: webview.WebviewController) {
     this.src = src
     this.controller = controller
+    if(this.javaScriptProxy&&controller){
+      this.javaScriptProxy.controller=controller
+    }
     if (this.jsBridge?.jsCallback) {
       this.jsBridge.jsCallback = (jsMethodName: string, data: Object) => {
         this.controller?.runJavaScript(jsMethodName + "(" + data + ")")
@@ -33,6 +36,9 @@ export class BaseWebConfig {
   init(src: string | Resource, controller: webview.WebviewController) {
     this.src = src
     this.controller = controller
+    if(this.javaScriptProxy){
+      this.javaScriptProxy.controller=this.controller
+    }
   }
 
   public setJSBridgeObj(jsBridge: BaseJSBridgeObject) {

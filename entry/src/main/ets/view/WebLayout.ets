@@ -13,7 +13,8 @@ export struct WebLayout {
   @Param listener: Lifecycle = new Lifecycle()
   webBridge: WebBridge = new WebBridge()
   isControllerAttached: boolean = false
-  url: string = "https://www.zenhotels.com/?sid=4bb7a1a4-e4bd-4bf4-a329-d07d05b8a85f"
+  url: Resource = $rawfile("index.html")
+  // url: string = "https://www.zenhotels.com/?sid=4bb7a1a4-e4bd-4bf4-a329-d07d05b8a85f"
   @Local viewModel: IndexViewModel = new IndexViewModel()
   @Param customUserAgent: string =
     'Mozilla/5.0 (Linux; Android 11; SF5_HW_S3 Build/RQ3A.211001.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/83.0.4103.120 Safari/537.36';
@@ -70,6 +71,9 @@ export struct WebLayout {
             event.geolocation.invoke(event.origin, true, true)
             this.viewModel.locationStateManage()
           })
+          .onPageEnd(()=>{
+            Logger.info(TAG,"onPageEnd")
+          })
           .onGeolocationHide(() => {
             Toast.show('用户未同意获取地理位置信息！')
             // LogUtil.w(this.Tag, 'onGeolocationHide', '获取地理位置弹窗被取消')
@@ -114,7 +118,7 @@ export struct WebLayout {
       let result = this.config.controller?.accessBackward()
       if (result) {
         if (this.isControllerAttached) {
-          if (this.url === this.getController()?.getUrl()) {
+          if (typeof this.url=="string"&&this.url === this.getController()?.getUrl()) {
             this.getController()?.clearHistory()
             return true
           }
