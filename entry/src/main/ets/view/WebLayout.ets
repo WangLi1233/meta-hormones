@@ -3,110 +3,133 @@ import { BaseWebConfig } from 'commonweb';
 import { WebBridge } from '../web/WebBridge';
 import { IndexViewModel } from '../viewmodel/IndexViewModel';
 import { Logger, Toast } from 'commonbase';
-import { HashMap } from '@kit.ArkTS';
 import { Lifecycle } from '../utils/Lifecycle';
 import { WebBridgeType } from '../web/listener/WebBridgeListener';
 import { networkErrJudge } from '../web/constant/WebConstant';
-const TAG="WebLayout"
+import { WebState } from '../web/constant/WebState';
+
+const TAG = "WebLayout"
+
 @ComponentV2
 export struct WebLayout {
   @Param listener: Lifecycle = new Lifecycle()
-  webBridge: WebBridge = new WebBridge()
-  isControllerAttached: boolean = false
-  url: Resource = $rawfile("index.html")
-  // url: string = "https://www.zenhotels.com/?sid=4bb7a1a4-e4bd-4bf4-a329-d07d05b8a85f"
+  @Param webBridge: WebBridge = new WebBridge()
   @Local viewModel: IndexViewModel = new IndexViewModel()
   @Param customUserAgent: string =
     'Mozilla/5.0 (Linux; Android 11; SF5_HW_S3 Build/RQ3A.211001.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/83.0.4103.120 Safari/537.36';
   @Param config: BaseWebConfig = new BaseWebConfig()
-  controller:webview.WebviewController=new webview.WebviewController()
-
   // @Param scriptsStart: Array<ScriptItem> = [{ script: "", scriptRules: ["*"] }];
   // @Param scriptsEnd: Array<ScriptItem> = [{ script: "", scriptRules: ["*"] }];
+
+  isControllerAttached: boolean = false
 
   aboutToAppear() {
     this.webBridge.setListener({
       callback: (type: WebBridgeType, data: Object): void => {
         if (type === WebBridgeType.showNetwork) {
-          this.viewModel.errorReceiveState=true
+          this.viewModel.webState = WebState.networkError
         }
       }
     })
-    this.config.init(this.url, this.controller)
-    this.config.getAttribute().width("100%").layoutWeight(1)
-    this.config.setJSBridgeObj(this.webBridge)
-
     this.listener.addListener(() => {
       return this.onBackPress()
     })
   }
 
   build() {
-    Column() {
-      Text("zenhotels").height(50)
-        .fontColor('#FF000000')
-        .fontSize(18)
-        .fontFamily('HarmonyOS Sans SC-Bold')
-        .fontWeight(500).padding({top:6})
-      Stack(){
-        Web({ src: this.config.src, controller: this.config.controller })
-          .zoomAccess(false)
-          .metaViewport(true)
-          .onlineImageAccess(true)
-          .javaScriptAccess(true)
-          .domStorageAccess(true)
-          .databaseAccess(true)
-          .horizontalScrollBarAccess(false)
-          .verticalScrollBarAccess(false)
-          .geolocationAccess(true)
-          .multiWindowAccess(false)
-          .allowWindowOpenMethod(false)
-          .mixedMode(MixedMode.All)
-          .darkMode(WebDarkMode.Auto)//开启网页深色模式
-            // .javaScriptOnDocumentEnd(this.scriptsEnd)
-            // .javaScriptOnDocumentStart(this.scriptsStart)
-          .attributeModifier(this.config.getObservedModifier())
-          .javaScriptProxy(this.config.getJavaScriptProxy())
-          .onGeolocationShow((event: OnGeolocationShowEvent) => {
-            event.geolocation.invoke(event.origin, true, true)
-            this.viewModel.locationStateManage()
-          })
-          .onPageEnd(()=>{
-            Logger.info(TAG,"onPageEnd")
-          })
-          .onGeolocationHide(() => {
-            Toast.show('用户未同意获取地理位置信息！')
-            // LogUtil.w(this.Tag, 'onGeolocationHide', '获取地理位置弹窗被取消')
-          })
-          .onControllerAttached(() => {
-            this.isControllerAttached = true
-            try {
-              webview.WebCookieManager.putAcceptCookieEnabled(true)
-              webview.WebCookieManager.putAcceptThirdPartyCookieEnabled(true)
-            } catch (err) {
-            }
-            this.getController()?.enableAdsBlock(true) //暂时先开启
-            this.getController()?.enableSafeBrowsing(true)
-            this.getController()?.setCustomUserAgent(this.customUserAgent)
+    RelativeContainer() {
+      Web({ src: this.config.src, controller: this.config.controller })
+        .zoomAccess(false)
+        .metaViewport(true)
+        .onlineImageAccess(true)
+        .javaScriptAccess(true)
+        .domStorageAccess(true)
+        .databaseAccess(true)
+        .horizontalScrollBarAccess(false)
+        .verticalScrollBarAccess(false)
+        .geolocationAccess(true)
+        .multiWindowAccess(false)
+        .allowWindowOpenMethod(false)
+        .mixedMode(MixedMode.All)
+        .darkMode(WebDarkMode.Auto)//开启网页深色模式
+          // .javaScriptOnDocumentEnd(this.scriptsEnd)
+          // .javaScriptOnDocumentStart(this.scriptsStart)
+        .attributeModifier(this.config.getObservedModifier())
+        .javaScriptProxy(this.config.getJavaScriptProxy())
+        .onGeolocationShow((event: OnGeolocationShowEvent) => {
+          event.geolocation.invoke(event.origin, true, true)
+          this.viewModel.locationStateManage()
+        })
+        .onPageBegin((event) => {
+          this.viewModel.setLoadingProgress(0,true)
+          Logger.info(TAG, "onPageBegin", event)
+        })
+        .onProgressChange((event) => {
+          this.viewModel.setLoadingProgress(event.newProgress)
+          Logger.info(TAG, "onProgressChange", event.newProgress)
+        })
+        .onPageEnd(() => {
+          if (this.viewModel.webState != WebState.networkError) {
+            this.viewModel.webState = WebState.loadComplete
+          }
+          Logger.info(TAG, "onPageEnd")
+        })
+        .onGeolocationHide(() => {
+          Toast.show('用户未同意获取地理位置信息！')
+          // LogUtil.w(this.Tag, 'onGeolocationHide', '获取地理位置弹窗被取消')
+        })
+        .onControllerAttached(() => {
+          this.isControllerAttached = true
+          try {
+            webview.WebCookieManager.putAcceptCookieEnabled(true)
+            webview.WebCookieManager.putAcceptThirdPartyCookieEnabled(true)
+          } catch (err) {
+          }
+          this.getController()?.enableAdsBlock(true) //暂时先开启
+          this.getController()?.enableSafeBrowsing(true)
+          this.getController()?.setCustomUserAgent(this.customUserAgent)
 
-          })
-          .onErrorReceive((event)=>{
-            if (event) {
-              this.viewModel.errorReceiveState = networkErrJudge(event.error.getErrorInfo())
-              if (this.viewModel.errorReceiveState /*&& this.errorRetryCount >= maxErrorRetries*/) {
-                // this.handleLoadTimeout()
-              }
-              Logger.info(TAG,"onErrorReceive",event)
+        })
+        .onErrorReceive((event) => {
+          if (event) {
+            Logger.info(TAG, 'getErrorInfo:' + event.error.getErrorInfo());
+            Logger.info(TAG, 'getErrorCode:' + event.error.getErrorCode());
+            Logger.info(TAG, 'url:' + event.request.getRequestUrl());
+            Logger.info(TAG, 'isMainFrame:' + event.request.isMainFrame());
+            Logger.info(TAG, 'isRedirect:' + event.request.isRedirect());
+          }
+          if (event) {
+            let result = networkErrJudge(event.error.getErrorInfo())
+            if (result/*&& this.errorRetryCount >= maxErrorRetries*/) {
+              this.viewModel.webState = WebState.networkError
+              // this.handleLoadTimeout()
             }
+            Logger.info(TAG, "onErrorReceive", event)
+          }
+        })
+        .layoutWeight(1)
+      if (this.viewModel.showProgressBar&&this.viewModel.webState!=WebState.networkError) {
+        Progress({ value: this.viewModel.loadProgress, total: 100, type: ProgressType.Linear })
+          .width("100%")
+          .height(2)
+          .color('#F66F6B')
+          .backgroundColor("#00ffffff")
+          .alignRules({
+            top: { anchor: "__container__", align: VerticalAlign.Top },
+            left: { anchor: "__container__", align: HorizontalAlign.Start }
           })
-          .layoutWeight(1)
-        if(this.viewModel.errorReceiveState){
-          this.networkLoadFailed()
-        }
-      }.layoutWeight(1)
-    }
-    .height('100%')
-    .width('100%')
+          .onDisAppear(() => {
+            this.viewModel.setLoadingProgress(0,false)
+          })
+      }
+
+
+      if (this.viewModel.webState == WebState.networkError) {
+        this.networkLoadFailed()
+      } else if (this.viewModel.webState == WebState.loading) {
+        this.loadingView()
+      }
+    }.layoutWeight(1)
   }
 
   getController(): webview.WebviewController | undefined {
@@ -118,7 +141,7 @@ export struct WebLayout {
       let result = this.config.controller?.accessBackward()
       if (result) {
         if (this.isControllerAttached) {
-          if (typeof this.url=="string"&&this.url === this.getController()?.getUrl()) {
+          if (typeof this.config.src == "string" && this.config.src === this.getController()?.getUrl()) {
             this.getController()?.clearHistory()
             return true
           }
@@ -134,8 +157,16 @@ export struct WebLayout {
   }
 
   @Builder
+  loadingView() {
+    LoadingProgress().width(50).height(50).alignRules({
+      middle: { anchor: "__container__", align: HorizontalAlign.Center },
+      center: { anchor: "__container__", align: VerticalAlign.Center }
+    })
+  }
+
+  @Builder
   networkLoadFailed() {
-    Column() {
+    Stack() {
       Column({ space: 10 }) {
         Image($r("app.media.icon_app_failed_network"))
           .width(78)
@@ -151,14 +182,15 @@ export struct WebLayout {
       .justifyContent(FlexAlign.Center)
       .alignItems(HorizontalAlign.Center)
       .onClick((event) => {
-        this.controller.refresh()
-        this.viewModel.errorReceiveState = false
+        this.config?.controller?.refresh()
+        this.viewModel.webState = WebState.loading
       });
-    }
+    }.alignContent(Alignment.Center)
     .width('100%')
-    .height('100%')
-    .justifyContent(FlexAlign.Center)
-    .alignItems(HorizontalAlign.Center)
+    .height('100%').alignRules({
+      middle: { anchor: "__container__", align: HorizontalAlign.Center },
+      center: { anchor: "__container__", align: VerticalAlign.Center }
+    })
     .backgroundColor("#FFFFFFFF")
   }
 }

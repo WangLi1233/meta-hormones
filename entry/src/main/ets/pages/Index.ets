@@ -1,20 +1,91 @@
+import { NoFastClick, WindowUtils } from 'commonbase';
 import { Lifecycle } from '../utils/Lifecycle';
 import { WebLayout } from '../view/WebLayout';
+import { webview } from '@kit.ArkWeb';
+import { BaseWebConfig } from 'commonweb';
+import { WebBridge } from '../web/WebBridge';
+import { AppConfig } from '../AppConfig';
 
 @Entry
 @ComponentV2
 struct Index {
   @Local listener: Lifecycle = new Lifecycle()
+  @Local statusHeight: number=0
+  controller: webview.WebviewController = new webview.WebviewController()
+  config: BaseWebConfig = new BaseWebConfig()
+  webBridge: WebBridge = new WebBridge()
+  url: string | Resource = AppConfig.webUrl
+
+  aboutToAppear(): void {
+    this.statusHeight=WindowUtils.getEntryWindow().getStatusHeight()
+    this.config.init(this.url, this.controller)
+    this.config.getAttribute().width("100%").layoutWeight(1)
+    this.config.setJSBridgeObj(this.webBridge)
+  }
 
   build() {
-    Stack() {
-      WebLayout({ listener: this.listener }).width("100%").height("100%")
+    Column() {
+      this.WebTitle()
+      WebLayout({ listener: this.listener, config: this.config }).width("100%").layoutWeight(1)
     }
+    .padding({top:px2vp(this.statusHeight)})
     .height('100%')
     .width('100%')
   }
 
   onBackPress(): boolean | void {
     return this.listener.onBackPress()
+  }
+
+  @Builder
+  WebTitle() {
+    RelativeContainer() {
+      Image($r('app.media.icon_app_web_home'))
+        .id("home")
+        .width(20)
+        .height(20)
+        .onClick(NoFastClick(() => {
+          this.controller.loadUrl(this.url)
+        }))
+        .responseRegion({
+          x: '-50%',
+          y: '-50%',
+          width: '150%',
+          height: '150%'
+        })
+        .alignRules({
+          left: { anchor: "__container__", align: HorizontalAlign.Start },
+          center: { anchor: "__container__", align: VerticalAlign.Center },
+        })
+        .margin({ left: 18 })
+      Image($r('app.media.icon_app_web_refresh'))
+        .id("refresh")
+        .width(20)
+        .height(20)
+        .onClick(NoFastClick(() => {
+          this.controller.refresh()
+        }))
+        .margin({ left: 18 })
+        .responseRegion({
+          x: '-50%',
+          y: '-50%',
+          width: '150%',
+          height: '150%'
+        })
+        .alignRules({
+          left: { anchor: "home", align: HorizontalAlign.End },
+          center: { anchor: "__container__", align: VerticalAlign.Center },
+        })
+      Text("zenhotels")
+        .id("title")
+        .fontColor('#FF000000')
+        .fontSize(20)
+        .fontFamily('HarmonyOS Sans SC-Bold')
+        .fontWeight(500)
+        .alignRules({
+          middle: { anchor: "__container__", align: HorizontalAlign.Center },
+          center: { anchor: "__container__", align: VerticalAlign.Center },
+        })
+    }.height(53)
   }
 }

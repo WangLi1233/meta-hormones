@@ -11,3 +11,5 @@ export { StringUtils } from './src/main/ets/common/utils/StringUtils'
 export { Timer } from './src/main/ets/common/utils/Timer'
 
 export { Toast } from './src/main/ets/common/utils/Toast'
+
+export { WindowUtils, WindowType } from './src/main/ets/common/utils/WindowUtils'

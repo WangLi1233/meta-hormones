@@ -2,16 +2,17 @@ import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 import { AppInit } from '../AppInit';
-import { Logger } from 'commonbase/src/main/ets/common/utils/Logger';
 import { webview } from '@kit.ArkWeb';
+import { WindowUtils } from 'commonbase';
+import { AppConfig } from '../AppConfig';
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
     AppInit.init(this.context)
     webview.WebviewController.initializeWebEngine()
-    const url: string = "https://www.zenhotels.com/?sid=4bb7a1a4-e4bd-4bf4-a329-d07d05b8a85f"
-    webview.WebviewController.prepareForPageLoad(url,true,2)
+    const url: string = AppConfig.webUrl
+    webview.WebviewController.prepareForPageLoad(url, true, 2)
   }
 
   onDestroy(): void {
@@ -21,7 +22,10 @@ export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage): void {
     // Main window is created, set main page for this ability
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
-
+    windowStage.getMainWindow().then((res) => {
+      WindowUtils.getEntryWindow().setWindowAvoidArea(res)
+      res.setWindowLayoutFullScreen(true)
+    })
     windowStage.loadContent('pages/Index', (err) => {
       if (err.code) {
         hilog.error(0x0000, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err) ?? '');

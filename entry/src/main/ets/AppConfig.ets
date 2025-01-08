@@ -16,4 +16,6 @@ export class AppConfig {
   // static readonly isPrint = BuildProfile.isLog;
   static readonly icpNumber = "";
   /************************************url配置****************************************/
+
+  static readonly webUrl="https://www.zenhotels.com/?sid=4bb7a1a4-e4bd-4bf4-a329-d07d05b8a85f"
 }
