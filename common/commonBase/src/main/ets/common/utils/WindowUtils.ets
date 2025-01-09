@@ -11,7 +11,6 @@ export class WindowUtils {
     new Map<string, (isBackground: boolean, canSee: boolean) => void>()
   private isBackground_: boolean = false
   private isTaskManager_: boolean = false
-  private isRegister = false
   private navigationIndicatorHeight = 0
   private statusHeight = 0
 
@@ -69,10 +68,7 @@ export class WindowUtils {
   }
 
   register(w: window.WindowStage) {
-    if (this.isRegister) {
-      return
-    }
-    this.isRegister = true
+    this.off(w)
     w.on("windowStageEvent", (data: window.WindowStageEventType) => {
       if (data == window.WindowStageEventType.SHOWN || data == window.WindowStageEventType.RESUMED) {
         if (this.isBackground_) {
@@ -94,9 +90,7 @@ export class WindowUtils {
     })
   }
 
-  unRegister(window?: window.WindowStage) {
-    this.isRegister = false
-    //此时窗口可能销毁了，可以不用移除监听
-    // window?.off("windowStageEvent")
+  private off(w: window.WindowStage) {
+    w.off("windowStageEvent")
   }
 }
