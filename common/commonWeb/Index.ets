@@ -7,3 +7,4 @@ export { WebComponent } from "./src/main/ets/common/web/WebComponent"
 export { BaseWebConfig } from "./src/main/ets/common/web/base/BaseWebConfig"
 
 export { WebConfig } from "./src/main/ets/common/web/WebConfig"
+export { WebDownloadHelper } from "./src/main/ets/common/web/download/WebDownloadHelper"
