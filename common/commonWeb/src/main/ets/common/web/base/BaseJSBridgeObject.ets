@@ -1,5 +1,6 @@
 import { JSON } from '@kit.ArkTS'
 import { JSBridgeCallback } from '../callback/JSBridgeCallback'
+import { WebBridgeListener } from '../callback/WebBridgeListener'
 import { BaseBridgeData, JSBridgeCode } from './BaseBridgeData'
 
 type JSMethodParam = (data: Record<string, Object>, callback: JSBridgeCallback) => void | BaseBridgeData
@@ -9,6 +10,11 @@ export class BaseJSBridgeObject {
   private methodList: Record<string, JSMethodParam> = {}
   public jsCallback?: JsCallback
   private methodClick?: Record<string, number>
+  public listener?: WebBridgeListener
+
+  public setListener(listener: WebBridgeListener) {
+    this.listener = listener
+  }
 
   public onDetroy() {
     this.methodList = {}
@@ -32,7 +38,7 @@ export class BaseJSBridgeObject {
       if (typeof data === "string") {
         let paramData = JSON.parse(data) as Record<string, Object>
         return this.bridgeMethod(paramData, false)
-      }else{
+      } else {
         return this.bridgeMethod(data, false)
       }
     } catch (err) {
@@ -45,7 +51,7 @@ export class BaseJSBridgeObject {
       if (typeof data === "string") {
         let paramData = JSON.parse(data) as Record<string, Object>
         this.bridgeMethod(paramData, true)
-      }else{
+      } else {
         this.bridgeMethod(data, true)
       }
     } catch (err) {
@@ -67,7 +73,7 @@ export class BaseJSBridgeObject {
    * @returns
    */
   public bridgeMethod(data: Record<string, Object>, isAsync: boolean): void | BaseBridgeData {
-    this.log("isAsync:" + isAsync+ " js to app", data)
+    this.log("isAsync:" + isAsync + " js to app", data)
     // const bridgeCode = data["bridgeCode"]
     const bridgeData = data["bridgeData"] as Record<string, Object>
     const appMethodName = data["appMethodName"] as string
@@ -79,36 +85,38 @@ export class BaseJSBridgeObject {
         this.methodClick = {}
       }
       let clickInterval = data["clickInterval"]
-      if (clickInterval==undefined||clickInterval==null||clickInterval<0) {
+      if (clickInterval == undefined || clickInterval == null || clickInterval < 0) {
         clickInterval = 1500
       }
       const preTime = this.methodClick[appMethodName] as number
       const nowTime = new Date().getTime()
 
       if (preTime && nowTime - preTime < clickInterval) {
-        this.log("isAsync:" + isAsync+ " js to app fastClick")
+        this.log("isAsync:" + isAsync + " js to app fastClick")
         return
       }
-      this.methodClick[appMethodName]=nowTime
+      this.methodClick[appMethodName] = nowTime
     }
 
 
     const resultData = new BaseBridgeData()
     const callback: JSBridgeCallback = {
       onSuccess: (data: Record<string, Object>): void | BaseBridgeData => {
-        const res = this.newMethod(resultData, JSBridgeCode.success, data, appMethodName,jsMethodName, bridgeFlagData, isAsync)
+        const res =
+          this.newMethod(resultData, JSBridgeCode.success, data, appMethodName, jsMethodName, bridgeFlagData, isAsync)
         if (!isAsync) {
           return res
         }
       },
       onFail: (data: Record<string, Object>): void | BaseBridgeData => {
-        const res = this.newMethod(resultData, JSBridgeCode.fail, data, appMethodName,jsMethodName, bridgeFlagData, isAsync)
+        const res =
+          this.newMethod(resultData, JSBridgeCode.fail, data, appMethodName, jsMethodName, bridgeFlagData, isAsync)
         if (!isAsync) {
           return res
         }
       },
       onCallback: (code: number, data: Record<string, Object>): void | BaseBridgeData => {
-        const res = this.newMethod(resultData, code, data, appMethodName,jsMethodName, bridgeFlagData, isAsync)
+        const res = this.newMethod(resultData, code, data, appMethodName, jsMethodName, bridgeFlagData, isAsync)
         if (!isAsync) {
           return res
         }
@@ -116,7 +124,7 @@ export class BaseJSBridgeObject {
     }
     const method = this.methodList?.[appMethodName]
     if (!method) {
-      this.log("isAsync:" + isAsync+" "+ appMethodName + " does not exist")
+      this.log("isAsync:" + isAsync + " " + appMethodName + " does not exist")
       return
     }
     const result = method?.(bridgeData, callback) as BaseBridgeData
@@ -129,7 +137,7 @@ export class BaseJSBridgeObject {
   }
 
   private newMethod(resultData: BaseBridgeData, bridgeCode: number, data: Record<string, Object>,
-    appMethodName: string,jsMethodName: string, bridgeFlagData: Object, isAsync: boolean): void | BaseBridgeData {
+    appMethodName: string, jsMethodName: string, bridgeFlagData: Object, isAsync: boolean): void | BaseBridgeData {
     resultData.bridgeCode = bridgeCode
     resultData.bridgeData = data
     resultData.appMethodName = appMethodName

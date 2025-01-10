@@ -12,22 +12,32 @@ const TAG = "WebLayout"
 
 @ComponentV2
 export struct WebLayout {
-  @Param listener: Lifecycle = new Lifecycle()
-  @Param webBridge: WebBridge = new WebBridge()
   @Local viewModel: IndexViewModel = new IndexViewModel()
+  @Param webDebug:boolean=false
+  @Param listener: Lifecycle = new Lifecycle()
   @Param customUserAgent: string =
     'Mozilla/5.0 (Linux; Android 11; SF5_HW_S3 Build/RQ3A.211001.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/83.0.4103.120 Safari/537.36';
   @Param config: BaseWebConfig = new BaseWebConfig()
+
+  @Param pageStartScript: string="";
+  @Param pageEndScript: string="";
+  @Param whiteScreenScript: string="";
+
   // @Param scriptsStart: Array<ScriptItem> = [{ script: "", scriptRules: ["*"] }];
   // @Param scriptsEnd: Array<ScriptItem> = [{ script: "", scriptRules: ["*"] }];
 
   isControllerAttached: boolean = false
 
   aboutToAppear() {
-    // 配置Web开启调试模式
-    webview.WebviewController.setWebDebuggingAccess(true);
-    this.webBridge.setListener({
-      callback: (type: WebBridgeType, data: Object): void => {
+    if(this.webDebug){
+      // 配置Web开启调试模式
+      try {
+        webview.WebviewController.setWebDebuggingAccess(this.webDebug);
+      } catch (err) {
+      }
+    }
+    this.config.getJSBridge().setListener({
+      callback: (type: string, data: Object): void => {
         if (type === WebBridgeType.showNetwork) {
           this.viewModel.webState = WebState.networkError
         }
@@ -86,7 +96,9 @@ export struct WebLayout {
           //   "jsMethodName": "test",//app回调js的方法名
           //   "bridgeFlagData": {}//js调用app方法时传递的参数，app回调js方法时原封不动传递给js
           // }
-          this.config.controller?.runJavaScript(this.config.pageEndScript)
+          if(this.pageEndScript){
+            this.config.controller?.runJavaScript(this.pageEndScript)
+          }
         })
         .onGeolocationHide(() => {
           Toast.show('用户未同意获取地理位置信息！')

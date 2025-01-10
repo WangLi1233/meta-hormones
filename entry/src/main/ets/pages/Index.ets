@@ -11,18 +11,15 @@ import { WebScript } from '../WebScript';
 @ComponentV2
 struct Index {
   @Local listener: Lifecycle = new Lifecycle()
-  @Local statusHeight: number=0
+  @Local statusHeight: number = 0
   controller: webview.WebviewController = new webview.WebviewController()
   config: BaseWebConfig = new BaseWebConfig()
   webBridge: WebBridge = new WebBridge()
   url: string | Resource = AppConfig.webUrl
-  pageStartScript: string = WebScript.pageStartScript
-  pageEndScript: string = WebScript.pageEndScript
-  whiteScreenScript: string = WebScript.whiteScreenScript
 
   aboutToAppear(): void {
-    this.statusHeight=WindowUtils.getEntryWindow().getStatusHeight()
-    this.config.init(this.url, this.controller, this.pageStartScript, this.pageEndScript, this.whiteScreenScript)
+    this.statusHeight = WindowUtils.getEntryWindow().getStatusHeight()
+    this.config.init(this.url, this.controller)
     this.config.getAttribute().width("100%").layoutWeight(1)
     this.config.setJSBridgeObj(this.webBridge)
   }
@@ -30,9 +27,15 @@ struct Index {
   build() {
     Column() {
       this.WebTitle()
-      WebLayout({ listener: this.listener, config: this.config }).width("100%").layoutWeight(1)
+      WebLayout({
+        listener: this.listener,
+        config: this.config,
+        pageStartScript: WebScript.pageStartScript,
+        pageEndScript: WebScript.pageEndScript,
+        whiteScreenScript: WebScript.whiteScreenScript
+      }).width("100%").layoutWeight(1)
     }
-    .padding({top:px2vp(this.statusHeight)})
+    .padding({ top: px2vp(this.statusHeight) })
     .height('100%')
     .width('100%')
   }

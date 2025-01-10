@@ -7,9 +7,6 @@ export class BaseWebConfig {
   protected modifier?: BaseWebAttributeModifier
   public controller?: webview.WebviewController;
   public src?: string | Resource;
-  public pageStartScript?: string;
-  public pageEndScript?: string;
-  public whiteScreenScript?: string;
   private jsBridge?: BaseJSBridgeObject = new BaseJSBridgeObject()
   private javaScriptProxy: JavaScriptProxy = {
     object: this.jsBridge,
@@ -26,8 +23,8 @@ export class BaseWebConfig {
   constructor(src?: string | Resource, controller?: webview.WebviewController) {
     this.src = src
     this.controller = controller
-    if(this.javaScriptProxy&&controller){
-      this.javaScriptProxy.controller=controller
+    if (this.javaScriptProxy && controller) {
+      this.javaScriptProxy.controller = controller
     }
     if (this.jsBridge?.jsCallback) {
       this.jsBridge.jsCallback = (jsMethodName: string, data: Object) => {
@@ -36,14 +33,11 @@ export class BaseWebConfig {
     }
   }
 
-  init(src: string | Resource, controller: webview.WebviewController, pageStartScript: string, pageEndScript: string, whiteScreenScript: string, ) {
+  init(src: string | Resource, controller: webview.WebviewController) {
     this.src = src
     this.controller = controller
-    this.pageStartScript = pageStartScript
-    this.pageEndScript = pageEndScript
-    this.whiteScreenScript = whiteScreenScript
-    if(this.javaScriptProxy){
-      this.javaScriptProxy.controller=this.controller
+    if (this.javaScriptProxy) {
+      this.javaScriptProxy.controller = this.controller
     }
   }
 
@@ -53,6 +47,10 @@ export class BaseWebConfig {
       this.controller?.runJavaScript(jsMethodName + "(" + data + ")")
     }
     this.javaScriptProxy.object = jsBridge
+  }
+
+  public getJSBridge<T extends BaseJSBridgeObject>(): T {
+    return this.jsBridge as T
   }
 
   public getJavaScriptProxy(): JavaScriptProxy {
