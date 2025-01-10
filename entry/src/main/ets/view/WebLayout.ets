@@ -24,6 +24,8 @@ export struct WebLayout {
   isControllerAttached: boolean = false
 
   aboutToAppear() {
+    // 配置Web开启调试模式
+    webview.WebviewController.setWebDebuggingAccess(true);
     this.webBridge.setListener({
       callback: (type: WebBridgeType, data: Object): void => {
         if (type === WebBridgeType.showNetwork) {
@@ -73,6 +75,18 @@ export struct WebLayout {
             this.viewModel.webState = WebState.loadComplete
           }
           Logger.info(TAG, "onPageEnd")
+          // 注册对象的名称：jsBridge
+          // 交互方法名(同步方法)：bridgeMethod
+          // 交互方法名(异步方法)：asyncBridgeMethod
+          // 交互的数据类型统一为json对象或者json字符串
+          // {
+          //   "bridgeCode": 1,//js调用app方法时返回的状态码，1代表成功，0代表失败，比如登录交互，1：登录成功，0：登录失败
+          //   "bridgeData": {"userName": "xxx","pwd": "xxx"},//js调用app方法传递的参数
+          //   "appMethodName": "login",//js调用app的方法名
+          //   "jsMethodName": "test",//app回调js的方法名
+          //   "bridgeFlagData": {}//js调用app方法时传递的参数，app回调js方法时原封不动传递给js
+          // }
+          this.config.controller?.runJavaScript(this.config.pageEndScript)
         })
         .onGeolocationHide(() => {
           Toast.show('用户未同意获取地理位置信息！')
@@ -85,8 +99,9 @@ export struct WebLayout {
             webview.WebCookieManager.putAcceptThirdPartyCookieEnabled(true)
           } catch (err) {
           }
-          this.getController()?.enableAdsBlock(true) //暂时先开启
-          this.getController()?.enableSafeBrowsing(true)
+          // TODO: 这2个api可能造成闪退, 先关闭
+          // this.getController()?.enableAdsBlock(true) //暂时先开启
+          // this.getController()?.enableSafeBrowsing(true)
           this.getController()?.setCustomUserAgent(this.customUserAgent)
 
         })

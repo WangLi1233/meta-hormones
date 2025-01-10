@@ -7,6 +7,9 @@ export class BaseWebConfig {
   protected modifier?: BaseWebAttributeModifier
   public controller?: webview.WebviewController;
   public src?: string | Resource;
+  public pageStartScript?: string;
+  public pageEndScript?: string;
+  public whiteScreenScript?: string;
   private jsBridge?: BaseJSBridgeObject = new BaseJSBridgeObject()
   private javaScriptProxy: JavaScriptProxy = {
     object: this.jsBridge,
@@ -33,9 +36,12 @@ export class BaseWebConfig {
     }
   }
 
-  init(src: string | Resource, controller: webview.WebviewController) {
+  init(src: string | Resource, controller: webview.WebviewController, pageStartScript: string, pageEndScript: string, whiteScreenScript: string, ) {
     this.src = src
     this.controller = controller
+    this.pageStartScript = pageStartScript
+    this.pageEndScript = pageEndScript
+    this.whiteScreenScript = whiteScreenScript
     if(this.javaScriptProxy){
       this.javaScriptProxy.controller=this.controller
     }

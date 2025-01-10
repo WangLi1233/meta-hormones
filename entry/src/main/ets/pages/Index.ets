@@ -5,6 +5,7 @@ import { webview } from '@kit.ArkWeb';
 import { BaseWebConfig } from 'commonweb';
 import { WebBridge } from '../web/WebBridge';
 import { AppConfig } from '../AppConfig';
+import { WebScript } from '../WebScript';
 
 @Entry
 @ComponentV2
@@ -15,10 +16,13 @@ struct Index {
   config: BaseWebConfig = new BaseWebConfig()
   webBridge: WebBridge = new WebBridge()
   url: string | Resource = AppConfig.webUrl
+  pageStartScript: string = WebScript.pageStartScript
+  pageEndScript: string = WebScript.pageEndScript
+  whiteScreenScript: string = WebScript.whiteScreenScript
 
   aboutToAppear(): void {
     this.statusHeight=WindowUtils.getEntryWindow().getStatusHeight()
-    this.config.init(this.url, this.controller)
+    this.config.init(this.url, this.controller, this.pageStartScript, this.pageEndScript, this.whiteScreenScript)
     this.config.getAttribute().width("100%").layoutWeight(1)
     this.config.setJSBridgeObj(this.webBridge)
   }
