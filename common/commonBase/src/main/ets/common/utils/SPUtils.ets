@@ -13,7 +13,7 @@ export class SPUtils {
   }
 
   public static setContext(ctx: Context) {
-    SPUtils.appContext = ctx.getApplicationContext()
+    SPUtils.appContext = ctx
   }
 
   public static setPreferencesName(name: string) {
@@ -24,7 +24,7 @@ export class SPUtils {
     if (SPUtils.appContext) {
       return SPUtils.appContext
     }
-    return getContext().getApplicationContext()
+    return getContext()
   }
 
   private static getSpName(spName?: string): string {
