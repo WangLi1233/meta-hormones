@@ -29,6 +29,7 @@ struct Index {
       this.WebTitle()
       WebLayout({
         listener: this.listener,
+        webDebug: true,
         config: this.config,
         pageStartScript: WebScript.pageStartScript,
         pageEndScript: WebScript.pageEndScript,
