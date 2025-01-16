@@ -1,5 +1,20 @@
 {
   "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "storePassword": "0000001CCFB930002D8EBDDD5CE3F898D6F166298EC24AE74CED46CE707D31EC3C924A1633D4EA97471F0532",
+          "certpath": "./sign/ChenTuCommonDev.cer",
+          "keyAlias": "ChenTuCommon",
+          "keyPassword": "0000001CC40B6AC7410C8527811B266A4AD34743AA1657EBDBE3F49E3C6DD66C519A32102BB027C6F190CBC1",
+          "profile": "./sign/ZenHotelsDebug.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "./sign/ChenTuCommon.p12"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
