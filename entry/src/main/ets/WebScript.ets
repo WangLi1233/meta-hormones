@@ -21,10 +21,30 @@ try {
           window.dispatchEvent(new Event('locationchange'))
         })
       })()
-      if(window.location.href.indexOf('https://www.zenhotels.com/legal/site/privacy-policy/') > -1) {
-        const allA = document.querySelectorAll('a')
-        allA.forEach(item => {
-          item.addEventListener('click', function(event) {
+      window.addEventListener('locationchange', function() {
+      // 隐私页面禁止邮箱跳转
+        if(window.location.href.indexOf('https://www.zenhotels.com/legal/site/privacy-policy/') > -1) {
+          const allA = document.querySelectorAll('a')
+          prohibitJump(allA)
+        }
+       // 反馈页面禁止邮箱 电话跳转
+        if(window.location.href.indexOf('https://www.zenhotels.com/feedback/') > -1) {
+          const numberExternalA = document.querySelectorAll('.zenfeedback-contacts-number.external')
+          const linkExternalA = document.querySelectorAll('.zenfeedback-contacts-mail-link.external')
+          const allList = [...numberExternalA, ...linkExternalA]
+          prohibitJump(allList)
+        }
+      })
+      const observer = new MutationObserver(() => {
+        const aDocument = document.querySelectorAll('a[href="mailto:support@zenhotels.com"]')
+        prohibitJump(aDocument)
+      });
+      // 开始观察整个文档
+      observer.observe(document, { childList: true, subtree: true });
+
+      function prohibitJump(arr) {
+        arr.forEach(item => {
+           item.addEventListener('click', function(event) {
             event.preventDefault()
           })
         })
@@ -44,7 +64,7 @@ try {
         let allStyle = "";
 
         // 隐藏cookie弹窗
-        const cookieDialogStyle = '.Card-module__card--2M8K0.Card-module__card_rounded_m--1umzu.BottomPopup-module__popup--3nxym { display: none } { display: none }'
+        const cookieDialogStyle = '.Card-module__card--2M8K0.Card-module__card_rounded_m--1umzu.BottomPopup-module__popup--3nxym { display: none }'
         // 隐藏顶部下载
         const topDownStyle = '.layout-mobile > div:has(.mobileappbanner.external), .MobileAppSmartBanner_wrapper__5DXU9 { display: none !important }'
         // 隐藏首页弹出下载应用
@@ -53,7 +73,11 @@ try {
         const homeFooterStyle = '.zen-footer { display: none } .layout::after, .body-serp .layout::after { height: 35px }'
         // 隐藏酒店详情底部
         const hotelDetailStyle = '.Footer_footer__vKcok, .PolicyBlock_wrapper__iMRXI:has(.MobileBadge_link__PpZDT),.PolicyBlock_wrapper__iMRXI:has(a[href="mailto:corporate@roundtrip.travel"]) { display: none }'
-        allStyle = cookieDialogStyle + topDownStyle + homeDowmStyle + homeFooterStyle + hotelDetailStyle
+        // 隐藏客户询问
+        const hideCustomerAsk = '.SupportWidget-module__messengers--3GrfT { display: none !important }'
+        // 隐藏关于我们界面下载
+        const hideAboutStyle = '.zenabout-features-item-content-app, .zenabout-features-item-content-google { display: none }'
+        allStyle = cookieDialogStyle + topDownStyle + homeDowmStyle + homeFooterStyle + hotelDetailStyle + hideCustomerAsk + hideAboutStyle
         const styleId = 'webview-zenHotel';
         let styleDom = document.getElementById(styleId);
         if (!styleDom) {
