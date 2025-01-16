@@ -36,6 +36,10 @@ try {
         }
       })
       const observer = new MutationObserver(() => {
+        const homeDialog = document.querySelector('.mobilefullscreenappbanner .mobilefullscreenappbanner-close-button')
+        if(homeDialog) {
+          homeDialog.click()
+        }
         const aDocument = document.querySelectorAll('a[href="mailto:support@zenhotels.com"]')
         prohibitJump(aDocument)
       });
