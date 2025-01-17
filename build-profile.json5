@@ -162,10 +162,6 @@
     {
       "name": "commonBase",
       "srcPath": "./common/commonBase",
-    },
-    {
-      "name": "Test",
-      "srcPath": "./business/Test",
     }
   ]
 }
