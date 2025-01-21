@@ -5,13 +5,65 @@
         "name": "default",
         "type": "HarmonyOS",
         "material": {
-          "storePassword": "0000001CCFB930002D8EBDDD5CE3F898D6F166298EC24AE74CED46CE707D31EC3C924A1633D4EA97471F0532",
-          "certpath": "./sign/ChenTuCommonDev.cer",
+          "certpath": "./sign/release/ChenTuCommonProduct.cer",
+          "storePassword": "0000001CFEA28544285B16F58CB294889636DDF26553E5A28C3D908E9C0B327C6DDCE851F87BC958470EC7F1",
           "keyAlias": "ChenTuCommon",
-          "keyPassword": "0000001CC40B6AC7410C8527811B266A4AD34743AA1657EBDBE3F49E3C6DD66C519A32102BB027C6F190CBC1",
-          "profile": "./sign/ZenHotelsDebug.p7b",
+          "keyPassword": "0000001CC66B46C0234512F3617643F0F1745B49239C75F628B092C3CCB3F0F209403E386D9C119ED3E613F3",
+          "profile": "./sign/release/ZenHotels_ReleaseRelease.p7b",
           "signAlg": "SHA256withECDSA",
           "storeFile": "./sign/ChenTuCommon.p12"
+        }
+      },
+      {
+        "name": "ChenTuRelease",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "./sign/release/ChenTuCommonProduct.cer",
+          "storePassword": "0000001CFBDF6AF7123696484F1139874DBF1E94BA46EDB3AD65F344E355EB470B2BF75C10807D89C1B86FC4",
+          "keyAlias": "ChenTuCommon",
+          "keyPassword": "0000001C637849D4AB37B78FA7538DC310225C50103BC9A653878B657E2B76510534D1D5C86394440F4B5D31",
+          "profile": "./sign/release/ZenHotels_ReleaseRelease.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "./sign/ChenTuCommon.p12"
+        }
+      },
+      {
+        "name": "ChenTuDebug",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "./sign/debug/ChenTuCommonDev.cer",
+          "storePassword": "0000001C1A3F679CD96CA783EFB6124528535BFE42FF15164F96644ADF0A9284A09959B9469EBA4AF110EB68",
+          "keyAlias": "ChenTuCommon",
+          "keyPassword": "0000001C66D423D4A904F27E89F1406CFEDB009D1201C7ADE76A51988D03536451E1C903143795A0B22E08BE",
+          "profile": "./sign/debug/ZenHotels_DebugDebug.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "./sign/ChenTuCommon.p12"
+        }
+      },
+      {
+        "name": "AbroadDebug",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "./sign_abroad/debug/ChenTuCommonDev.cer",
+          "storePassword": "0000001CC87F94EC01AAAA399483BCEE9DEF47D780A40374F030A2713569542E3D9859979FEB198C29CC54F8",
+          "keyAlias": "ChenTuCommon",
+          "keyPassword": "0000001CCA4E20F543C4C067C24BA6B5F625977716D9BCBC568340EB0864C1EB8FB255AC5849C8B79B9B1A32",
+          "profile": "./sign_abroad/debug/ZenHotels_DebugDebug.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "./sign_abroad/ChenTuCommon.p12"
+        }
+      },
+      {
+        "name": "AbroadRelease",
+        "type": "HarmonyOS",
+        "material": {
+          "storePassword": "0000001C3FD4572FBACB836BFFD713EDAB77A1430D4686217CEBDD0A216BD403DDC04E9F20176A074EA2D47F",
+          "certpath": "./sign_abroad/release/ChenTuCommonProduct.cer",
+          "keyAlias": "ChenTuCommon",
+          "keyPassword": "0000001C56D9AE2380EB9C3463E391DCCACE1B2A360FA4FB674446777259ADB111A41389AC460ADAA0928C83",
+          "profile": "./sign_abroad/release/ZenHotels_ReleaseRelease.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "./sign_abroad/ChenTuCommon.p12"
         }
       }
     ],
@@ -19,6 +71,54 @@
       {
         "name": "default",
         "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.1(13)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      },
+      {
+        "name": "ChenTu",
+        "signingConfig": "ChenTuRelease",
+        "compatibleSdkVersion": "5.0.1(13)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      },
+      {
+        "name": "ChenTu_Debug",
+        "signingConfig": "ChenTuDebug",
+        "compatibleSdkVersion": "5.0.1(13)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      },
+      {
+        "name": "Abroad",
+        "signingConfig": "AbroadRelease",
+        "compatibleSdkVersion": "5.0.1(13)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      },
+      {
+        "name": "Abroad_Debug",
+        "signingConfig": "AbroadDebug",
         "compatibleSdkVersion": "5.0.1(13)",
         "runtimeOS": "HarmonyOS",
         "buildOption": {
@@ -46,7 +146,11 @@
         {
           "name": "default",
           "applyToProducts": [
-            "default"
+            "default",
+            "ChenTu",
+            "ChenTu_Debug",
+            "Abroad",
+            "Abroad_Debug"
           ]
         }
       ]
@@ -58,10 +162,6 @@
     {
       "name": "commonBase",
       "srcPath": "./common/commonBase",
-    },
-    {
-      "name": "Test",
-      "srcPath": "./business/Test",
     }
   ]
 }
