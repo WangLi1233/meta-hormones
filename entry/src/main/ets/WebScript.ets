@@ -21,54 +21,63 @@ try {
           window.dispatchEvent(new Event('locationchange'))
         })
       })()
-      window.addEventListener('locationchange', function() {
-      // 隐私页面禁止邮箱跳转
-        if(window.location.href.indexOf('https://www.zenhotels.com/legal/site/privacy-policy/') > -1) {
-          const allA = document.querySelectorAll('a')
-          prohibitJump(allA)
-        }
-       // 反馈页面禁止邮箱 电话跳转
-        if(window.location.href.indexOf('https://www.zenhotels.com/feedback/') > -1) {
-          const numberExternalA = document.querySelectorAll('.zenfeedback-contacts-number.external')
-          const linkExternalA = document.querySelectorAll('.zenfeedback-contacts-mail-link.external')
-          const allList = [...numberExternalA, ...linkExternalA]
-          prohibitJump(allList)
-        }
-      })
+      function getAllA() {
+        const allA = document.querySelectorAll('a')
+        allA.forEach(item => {
+          if(item.href.includes('mailto:')) {
+            item.addEventListener('click', function(event) {
+              window.jsBridge.jsBridgeMethod({
+                "appMethodName": "jsBridgeEmail",
+                "bridgeData": {
+                  url: item.href
+                 },
+                "jsMethodName": "",
+                "bridgeFlagData": {},
+                "bridgeFlagData": {},
+                "bridgeCode": "",
+              });
+              event.preventDefault()
+            })
+          }
+          if(item.href.includes('tel:')) {
+            item.addEventListener('click', function(event) {
+              window.jsBridge.jsBridgeMethod({
+                "appMethodName": "jsBridgeCallMake",
+                "bridgeData": {
+                  url: item.href
+                 },
+                "jsMethodName": "",
+                "bridgeFlagData": {},
+                "bridgeFlagData": {},
+                "bridgeCode": "",
+              });
+              event.preventDefault()
+            })
+            event.preventDefault()
+          }
+        })
+      }
+
+
       const observer = new MutationObserver(() => {
+        getAllA()
         const homeDialog = document.querySelector('.mobilefullscreenappbanner .mobilefullscreenappbanner-close-button')
         if(homeDialog) {
           homeDialog.click()
         }
-        const aDocument = document.querySelectorAll('a[href="mailto:support@zenhotels.com"]')
-        prohibitJump(aDocument)
       });
       // 开始观察整个文档
       observer.observe(document, { childList: true, subtree: true });
 
-      function prohibitJump(arr) {
-        arr.forEach(item => {
-           item.addEventListener('click', function(event) {
-            event.preventDefault()
-          })
-        })
-      }
       if(window.location.href.indexOf('https://www.zenhotels.com/accounts/login/social/redirect/ok/') > -1) {
         window.location.href = 'https://www.zenhotels.com/?sid=4bb7a1a4-e4bd-4bf4-a329-d07d05b8a85f'
       }
-     function getCookieBtn() {
-        const bt = document.querySelector('.CookieBannerComponent-module__buttons--3rYU3')
-        if(bt) {
-          bt.firstChild.click()
-          return true
-        }
-     }
-     pollFunction(getCookieBtn, 5, 200)
+
      function appendStyle() {
         let allStyle = "";
 
         // 隐藏cookie弹窗
-        const cookieDialogStyle = '.Card-module__card--2M8K0.Card-module__card_rounded_m--1umzu.BottomPopup-module__popup--3nxym { display: none }'
+        const cookieDialogStyle = '.Card-module__card--2M8K0.Card-module__card_rounded_m--1umzu.BottomPopup-module__popup--3nxym, .Card_card__JdqEy.Card_card_rounded_m___lSgW.BottomPopup_popup__VK1mg { display: none }'
         // 隐藏顶部下载
         const topDownStyle = '.layout-mobile > div:has(.mobileappbanner.external), .MobileAppSmartBanner_wrapper__5DXU9 { display: none !important }'
         // 隐藏首页弹出下载应用
@@ -76,12 +85,16 @@ try {
         // 隐藏首页底部
         const homeFooterStyle = '.zen-footer { display: none } .layout::after, .body-serp .layout::after { height: 35px }'
         // 隐藏酒店详情底部
-        const hotelDetailStyle = '.Footer_footer__vKcok, .PolicyBlock_wrapper__iMRXI:has(.MobileBadge_link__PpZDT),.PolicyBlock_wrapper__iMRXI:has(a[href="mailto:corporate@roundtrip.travel"]) { display: none }'
+        const hotelDetailStyle = '.Footer_footer__vKcok, .PolicyBlock_wrapper__iMRXI:has(.MobileBadge_link__PpZDT), .PolicyBlock__wrapper--1Lk17:has(.MobileBadge__link--33TRb.MobileBadge__link_store_appStore--qYNpZ) { display: none }'
         // 隐藏客户询问
         const hideCustomerAsk = '.SupportWidget-module__messengers--3GrfT { display: none !important }'
         // 隐藏关于我们界面下载
         const hideAboutStyle = '.zenabout-features-item-content-app, .zenabout-features-item-content-google { display: none }'
-        allStyle = cookieDialogStyle + topDownStyle + homeDowmStyle + homeFooterStyle + hotelDetailStyle + hideCustomerAsk + hideAboutStyle
+        // 隐藏关于 广告商
+        const hideAdvertiser = '.zennavigation-item.zennavigation-item-advertisers { display: none }'
+        // 隐藏google快速登录
+        const hideGoogleLoginStyle = '#credential_picker_container { display: none }'
+        allStyle = cookieDialogStyle + topDownStyle + homeDowmStyle + homeFooterStyle + hotelDetailStyle + hideCustomerAsk + hideAboutStyle + hideAdvertiser + hideGoogleLoginStyle
         const styleId = 'webview-zenHotel';
         let styleDom = document.getElementById(styleId);
         if (!styleDom) {
@@ -127,7 +140,14 @@ let whiteScreenCount = 0;
 const MAX_WHITE_SCREEN_COUNT = 1;
 
 function handleWhiteScreen() {
-  window.JsBridge.jsBridgeMethod();
+   window.jsBridge.jsBridgeMethod(
+     "appMethodName": "showNetworkError",
+     "bridgeData": {},
+     "jsMethodName": "",
+     "bridgeFlagData": {},
+     "bridgeFlagData": {},
+     "bridgeCode": "",
+   })
   // alert('当前由于未知错误出现白屏，请上报问题进行反馈，我们会尽快处理；您可以通过返回或右上角的返回首页离开当前页')
 }
 function getFileExtension(url) {

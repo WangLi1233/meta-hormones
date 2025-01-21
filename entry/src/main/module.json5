@@ -28,6 +28,13 @@
             ],
             "actions": [
               "action.system.home"
+            ],
+            "uris": [
+              {
+                "scheme": "mailto",
+                // linkFeature 用于适配垂类面板拉起
+                "linkFeature": 'ComposeMail'
+              }
             ]
           }
         ]
