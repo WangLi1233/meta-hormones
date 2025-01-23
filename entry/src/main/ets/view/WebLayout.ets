@@ -17,8 +17,8 @@ export struct WebLayout {
   @Param listener: Lifecycle = new Lifecycle()
   @Param customUserAgent: string =
     // 'Mozilla/5.0 (iPad; CPU OS 13_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/109.0.0.0 Mobile/15E148 Safari/605.1.15';
-    'Mozilla/5.0 (iPad; Android 10; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/109.0.0.0 Mobile Safari/604.1'
-    // 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1'
+    // 'Mozilla/5.0 (iPad; Linux; Android 10; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/109.0.0.0 Mobile Safari/604.1'
+  'Mozilla/5.0 (Linux; U; Android 14; zh-cn; 23127PN0CC Build/UKQ1.230804.001) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.118 Mobile Safari/537.36'
   @Param config: BaseWebConfig = new BaseWebConfig()
 
   @Param pageStartScript: string="";

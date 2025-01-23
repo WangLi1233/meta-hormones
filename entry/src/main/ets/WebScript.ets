@@ -89,12 +89,17 @@ try {
         // 隐藏客户询问
         const hideCustomerAsk = '.SupportWidget-module__messengers--3GrfT { display: none !important }'
         // 隐藏关于我们界面下载
-        const hideAboutStyle = '.zenabout-features-item-content-app, .zenabout-features-item-content-google { display: none }'
+        const hideAboutStyle = '.zenorders-mobile, .zenabout-features-item-content-app, .zenabout-features-item-content-google { display: none }'
         // 隐藏关于 广告商
         const hideAdvertiser = '.zennavigation-item.zennavigation-item-advertisers { display: none }'
         // 隐藏google快速登录
         const hideGoogleLoginStyle = '#credential_picker_container { display: none }'
+        // 隐藏facebook登录
+        const hideFacebookLoginStyle = '.Socials-module__social--q3Nwd:has(path[d="M23.974 40V24.498h4.438L29 19.156h-5.026l.008-2.674c0-1.393.137-2.14 2.212-2.14h2.775V9H24.53c-5.33 0-7.207 2.591-7.207 6.95v3.207H14v5.342h3.323V40h6.651Z"]) { display: none }'
+        // 隐藏paypal支付
+        const hidePaypalStyle = '.paymenttypes-fields .paymentypes-field-label:has(.paymenttypes-field-image.paymenttypes-field-image-paypal) { display: none }'
         allStyle = cookieDialogStyle + topDownStyle + homeDowmStyle + homeFooterStyle + hotelDetailStyle + hideCustomerAsk + hideAboutStyle + hideAdvertiser + hideGoogleLoginStyle
+        + hideFacebookLoginStyle + hidePaypalStyle;
         const styleId = 'webview-zenHotel';
         let styleDom = document.getElementById(styleId);
         if (!styleDom) {
