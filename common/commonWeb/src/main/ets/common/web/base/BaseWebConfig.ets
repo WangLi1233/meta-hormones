@@ -65,7 +65,7 @@ export class BaseWebConfig {
     this.modifier = modifier
   }
 
-  public getAttribute() {
+  public getAttribute():BaseWebAttributeModifier {
     if (!this.modifier) {
       this.modifier = new BaseWebAttributeModifier()
     }
