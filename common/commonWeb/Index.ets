@@ -11,3 +11,7 @@ export { WebConfig } from "./src/main/ets/common/web/WebConfig"
 export { WebBridgeListener } from "./src/main/ets/common/web/callback/WebBridgeListener"
 
 export { WebDownloadHelper } from "./src/main/ets/common/web/download/WebDownloadHelper"
+
+export { ILoadIntercept } from "./src/main/ets/common/web/intercept/ILoadIntercept"
+
+export { IRequestIntercept, InterceptHelper } from "./src/main/ets/common/web/intercept/IRequestIntercept"

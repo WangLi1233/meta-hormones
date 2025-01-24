@@ -6,6 +6,8 @@ import { BaseWebConfig } from 'commonweb';
 import { WebBridge } from '../web/WebBridge';
 import { AppConfig } from '../AppConfig';
 import { WebScript } from '../WebScript';
+import { CustomRequestIntercept, CustomRequestIntercept2 } from '../web/intercept/CustomRequestIntercept';
+import { CustomLoadIntercept, CustomLoadIntercept2 } from '../web/intercept/CustomLoadIntercept';
 
 @Entry
 @ComponentV2
@@ -33,7 +35,9 @@ struct Index {
         config: this.config,
         pageStartScript: WebScript.pageStartScript,
         pageEndScript: WebScript.pageEndScript,
-        whiteScreenScript: WebScript.whiteScreenScript
+        whiteScreenScript: WebScript.whiteScreenScript,
+        loadInterceptList: [new CustomLoadIntercept(), new CustomLoadIntercept2()],
+        requestIntercept: [new CustomRequestIntercept(), new CustomRequestIntercept2()]
       }).width("100%").layoutWeight(1)
     }
     .padding({ top: px2vp(this.statusHeight) })

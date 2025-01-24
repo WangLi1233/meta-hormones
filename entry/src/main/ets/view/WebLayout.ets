@@ -1,7 +1,6 @@
 import { webview } from '@kit.ArkWeb';
-import { BaseWebConfig } from 'commonweb';
-import { WebBridge } from '../web/WebBridge';
-import { IndexViewModel } from '../viewmodel/IndexViewModel';
+import { BaseWebConfig, ILoadIntercept, InterceptHelper, IRequestIntercept } from 'commonweb';
+import { WebViewModel } from '../viewmodel/WebViewModel';
 import { Logger, Toast } from 'commonbase';
 import { Lifecycle } from '../utils/Lifecycle';
 import { WebBridgeType } from '../web/listener/WebBridgeListener';
@@ -12,26 +11,52 @@ const TAG = "WebLayout"
 
 @ComponentV2
 export struct WebLayout {
-  @Local viewModel: IndexViewModel = new IndexViewModel()
-  @Param webDebug:boolean=false
+  @Local viewModel: WebViewModel = new WebViewModel()
+  @Param webDebug: boolean = false
   @Param listener: Lifecycle = new Lifecycle()
   @Param customUserAgent: string =
     // 'Mozilla/5.0 (iPad; CPU OS 13_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/109.0.0.0 Mobile/15E148 Safari/605.1.15';
     // 'Mozilla/5.0 (iPad; Linux; Android 10; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/109.0.0.0 Mobile Safari/604.1'
   'Mozilla/5.0 (Linux; U; Android 14; zh-cn; 23127PN0CC Build/UKQ1.230804.001) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.118 Mobile Safari/537.36'
   @Param config: BaseWebConfig = new BaseWebConfig()
-
-  @Param pageStartScript: string="";
-  @Param pageEndScript: string="";
-  @Param whiteScreenScript: string="";
-
+  @Param pageStartScript: string = "";
+  @Param pageEndScript: string = "";
+  @Param whiteScreenScript: string = "";
+  @Param loadInterceptList: ILoadIntercept[] = []
+  @Param requestIntercept: IRequestIntercept[] = []
   // @Param scriptsStart: Array<ScriptItem> = [{ script: "", scriptRules: ["*"] }];
   // @Param scriptsEnd: Array<ScriptItem> = [{ script: "", scriptRules: ["*"] }];
 
   isControllerAttached: boolean = false
+  private interceptHelper?: InterceptHelper
+
+  private getInterceptHelper(): InterceptHelper {
+    if (!this.interceptHelper) {
+      this.interceptHelper = {
+        context: getContext(),
+        uiContext: this.getUIContext(),
+        controller: this.config.controller ?? new webview.WebviewController()
+      }
+    }
+    return this.interceptHelper
+  }
 
   aboutToAppear() {
-    if(this.webDebug){
+    if (this.loadInterceptList && this.loadInterceptList.length > 0) {
+      this.loadInterceptList.sort((itemA: ILoadIntercept, itemB: ILoadIntercept) => {
+        let a = itemA.priority() ?? 0
+        let b = itemB.priority() ?? 0
+        return b - a
+      })
+    }
+    if (this.requestIntercept && this.requestIntercept.length > 0) {
+      this.requestIntercept.sort((itemA, itemB) => {
+        let a = itemA.priority() ?? 0
+        let b = itemB.priority() ?? 0
+        return b - a
+      })
+    }
+    if (this.webDebug) {
       // 配置Web开启调试模式
       try {
         webview.WebviewController.setWebDebuggingAccess(this.webDebug);
@@ -64,6 +89,24 @@ export struct WebLayout {
         .geolocationAccess(true)
         .multiWindowAccess(false)
         .allowWindowOpenMethod(false)
+        .onLoadIntercept((event: OnLoadInterceptEvent) => {
+          const length = this.loadInterceptList?.length ?? 0
+          if (this.loadInterceptList && length > 0) {
+            for (let i = 0; i < length; i++) {
+              return this.loadInterceptList[i]?.onIntercept(this.getInterceptHelper(), event.data) ?? false
+            }
+          }
+          return false
+        })
+        .onInterceptRequest((event: OnInterceptRequestEvent) => {
+          const length = this.requestIntercept?.length ?? 0
+          if (this.requestIntercept && length > 0) {
+            for (let i = 0; i < length; i++) {
+              return this.requestIntercept[i]?.onIntercept(this.getInterceptHelper(), event.request) ?? null
+            }
+          }
+          return null
+        })
         .mixedMode(MixedMode.All)
         .darkMode(WebDarkMode.Auto)//开启网页深色模式
           // .javaScriptOnDocumentEnd(this.scriptsEnd)
@@ -75,7 +118,7 @@ export struct WebLayout {
           this.viewModel.locationStateManage()
         })
         .onPageBegin((event) => {
-          this.viewModel.setLoadingProgress(0,true)
+          this.viewModel.setLoadingProgress(0, true)
           Logger.info(TAG, "onPageBegin", event)
         })
         .onProgressChange((event) => {
@@ -98,7 +141,7 @@ export struct WebLayout {
           //   "jsMethodName": "test",//app回调js的方法名
           //   "bridgeFlagData": {}//js调用app方法时传递的参数，app回调js方法时原封不动传递给js
           // }
-          if(this.pageEndScript){
+          if (this.pageEndScript) {
             this.config.controller?.runJavaScript(this.pageEndScript)
           }
         })
@@ -137,7 +180,7 @@ export struct WebLayout {
           }
         })
         .layoutWeight(1)
-      if (this.viewModel.showProgressBar&&this.viewModel.webState!=WebState.networkError) {
+      if (this.viewModel.showProgressBar && this.viewModel.webState != WebState.networkError) {
         Progress({ value: this.viewModel.loadProgress, total: 100, type: ProgressType.Linear })
           .width("100%")
           .height(2)
@@ -148,7 +191,7 @@ export struct WebLayout {
             left: { anchor: "__container__", align: HorizontalAlign.Start }
           })
           .onDisAppear(() => {
-            this.viewModel.setLoadingProgress(0,false)
+            this.viewModel.setLoadingProgress(0, false)
           })
       }
 
@@ -214,9 +257,11 @@ export struct WebLayout {
         this.config?.controller?.refresh()
         this.viewModel.webState = WebState.loading
       });
-    }.alignContent(Alignment.Center)
+    }
+    .alignContent(Alignment.Center)
     .width('100%')
-    .height('100%').alignRules({
+    .height('100%')
+    .alignRules({
       middle: { anchor: "__container__", align: HorizontalAlign.Center },
       center: { anchor: "__container__", align: VerticalAlign.Center }
     })

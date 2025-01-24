@@ -1,30 +1,31 @@
-import { Logger, SPUtils, Toast } from "commonbase"
-import { SPKey } from "../constant/Constant"
-import { locationPermissionsArray } from "../utils/Location"
-import { permissionManager } from "../utils/PermissionManager"
-import { WebState } from "../web/constant/WebState"
+import { Logger, SPUtils, Toast } from 'commonbase'
+import { SPKey } from '../constant/Constant'
+import { locationPermissionsArray } from '../utils/Location'
+import { permissionManager } from '../utils/PermissionManager'
+import { WebState } from '../web/constant/WebState'
 
 export const TAG = "IndexViewModel"
 
 @ObservedV2
-export class IndexViewModel {
+export class WebViewModel {
   @Trace errorRetryCount = 3
-  @Trace webState :WebState= WebState.loading
-  @Trace loadProgress:number=0
-  @Trace showProgressBar:boolean=false
+  @Trace webState: WebState = WebState.loading
+  @Trace loadProgress: number = 0
+  @Trace showProgressBar: boolean = false
   private locationState: boolean = false
 
-  public setLoadingProgress(progress:number,showProgressBar?:boolean){
-    this.loadProgress = Math.max(this.loadProgress,progress)
-    if(showProgressBar!=undefined||showProgressBar!=null){
+  public setLoadingProgress(progress: number, showProgressBar?: boolean) {
+    this.loadProgress = Math.max(this.loadProgress, progress)
+    if (showProgressBar != undefined || showProgressBar != null) {
       this.showProgressBar = showProgressBar
     }
     if (this.loadProgress >= 100) {
-      setTimeout(()=>{
+      setTimeout(() => {
         this.showProgressBar = false
-      },500)
+      }, 500)
     }
   }
+
   locationStateManage() {
     try {
       this.locationState = permissionManager.checkPermissions(locationPermissionsArray)
