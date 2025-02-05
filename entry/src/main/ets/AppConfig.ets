@@ -9,6 +9,7 @@ export class AppConfig {
   static readonly PRODUCT_NAME = BuildProfile.PRODUCT_NAME;
   static readonly BUILD_MODE_NAME = BuildProfile.BUILD_MODE_NAME;
   static readonly DEBUG = BuildProfile.DEBUG;
+  static readonly isRunTest = BuildProfile.isRunTest;
   // static readonly buildTime = BuildProfile.buildTime;
   // static readonly isTest = BuildProfile.isTest;
   // static readonly isHDC = BuildProfile.isHDC;
