@@ -98,8 +98,19 @@ try {
         const hideFacebookLoginStyle = '.Socials-module__social--q3Nwd:has(path[d="M23.974 40V24.498h4.438L29 19.156h-5.026l.008-2.674c0-1.393.137-2.14 2.212-2.14h2.775V9H24.53c-5.33 0-7.207 2.591-7.207 6.95v3.207H14v5.342h3.323V40h6.651Z"]) { display: none }'
         // 隐藏paypal支付
         const hidePaypalStyle = '.paymenttypes-fields .paymentypes-field-label:has(.paymenttypes-field-image.paymenttypes-field-image-paypal) { display: none }'
+        // 隐藏返回按钮 和 转发按钮
+        const hideForwardStyle = '.hotels-pagination .zenpagination { display: none }'
+        // 隐藏酒店详情 广告
+        const hideHotelDetailsAdvertisement = '.zen-roomspage-footer-ads { display: none }'
         allStyle = cookieDialogStyle + topDownStyle + homeDowmStyle + homeFooterStyle + hotelDetailStyle + hideCustomerAsk + hideAboutStyle + hideAdvertiser + hideGoogleLoginStyle
-        + hideFacebookLoginStyle + hidePaypalStyle;
+        + hideFacebookLoginStyle + hidePaypalStyle + hideForwardStyle + hideHotelDetailsAdvertisement;
+
+        if(window.location.href.includes('https://www.zenhotels.com/legal/site/privacy-policy-advertisement/')){
+          // 隐私协议页面超出页面部分换行
+          const privacyPolicyStyle = 'a { display: inline-block }'
+          allStyle += privacyPolicyStyle
+        }
+
         const styleId = 'webview-zenHotel';
         let styleDom = document.getElementById(styleId);
         if (!styleDom) {
