@@ -41,6 +41,11 @@ export struct WebLayout {
     return this.interceptHelper
   }
 
+  dialogController: CustomDialogController | null = null;
+
+
+
+
   aboutToAppear() {
     if (this.loadInterceptList && this.loadInterceptList.length > 0) {
       this.loadInterceptList.sort((itemA: ILoadIntercept, itemB: ILoadIntercept) => {
@@ -87,7 +92,21 @@ export struct WebLayout {
         .horizontalScrollBarAccess(false)
         .verticalScrollBarAccess(false)
         .geolocationAccess(true)
-        .multiWindowAccess(false)
+        .multiWindowAccess(true)
+        .onWindowNew((event) => {
+          if (this.dialogController) {
+            this.dialogController.close();
+          }
+          let popController: webview.WebviewController = new webview.WebviewController();
+          this.dialogController = new CustomDialogController({
+            builder: NewWebViewComp({ webviewController1: popController })
+          })
+          this.dialogController.open();
+          // 将新窗口对应WebviewController返回给Web内核。
+          // 若不调用event.handler.setWebController接口，会造成render进程阻塞。
+          // 如果没有创建新窗口，调用event.handler.setWebController接口时设置成null，通知Web没有创建新窗口。
+          event.handler.setWebController(popController);
+        })
         .allowWindowOpenMethod(false)
         .onLoadIntercept((event: OnLoadInterceptEvent) => {
           const length = this.loadInterceptList?.length ?? 0
@@ -266,5 +285,27 @@ export struct WebLayout {
       center: { anchor: "__container__", align: VerticalAlign.Center }
     })
     .backgroundColor("#FFFFFFFF")
+  }
+}
+
+
+
+// 在同一page页有两个Web组件。在WebComponent新开窗口时，会跳转到NewWebViewComp。
+@CustomDialog
+export struct NewWebViewComp {
+  controller?: CustomDialogController;
+  webviewController1: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column() {
+      Web({ src: "", controller: this.webviewController1 })
+        .javaScriptAccess(true)
+        .multiWindowAccess(false)
+        .onWindowExit(() => {
+          if (this.controller) {
+            this.controller.close();
+          }
+        })
+    }
   }
 }

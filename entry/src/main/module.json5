@@ -41,11 +41,40 @@
       }
     ],
     "requestPermissions": [
+      /*------------获取网络权限权限------------------*/
       {
         "name": "ohos.permission.INTERNET"
       },
+      /*------------获取精确位置权限------------------*/
       {
+        "name": "ohos.permission.LOCATION",
+        "reason": "$string:location_reason",
+        "usedScene": {
+          "when": "inuse"
+        }
+      },
+      {
+        "reason": "$string:reason_background",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        },
         "name": "ohos.permission.GET_NETWORK_INFO"
+      },
+      /*------------获取模糊位置权限------------------*/
+      {
+
+        "name": "ohos.permission.APPROXIMATELY_LOCATION",
+        "reason": "$string:location_reason",
+        "usedScene": {
+          "when": "inuse"
+        }
+      },
+      /*------------获取用户方向跟随------------------*/
+      {
+        "name": "ohos.permission.ACCELEROMETER"
       }
     ],
     "extensionAbilities": [

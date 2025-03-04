@@ -88,7 +88,7 @@ struct Index {
           left: { anchor: "home", align: HorizontalAlign.End },
           center: { anchor: "__container__", align: VerticalAlign.Center },
         })
-      Text("zenhotels")
+      Text("Keeta")
         .id("title")
         .fontColor('#FF000000')
         .fontSize(20)

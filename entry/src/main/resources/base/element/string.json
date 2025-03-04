@@ -27,6 +27,22 @@
     {
       "name": "widget_display_name",
       "value": "widget"
+    },
+    {
+      "name": "location_reason",
+      "value": "In order to show you your current location information, which is only used for the display of this application and strictly confidential."
+    },
+    {
+      "name": "reason_background",
+      "value": "获取网络状态"
+    },
+    {
+      "name": "LOCATION",
+      "value": "获取精确的定位优化体验"
+    },
+    {
+      "name": "APPROXIMATELY_LOCATION",
+      "value": "获取模糊位置，优化体验"
     }
   ]
 }
