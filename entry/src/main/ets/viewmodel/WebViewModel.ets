@@ -26,9 +26,15 @@ export class WebViewModel {
     }
   }
 
-  locationStateManage() {
+  async locationStateManage(event: OnGeolocationShowEvent) {
     try {
-      this.locationState = permissionManager.checkPermissions(locationPermissionsArray)
+      let checkPass: boolean = permissionManager.checkPermissions(locationPermissionsArray)
+      this.locationState = checkPass
+      if (checkPass) {
+        return
+      }
+      this.locationState = await permissionManager.requestPermissions(locationPermissionsArray)
+      event.geolocation.invoke(event.origin, this.locationState, true)
       let locationStorage = SPUtils.getBoolean(SPKey.PERMISSION_REQUEST_STATUS, false)
       if (!this.locationState) {
         if (!locationStorage) {
@@ -55,6 +61,7 @@ export class WebViewModel {
         }
       }
     } catch (err) {
+      event.geolocation.invoke(event.origin, false, true)
       Logger.error(TAG, 'locationStateManage异常错误')
     }
   }

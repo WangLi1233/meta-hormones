@@ -132,9 +132,12 @@ export struct WebLayout {
           // .javaScriptOnDocumentStart(this.scriptsStart)
         .attributeModifier(this.config.getObservedModifier())
         .javaScriptProxy(this.config.getJavaScriptProxy())
+        .onPermissionRequest((event) => {
+          Logger.debug(TAG,"FUCK", "onPermissionRequest")
+        })
         .onGeolocationShow((event: OnGeolocationShowEvent) => {
-          event.geolocation.invoke(event.origin, true, true)
-          this.viewModel.locationStateManage()
+          Logger.debug(TAG,"FUCK", "onGeolocationShow")
+          this.viewModel.locationStateManage(event)
         })
         .onPageBegin((event) => {
           this.viewModel.setLoadingProgress(0, true)
@@ -142,7 +145,7 @@ export struct WebLayout {
         })
         .onProgressChange((event) => {
           this.viewModel.setLoadingProgress(event.newProgress)
-          Logger.info(TAG, "onProgressChange", event.newProgress)
+          // Logger.info(TAG, "onProgressChange", event.newProgress)
         })
         .onPageEnd(() => {
           if (this.viewModel.webState != WebState.networkError) {
