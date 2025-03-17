@@ -18,5 +18,5 @@ export class AppConfig {
   static readonly icpNumber = "";
   /************************************url配置****************************************/
 
-  static readonly webUrl="https://fooddelivery.mykeeta.com/mpweb"
+  static readonly webUrl="https://waimai.gokoo.com"
 }
