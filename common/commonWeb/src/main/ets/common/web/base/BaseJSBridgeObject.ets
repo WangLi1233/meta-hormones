@@ -3,7 +3,9 @@ import { JSBridgeCallback } from '../callback/JSBridgeCallback'
 import { WebBridgeListener } from '../callback/WebBridgeListener'
 import { BaseBridgeData, JSBridgeCode } from './BaseBridgeData'
 
-type JSMethodParam = (data: Record<string, Object>, callback: JSBridgeCallback) => void | BaseBridgeData
+export type JSMethodData = Record<string, string | object> | boolean | number | string | object | undefined | null
+
+type JSMethodParam = (data: JSMethodData, callback: JSBridgeCallback) => void | BaseBridgeData
 type JsCallback = (jsMethodName: string, data: Object) => void
 
 export class BaseJSBridgeObject {
@@ -101,21 +103,21 @@ export class BaseJSBridgeObject {
 
     const resultData = new BaseBridgeData()
     const callback: JSBridgeCallback = {
-      onSuccess: (data: Record<string, Object>): void | BaseBridgeData => {
+      onSuccess: (data: JSMethodData): void | BaseBridgeData => {
         const res =
           this.newMethod(resultData, JSBridgeCode.success, data, appMethodName, jsMethodName, bridgeFlagData, isAsync)
         if (!isAsync) {
           return res
         }
       },
-      onFail: (data: Record<string, Object>): void | BaseBridgeData => {
+      onFail: (data: JSMethodData): void | BaseBridgeData => {
         const res =
           this.newMethod(resultData, JSBridgeCode.fail, data, appMethodName, jsMethodName, bridgeFlagData, isAsync)
         if (!isAsync) {
           return res
         }
       },
-      onCallback: (code: number, data: Record<string, Object>): void | BaseBridgeData => {
+      onCallback: (code: number, data: JSMethodData): void | BaseBridgeData => {
         const res = this.newMethod(resultData, code, data, appMethodName, jsMethodName, bridgeFlagData, isAsync)
         if (!isAsync) {
           return res
@@ -136,7 +138,7 @@ export class BaseJSBridgeObject {
     return result
   }
 
-  private newMethod(resultData: BaseBridgeData, bridgeCode: number, data: Record<string, Object>,
+  private newMethod(resultData: BaseBridgeData, bridgeCode: number, data: JSMethodData,
     appMethodName: string, jsMethodName: string, bridgeFlagData: Object, isAsync: boolean): void | BaseBridgeData {
     resultData.bridgeCode = bridgeCode
     resultData.bridgeData = data

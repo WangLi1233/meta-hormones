@@ -40,6 +40,9 @@
         ]
       }
     ],
+    "querySchemes": [
+      "alipays"
+    ],
     "requestPermissions": [
       /*------------获取网络权限权限------------------*/
       {

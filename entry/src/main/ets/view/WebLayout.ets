@@ -1,11 +1,14 @@
 import { webview } from '@kit.ArkWeb';
-import { BaseWebConfig, ILoadIntercept, InterceptHelper, IRequestIntercept } from 'commonweb';
+import { BaseWebConfig, ILoadIntercept, InterceptHelper, IRequestIntercept, JSMethodData } from 'commonweb';
 import { WebViewModel } from '../viewmodel/WebViewModel';
 import { Logger, Toast } from 'commonbase';
 import { Lifecycle } from '../utils/Lifecycle';
 import { WebBridgeType } from '../web/listener/WebBridgeListener';
 import { networkErrJudge } from '../web/constant/WebConstant';
 import { WebState } from '../web/constant/WebState';
+import { paymentService } from '@kit.PaymentKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { bundleManager, common } from '@kit.AbilityKit';
 
 const TAG = "WebLayout"
 
@@ -17,7 +20,7 @@ export struct WebLayout {
   @Param customUserAgent: string =
     // 'Mozilla/5.0 (iPad; CPU OS 13_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/109.0.0.0 Mobile/15E148 Safari/605.1.15';
     // 'Mozilla/5.0 (iPad; Linux; Android 10; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/109.0.0.0 Mobile Safari/604.1'
-  'Mozilla/5.0 (Linux; U; Android 14; zh-cn; 23127PN0CC Build/UKQ1.230804.001) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.118 Mobile Safari/537.36'
+    'Mozilla/5.0 (Linux; U; Android 14; zh-cn; 23127PN0CC Build/UKQ1.230804.001) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.118 Mobile Safari/537.36'
   @Param config: BaseWebConfig = new BaseWebConfig()
   @Param pageStartScript: string = "";
   @Param pageEndScript: string = "";
@@ -43,9 +46,6 @@ export struct WebLayout {
 
   dialogController: CustomDialogController | null = null;
 
-
-
-
   aboutToAppear() {
     if (this.loadInterceptList && this.loadInterceptList.length > 0) {
       this.loadInterceptList.sort((itemA: ILoadIntercept, itemB: ILoadIntercept) => {
@@ -69,7 +69,7 @@ export struct WebLayout {
       }
     }
     this.config.getJSBridge().setListener({
-      callback: (type: string, data: Object): void => {
+      callback: (type: string, data: JSMethodData): void => {
         if (type === WebBridgeType.showNetwork) {
           this.viewModel.webState = WebState.networkError
         }
@@ -82,6 +82,7 @@ export struct WebLayout {
 
   build() {
     RelativeContainer() {
+      // $rawfile('index.html')
       Web({ src: this.config.src, controller: this.config.controller })
         .zoomAccess(false)
         .metaViewport(true)
@@ -133,10 +134,10 @@ export struct WebLayout {
         .attributeModifier(this.config.getObservedModifier())
         .javaScriptProxy(this.config.getJavaScriptProxy())
         .onPermissionRequest((event) => {
-          Logger.debug(TAG,"FUCK", "onPermissionRequest")
+          Logger.debug(TAG, "FUCK", "onPermissionRequest")
         })
         .onGeolocationShow((event: OnGeolocationShowEvent) => {
-          Logger.debug(TAG,"FUCK", "onGeolocationShow")
+          Logger.debug(TAG, "FUCK", "onGeolocationShow")
           this.viewModel.locationStateManage(event)
         })
         .onPageBegin((event) => {
@@ -290,7 +291,6 @@ export struct WebLayout {
     .backgroundColor("#FFFFFFFF")
   }
 }
-
 
 
 // 在同一page页有两个Web组件。在WebComponent新开窗口时，会跳转到NewWebViewComp。

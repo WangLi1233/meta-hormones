@@ -3,33 +3,40 @@
 <html>
 <meta charset="utf-8">
 <body>
-<button type="button" onclick="bridge()" style="width:200px;height:200px;"  >Click Me!同步方法</button>
-<button type="button" onclick="htmlTest()" style="width:200px;height:200px;">Click Me!异步方法</button>
+<button type="button" onclick="takeCashierPicker()" style="width:200px;height:200px;">takeCashierPicker</button>
+<button type="button" onclick="takeRequestPayment()" style="width:200px;height:200px;">takeRequestPayment</button>
 <p id="demo"></p>
 <p id="webDemo"></p>
 </body>
 <script type="text/javascript">
 
-    function bridge() {
-      window.jsBridge.jsBridgeMethod({
-          "appMethodName": "showNetworkError",
-          "bridgeData": {},
-          "jsMethodName": "showNetworkErrorCb",
-          "bridgeFlagData": {},
-          "bridgeFlagData": {},
-          "bridgeCode": "",
+    function takeCashierPicker(result) {
+      window.harmonyos.asyncJsBridgeMethod({
+          "appMethodName": "cashierPicker",
+          "bridgeData": {
+            tradeSummary:"",
+            amount:"",
+            currency:"",
+            extraInfo:{}
+          },
+          "jsMethodName": "cashPickerResult",
         })
     }
 
-    function htmlTest() {
-      window.jsBridge.asyncJsBridgeMethod({
-          "appMethodName": "showNetworkError",
-          "bridgeData": {},
-          "jsMethodName": "showNetworkErrorCb",
-          "bridgeFlagData": {},
-          "bridgeFlagData": {},
-          "bridgeCode": "",
+    function takeRequestPayment(result) {
+      window.harmonyos.asyncJsBridgeMethod({
+          "appMethodName": "requestPayment",
+          "bridgeData": 'alipay://asdasdasdasdsad',
+          "jsMethodName": "requestPaymentResult",
         })
+    }
+
+    function cashPickerResult(result){
+      console.log(JSON.stringify(result))
+    }
+
+    function requestPaymentResult(result){
+      console.log(JSON.stringify(result))
     }
 
 </script>

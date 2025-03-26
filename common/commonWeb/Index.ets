@@ -1,4 +1,4 @@
-export { BaseJSBridgeObject } from "./src/main/ets/common/web/base/BaseJSBridgeObject"
+export { BaseJSBridgeObject, JSMethodData } from "./src/main/ets/common/web/base/BaseJSBridgeObject"
 
 export { BaseWebAttributeModifier } from "./src/main/ets/common/web/base/BaseWebAttributeModifier"
 

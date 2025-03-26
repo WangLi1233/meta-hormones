@@ -1,7 +1,8 @@
 import { BaseBridgeData } from "../base/BaseBridgeData";
+import { JSMethodData } from "../base/BaseJSBridgeObject";
 
 export interface JSBridgeCallback{
-  onSuccess:(data:Record<string,Object>)=>void|BaseBridgeData
-  onFail:(data:Record<string,Object>)=>void|BaseBridgeData
-  onCallback:(code:number,data:Record<string,Object>)=>void|BaseBridgeData
+  onSuccess:(data:JSMethodData)=>void|BaseBridgeData
+  onFail:(data:JSMethodData)=>void|BaseBridgeData
+  onCallback:(code:number,data:JSMethodData)=>void|BaseBridgeData
 }

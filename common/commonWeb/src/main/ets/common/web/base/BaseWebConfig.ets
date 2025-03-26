@@ -80,6 +80,6 @@ export class BaseWebConfig {
   }
 
   public getBridgeMethodName() {
-    return "jsBridge"
+    return "harmonyos"
   }
 }

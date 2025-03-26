@@ -1,3 +1,5 @@
+import { JSMethodData } from "./BaseJSBridgeObject"
+
 export enum JSBridgeCode {
   success = 1,
   fail = 0
@@ -5,7 +7,7 @@ export enum JSBridgeCode {
 
 export class BaseBridgeData {
   public bridgeCode?: number
-  public bridgeData: Record<string, Object> = {}
+  public bridgeData?: JSMethodData
   public appMethodName: string = ""
   public jsMethodName: string = ""
   public bridgeFlagData?: Object
