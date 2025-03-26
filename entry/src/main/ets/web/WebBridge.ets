@@ -94,11 +94,22 @@ export class WebBridge extends BaseJSBridgeObject {
   async cashierPicker(paymentInfo: paymentService.PaymentInfo,
     callback: JSBridgeCallback){
     let context = getContext(this) as common.UIAbilityContext;
-    if (!isAlipayAppExist()) {
-      Toast.show('暂未安装支付宝，请先去华为应用市场安装')
-      callback.onFail({ code: 9630, message: '未安装支付宝' } as BusinessError)
-      return
+    if(paymentInfo.extraInfo && JSON.parse(paymentInfo.extraInfo).selectedPaymentType === "wechat_pay"){
+      if (!isWechatAppExist()) {
+        Toast.show('暂未安装微信，请先去华为应用市场安装')
+        callback.onFail({ code: 9630, message: '未安装微信' } as BusinessError)
+        return
+      }
     }
+    if(paymentInfo.extraInfo && JSON.parse(paymentInfo.extraInfo).selectedPaymentType === "ali_pay"){
+      if (!isAlipayAppExist()) {
+        Toast.show('暂未安装支付宝，请先去华为应用市场安装')
+        callback.onFail({ code: 9630, message: '未安装支付宝' } as BusinessError)
+        return
+      }
+    }
+
+
     Logger.info('pay_log cashierPicker judgeIsInstallAlipay的参数：', isAlipayAppExist());
     Logger.info('pay_log cashierPicker 开始执行，接受到的参数：', JSON.stringify(paymentInfo));
     let paymentResult: paymentService.PickerResult | BusinessError = {}
@@ -144,6 +155,21 @@ const isAlipayAppExist = (): boolean => {
   let exist = false;
   try {
     let link = 'alipays://platformapi/startapp?appId=20000067';
+    let data: boolean = bundleManager.canOpenLink(link);
+    exist = data;
+    Logger.info('pay_log', 'canOpenLink successfully: %{public}s', JSON.stringify(data));
+  } catch (error) {
+    let message = (error as BusinessError).message;
+    Logger.error('pay_log', 'canOpenLink failed: %{public}s', message);
+    exist = false;
+  }
+  return exist
+}
+
+const isWechatAppExist = (): boolean => {
+  let exist = false;
+  try {
+    let link = 'weixin://scanqrcode';
     let data: boolean = bundleManager.canOpenLink(link);
     exist = data;
     Logger.info('pay_log', 'canOpenLink successfully: %{public}s', JSON.stringify(data));

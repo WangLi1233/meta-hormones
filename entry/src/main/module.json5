@@ -41,7 +41,8 @@
       }
     ],
     "querySchemes": [
-      "alipays"
+      "alipays",
+      "weixin",
     ],
     "requestPermissions": [
       /*------------获取网络权限权限------------------*/

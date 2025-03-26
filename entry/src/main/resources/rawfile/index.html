@@ -17,7 +17,7 @@
             tradeSummary:"",
             amount:"",
             currency:"",
-            extraInfo:{}
+            extraInfo: '{"selectedPaymentType": "wechat_pay"}'
           },
           "jsMethodName": "cashPickerResult",
         })
@@ -25,6 +25,7 @@
 
     function takeRequestPayment(result) {
       window.harmonyos.asyncJsBridgeMethod({
+
           "appMethodName": "requestPayment",
           "bridgeData": 'alipay://asdasdasdasdsad',
           "jsMethodName": "requestPaymentResult",
