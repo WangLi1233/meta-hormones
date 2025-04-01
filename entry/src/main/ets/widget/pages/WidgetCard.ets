@@ -4,7 +4,7 @@ struct WidgetCard {
   /*
    * The title.
    */
-  readonly TITLE: string = 'Gokoo';
+  readonly TITLE: string = '悟空海外';
   /*
    * The action type.
    */
