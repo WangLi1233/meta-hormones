@@ -28,7 +28,7 @@ export class BaseWebConfig {
     }
     if (this.jsBridge?.jsCallback) {
       this.jsBridge.jsCallback = (jsMethodName: string, data: Object) => {
-        this.controller?.runJavaScript(jsMethodName + "(" + data + ")")
+        this.controller?.runJavaScript(jsMethodName + "(" + JSON.stringify(data) + ")")
       }
     }
   }
