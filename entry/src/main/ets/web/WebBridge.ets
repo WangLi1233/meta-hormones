@@ -120,6 +120,7 @@ export class WebBridge extends BaseJSBridgeObject {
     } catch (error) {
       paymentResult = error
       Logger.info('pay_log cashierPicker error', JSON.stringify(error));
+      callback.onFail(paymentResult)
     }
     Logger.info('pay_log cashierPicker End', JSON.stringify(paymentResult));
     callback.onSuccess(paymentResult)

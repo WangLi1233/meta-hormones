@@ -44,7 +44,7 @@ export class BaseWebConfig {
   public setJSBridgeObj(jsBridge: BaseJSBridgeObject) {
     this.jsBridge = jsBridge
     this.jsBridge.jsCallback = (jsMethodName: string, data: Object) => {
-      this.controller?.runJavaScript(jsMethodName + "(" + data + ")")
+      this.controller?.runJavaScript(jsMethodName + "(" + JSON.stringify(data) + ")")
     }
     this.javaScriptProxy.object = jsBridge
   }
