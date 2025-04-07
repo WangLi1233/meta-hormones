@@ -27,15 +27,18 @@ struct WidgetCard {
   readonly FULL_HEIGHT_PERCENT: string = '100%';
 
   build() {
-    Row() {
-      Column() {
+    Row({space: 6}) {
+      Image($r("app.media.icon")).width(32).aspectRatio(1).margin({ right:20 })
+      Column({space: 4}) {
         Text(this.TITLE)
           .fontSize($r('app.float.font_size'))
           .fontWeight(FontWeight.Medium)
           .fontColor($r('app.color.item_title_font'))
+          .maxLines(1)
       }
-      .width(this.FULL_WIDTH_PERCENT)
     }
+    .padding({ left: 15, right: 15 })
+    .width(this.FULL_WIDTH_PERCENT)
     .height(this.FULL_HEIGHT_PERCENT)
     .onClick(() => {
       postCardAction(this, {
