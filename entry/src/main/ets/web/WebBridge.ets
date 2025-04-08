@@ -136,15 +136,16 @@ export class WebBridge extends BaseJSBridgeObject {
     } else {
       _orderStr = JSON.stringify(orderStr)
     }
-    let data = null
+    let data : paymentService.PayResult | BusinessError = {}
     try {
       Logger.info('pay_log requestPayment 调用执行, 传参 ', _orderStr);
       console.log('pay_log 调用执行, 传参 ', _orderStr)
-      await paymentService.requestPayment(context, _orderStr, 'AP') // 正式调用
+      data = await paymentService.requestPayment(context, _orderStr, 'AP') // 正式调用
       Logger.info('pay_log requestPayment 执行成功');
     } catch (error) {
       Logger.info('pay_log requestPayment error', JSON.stringify(error));
       data = error
+      callback.onFail(data)
     }
     Logger.info('pay_log requestPayment End', JSON.stringify(data));
     callback.onSuccess(data)
