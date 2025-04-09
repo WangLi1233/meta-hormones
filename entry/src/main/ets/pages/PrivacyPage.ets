@@ -50,7 +50,7 @@ struct PrivacyPage {
           .fontWeight(FontWeight.Medium)
           .fontFamily('HarmonyOS Sans SC-Medium')
         Text() {
-          Span('欢迎使用出境服务，我们非常重视您的个人信息和隐私保护，在您使用“出境服务”之前，请您仔细阅读')
+          Span('欢迎使用悟空外卖，我们非常重视您的个人信息和隐私保护，在您使用“悟空外卖”之前，请您仔细阅读')
           Span('《隐私政策》')
             .fontColor('rgba(0, 109, 242, 1)')
             .onClick((event) => {

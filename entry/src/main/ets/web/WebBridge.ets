@@ -94,14 +94,14 @@ export class WebBridge extends BaseJSBridgeObject {
   async cashierPicker(paymentInfo: paymentService.PaymentInfo,
     callback: JSBridgeCallback){
     let context = getContext(this) as common.UIAbilityContext;
-    if(paymentInfo.extraInfo && JSON.parse(paymentInfo.extraInfo).selectedPaymentType === "wechat_pay"){
+    if(paymentInfo.extraInfo && JSON.parse(paymentInfo.extraInfo).selectPayType === "wechat_pay"){
       if (!isWechatAppExist()) {
         Toast.show('暂未安装微信，请先去华为应用市场安装')
         callback.onFail({ code: 9630, message: '未安装微信' } as BusinessError)
         return
       }
     }
-    if(paymentInfo.extraInfo && JSON.parse(paymentInfo.extraInfo).selectedPaymentType === "ali_pay"){
+    if(paymentInfo.extraInfo && JSON.parse(paymentInfo.extraInfo).selectPayType === "ali_pay"){
       if (!isAlipayAppExist()) {
         Toast.show('暂未安装支付宝，请先去华为应用市场安装')
         callback.onFail({ code: 9630, message: '未安装支付宝' } as BusinessError)
