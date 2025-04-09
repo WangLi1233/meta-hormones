@@ -3,8 +3,9 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 import { AppInit } from '../AppInit';
 import { webview } from '@kit.ArkWeb';
-import { WindowUtils } from 'commonbase';
+import { SPUtils, WindowUtils } from 'commonbase';
 import { AppConfig } from '../AppConfig';
+import { SPKey } from '../constant/Constant';
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
@@ -26,7 +27,12 @@ export default class EntryAbility extends UIAbility {
       WindowUtils.getEntryWindow().setWindowAvoidArea(res)
       res.setWindowLayoutFullScreen(true)
     })
-    windowStage.loadContent('pages/Index', (err) => {
+
+    let flag: boolean = SPUtils.getBoolean(SPKey.privacyAuthInfo, false)
+
+    let url = flag ? 'pages/Index' : 'pages/PrivacyPage'
+
+    windowStage.loadContent(url, (err) => {
       if (err.code) {
         hilog.error(0x0000, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err) ?? '');
         return;
