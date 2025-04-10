@@ -27,42 +27,53 @@ export class WebViewModel {
   }
 
   async locationStateManage(event: OnGeolocationShowEvent) {
-    try {
-      let checkPass: boolean = permissionManager.checkPermissions(locationPermissionsArray)
-      this.locationState = checkPass
-      if (checkPass) {
-        return
-      }
-      this.locationState = await permissionManager.requestPermissions(locationPermissionsArray)
+    let checkPass: boolean = permissionManager.checkPermissions(locationPermissionsArray)
+    this.locationState = checkPass
+    if (checkPass) {
       event.geolocation.invoke(event.origin, this.locationState, true)
-      let locationStorage = SPUtils.getBoolean(SPKey.PERMISSION_REQUEST_STATUS, false)
-      if (!this.locationState) {
-        if (!locationStorage) {
-          AlertDialog.show({
-            title: '开启权限',
-            message: '位置权限已关闭，请允许我们访问您的位置信息，否则将无法使用部分功能。',
-            primaryButton: {
-              value: '打开设置页',
-              action: () => {
-                permissionManager.openPermissionSettingPage()
-              }
-            },
-            secondaryButton: {
-              value: '取消',
-              action: () => {
-                SPUtils.putBoolean(SPKey.PERMISSION_REQUEST_STATUS, true)
-                Toast.show('由于您拒绝了定位请求我们无法为您提供基于位置的服务，请在设置中重新考虑。')
-              }
-            },
-            cancel: () => {
-              SPUtils.putBoolean(SPKey.PERMISSION_REQUEST_STATUS, true)
-            }
-          })
-        }
+      return
+    }
+    try {
+      this.locationState = await permissionManager.requestPermissions(locationPermissionsArray)
+      // event.geolocation.invoke(event.origin, this.locationState, true)
+      if (this.locationState) {
+        event.geolocation.invoke(event.origin, this.locationState, true)
+      }else{
+        this.deindPer()
       }
     } catch (err) {
+      this.deindPer()
+      Logger.debug(TAG, "FUCK", err)
       event.geolocation.invoke(event.origin, false, true)
-      Logger.error(TAG, 'locationStateManage异常错误')
+      Logger.debug(TAG, "FUCK", 'locationStateManage异常错误', err)
+    }
+  }
+
+  private deindPer(){
+    let locationStorage = SPUtils.getBoolean(SPKey.PERMISSION_REQUEST_STATUS, false)
+    if (!this.locationState) {
+      if (!locationStorage) {
+        AlertDialog.show({
+          title: '开启权限',
+          message: '位置权限已关闭，请允许我们访问您的位置信息，否则将无法使用部分功能。',
+          primaryButton: {
+            value: '打开设置页',
+            action: () => {
+              permissionManager.openPermissionSettingPage()
+            }
+          },
+          secondaryButton: {
+            value: '取消',
+            action: () => {
+              SPUtils.putBoolean(SPKey.PERMISSION_REQUEST_STATUS, true)
+              Toast.show('由于您拒绝了定位请求我们无法为您提供基于位置的服务，请在设置中重新考虑。')
+            }
+          },
+          cancel: () => {
+            SPUtils.putBoolean(SPKey.PERMISSION_REQUEST_STATUS, true)
+          }
+        })
+      }
     }
   }
 }

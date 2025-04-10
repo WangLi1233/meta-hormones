@@ -30,7 +30,7 @@
     },
     {
       "name": "location_reason",
-      "value": "In order to show you your current location information, which is only used for the display of this application and strictly confidential."
+      "value": "获取精确的定位用于应用内部分服务使用"
     },
     {
       "name": "reason_background",
