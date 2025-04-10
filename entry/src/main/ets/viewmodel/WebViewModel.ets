@@ -30,21 +30,21 @@ export class WebViewModel {
     let checkPass: boolean = permissionManager.checkPermissions(locationPermissionsArray)
     this.locationState = checkPass
     if (checkPass) {
-      event.geolocation.invoke(event.origin, this.locationState, true)
+      event.geolocation.invoke(event.origin, this.locationState, false)
       return
     }
     try {
       this.locationState = await permissionManager.requestPermissions(locationPermissionsArray)
       // event.geolocation.invoke(event.origin, this.locationState, true)
       if (this.locationState) {
-        event.geolocation.invoke(event.origin, this.locationState, true)
+        event.geolocation.invoke(event.origin, this.locationState, false)
       }else{
         this.deindPer()
       }
     } catch (err) {
       this.deindPer()
       Logger.debug(TAG, "FUCK", err)
-      event.geolocation.invoke(event.origin, false, true)
+      event.geolocation.invoke(event.origin, false, false)
       Logger.debug(TAG, "FUCK", 'locationStateManage异常错误', err)
     }
   }

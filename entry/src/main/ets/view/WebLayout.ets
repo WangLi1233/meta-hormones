@@ -9,6 +9,7 @@ import { WebState } from '../web/constant/WebState';
 import { paymentService } from '@kit.PaymentKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { bundleManager, common } from '@kit.AbilityKit';
+import { WebGeolocationImpl } from '../utils/WebGeolocationImpl';
 
 const TAG = "WebLayout"
 
@@ -29,6 +30,7 @@ export struct WebLayout {
   @Param requestIntercept: IRequestIntercept[] = []
   // @Param scriptsStart: Array<ScriptItem> = [{ script: "", scriptRules: ["*"] }];
   // @Param scriptsEnd: Array<ScriptItem> = [{ script: "", scriptRules: ["*"] }];
+  private eventGeolocation?: WebGeolocationImpl = new WebGeolocationImpl()
 
   isControllerAttached: boolean = false
   private interceptHelper?: InterceptHelper
@@ -136,9 +138,13 @@ export struct WebLayout {
         .onPermissionRequest((event) => {
           Logger.debug(TAG, "FUCK", "onPermissionRequest")
         })
+        .onGeolocationHide(()=>{
+          this.eventGeolocation?.onWebGeolocationHide()
+        })
         .onGeolocationShow((event: OnGeolocationShowEvent) => {
+          this.eventGeolocation?.onWebGeolocationShow(event)
           Logger.debug(TAG, "FUCK", "onGeolocationShow")
-          this.viewModel.locationStateManage(event)
+          // this.viewModel.locationStateManage(event)
         })
         .onPageBegin((event) => {
           this.viewModel.setLoadingProgress(0, true)
