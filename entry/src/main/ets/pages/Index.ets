@@ -33,6 +33,8 @@ struct Index {
         listener: this.listener,
         webDebug: true,
         config: this.config,
+        domStartScript: WebScript.domStartScript,
+        domEndScript: WebScript.domEndScript,
         pageStartScript: WebScript.pageStartScript,
         pageEndScript: WebScript.pageEndScript,
         whiteScreenScript: WebScript.whiteScreenScript,
@@ -88,7 +90,7 @@ struct Index {
           left: { anchor: "home", align: HorizontalAlign.End },
           center: { anchor: "__container__", align: VerticalAlign.Center },
         })
-      Text("悟空外卖")
+      Text("迪拜旅游局")
         .id("title")
         .fontColor('#FF000000')
         .fontSize(20)

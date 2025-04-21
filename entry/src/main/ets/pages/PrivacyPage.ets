@@ -50,13 +50,13 @@ struct PrivacyPage {
           .fontWeight(FontWeight.Medium)
           .fontFamily('HarmonyOS Sans SC-Medium')
         Text() {
-          Span('欢迎使用悟空外卖，我们非常重视您的个人信息和隐私保护，在您使用“悟空外卖”之前，请您仔细阅读')
+          Span('欢迎使用迪拜旅游局，我们非常重视您的个人信息和隐私保护，在您使用“迪拜旅游局”之前，请您仔细阅读')
           Span('《隐私政策》')
             .fontColor('rgba(0, 109, 242, 1)')
             .onClick((event) => {
               let contentNode: ComponentContent<Object> =
                 new ComponentContent(this.ctx, wrapBuilder(PrivacyTextBuilder),
-                  new PrivacyTextModel("https://www.ortmg.com/page/privacy_protocol.html", "隐私政策"));
+                  new PrivacyTextModel("https://www.visitdubai.com/zh/privacy-notice", "隐私政策"));
               PromptActionClass.openDialog(contentNode)
             })
           Span('和')
@@ -65,7 +65,7 @@ struct PrivacyPage {
             .onClick((event) => {
               let contentNode: ComponentContent<Object> =
                 new ComponentContent(this.ctx, wrapBuilder(PrivacyTextBuilder),
-                  new PrivacyTextModel("https://www.ortmg.com/page/protocol", "用户协议"));
+                  new PrivacyTextModel("https://www.visitdubai.com/zh/terms-of-use", "用户协议"));
               PromptActionClass.openDialog(contentNode)
             })
           Span('，我们将严格按照您同意的各项条款使用您的个人信息，以便为您提供更好的服务。')

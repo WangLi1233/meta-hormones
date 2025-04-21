@@ -4,7 +4,7 @@ struct WidgetCard {
   /*
    * The title.
    */
-  readonly TITLE: string = '悟空外卖';
+  readonly TITLE: string = '迪拜旅游局';
   /*
    * The action type.
    */
@@ -37,7 +37,7 @@ struct WidgetCard {
           .maxLines(1)
       }
     }
-    .padding({ left: 15, right: 15 })
+    .padding({ left: 15, right: 20 })
     .width(this.FULL_WIDTH_PERCENT)
     .height(this.FULL_HEIGHT_PERCENT)
     .onClick(() => {

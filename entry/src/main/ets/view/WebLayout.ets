@@ -23,6 +23,8 @@ export struct WebLayout {
     // 'Mozilla/5.0 (iPad; Linux; Android 10; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/109.0.0.0 Mobile Safari/604.1'
     'Mozilla/5.0 (Linux; U; Android 14; zh-cn; 23127PN0CC Build/UKQ1.230804.001) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.118 Mobile Safari/537.36'
   @Param config: BaseWebConfig = new BaseWebConfig()
+  @Param domStartScript: string = "";
+  @Param domEndScript: string = "";
   @Param pageStartScript: string = "";
   @Param pageEndScript: string = "";
   @Param whiteScreenScript: string = "";
@@ -95,7 +97,7 @@ export struct WebLayout {
         .horizontalScrollBarAccess(false)
         .verticalScrollBarAccess(false)
         .geolocationAccess(true)
-        .multiWindowAccess(true)
+        .multiWindowAccess(false)
         .onWindowNew((event) => {
           if (this.dialogController) {
             this.dialogController.close();
@@ -146,6 +148,15 @@ export struct WebLayout {
           Logger.debug(TAG, "FUCK", "onGeolocationShow")
           // this.viewModel.locationStateManage(event)
         })
+        .onConsole((event) => {
+          if (event) {
+            console.log('getMessage:' + event.message.getMessage());
+            console.log('getSourceId:' + event.message.getSourceId());
+            console.log('getLineNumber:' + event.message.getLineNumber());
+            console.log('getMessageLevel:' + event.message.getMessageLevel());
+          }
+          return false;
+        })
         .onPageBegin((event) => {
           this.viewModel.setLoadingProgress(0, true)
           Logger.info(TAG, "onPageBegin", event)
@@ -154,6 +165,8 @@ export struct WebLayout {
           this.viewModel.setLoadingProgress(event.newProgress)
           // Logger.info(TAG, "onProgressChange", event.newProgress)
         })
+        .javaScriptOnDocumentStart([{scriptRules: ["*"], script: this.domStartScript}])
+        .javaScriptOnDocumentEnd([{scriptRules: ["*"], script: this.domEndScript}])
         .onPageEnd(() => {
           if (this.viewModel.webState != WebState.networkError) {
             this.viewModel.webState = WebState.loadComplete
