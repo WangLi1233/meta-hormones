@@ -50,6 +50,34 @@ try {
         return true;
   }
   appendStyle()
+
+const bookingObserver1 = new MutationObserver((mutationsList, observer) => {
+
+            // 选择所有class为cc-summary的元素
+           const loginImg1 = document.querySelector('img[src*="-/media/Common/icons-and-logos/navbar/login.svg"]')
+            if (loginImg1) {
+               // 替换src属性为指定的url标签格式
+              loginImg1.src = 'https://cdn-test.chujingservice.com/file/cabf983c38d9a0bdd04459cf97b1f3a8.svg';
+              console.log('src已替换为新的url格式',loginImg1.src);
+              // bookingObserver1.disconnect();
+            } else {
+                console.log('未找到loginImg1.src的元素');
+            }
+
+            const imgElement = document.querySelector('img[src="-/media/Common/logos/logo-dubai-grey-75x29.svg?h=29&iar=0&w=75"]');
+
+              if (imgElement) {
+                // 替换src属性为指定的url标签格式
+                imgElement.src = 'https://cdn-test.chujingservice.com/file/cef1f669b23c28d112b99b293e9cfdc8.svg';
+                  console.log('src已替换为新的url格式');
+
+              } else {
+                  console.log('未找到匹配的img元素222');
+              }
+        })
+        // 开始观察
+        bookingObserver1.observe(document.body, { childList: true, subtree: true });
+
   function transImg(){
 
     var originFetch = window.fetch;
@@ -64,23 +92,8 @@ try {
     }
 
 
-    const imgElement = document.querySelector('img[src="-/media/Common/logos/logo-dubai-grey-75x29.svg?h=29&iar=0&w=75"]');
-    const loginImg = document.querySelector('img[src="-/media/Common/icons-and-logos/navbar/login.svg?h=400&iar=0&w=400"]')
-    if (imgElement) {
-    // 替换src属性为指定的url标签格式
-    imgElement.src = 'https://www.visitdubai.com/en/-/media/Common/logos/logo-dubai-grey-75x29.svg?h=29&iar=0&w=75';
-        console.log('src已替换为新的url格式');
-    } else {
-        console.log('未找到匹配的img元素');
-    }
 
-    if (loginImg) {
-    // 替换src属性为指定的url标签格式
-    loginImg.src = 'https://www.visitdubai.com/en/-/media/Common/icons-and-logos/navbar/login.svg?h=400&iar=0&w=400';
-        console.log('src已替换为新的url格式');
-    } else {
-        console.log('未找到匹配的img元素');
-    }
+
 
 
     const aElements = document.querySelectorAll('a[href*="/plan-your-trip/dubai-apps"]');
@@ -134,7 +147,108 @@ console.log('VisitDubai-end js init end=====>');`
   // 页面开始加载js脚本
   static readonly pageStartScript= ``
   // 页面加载完成js脚本
-  static readonly pageEndScript= ``
+  static readonly pageEndScript= `
+console.log("pageStart===================>start")
+try {
+    function appendStyle() {
+        console.log(document.head, '=============head')
+        let allStyle = "";
+        //隐藏扫描按钮 .global-mobile-download-app-notification { display:none; } .h-\u0024mobileDlAppNotificationHeight{ height: 0; }
+        const downloadStyle = ".global-mobile-download-app-notification,.global-header-notification { display:none!important; }.h-\u0024mobileDlAppNotificationHeight{ height: 0; }"
+        allStyle = downloadStyle;
+        const styleId = 'arkweb-malaysiaairlines';
+        let styleDom = document.getElementById(styleId);
+        if (!styleDom) {
+            styleDom = document.createElement('style');
+            styleDom.id = styleId;
+        }
+        styleDom.innerText = allStyle;
+        if (!document.head) return false;
+        document.head.appendChild(styleDom)
+
+
+
+        return true;
+    }
+
+    const observer = new MutationObserver((mutationsList, observer) => {
+     // 获取类为 global-header 的元素
+                      const globalHeader = document.querySelector('.global-header');
+                        console.log(globalHeader,'遍历其前面的所有兄弟元素并隐藏111111111')
+                      if(globalHeader){
+                          // 遍历其前面的所有兄弟元素并隐藏
+                          console.log(globalHeader,'遍历其前面的所有兄弟元素并隐藏')
+
+                        // 如果找到了 global-header 元素
+                        if (globalHeader) {
+                            // 遍历其前面的所有兄弟元素并隐藏
+                            let prevElement = globalHeader.previousElementSibling;
+                            while (prevElement) {
+                                prevElement.style.display = 'none';
+                                prevElement = prevElement.previousElementSibling;
+                            }
+                        } else {
+                            console.log('未找到 class 为 global-header 的元素');
+                        }
+
+
+                      }
+        const btn = document.querySelector('.HomepageLayout .AEMContainer .MobileDownloadAppNotification button')
+        if(btn) {
+          btn.click()
+          observer.disconnect(); // 停止监听
+        }
+    })
+    // 开始观察
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    function pollFunction(func, times = 2, interval = 200) {
+  let count = 0
+  // 设置轮询定时器
+  const timerId = setInterval(() => {
+    // 如果执行次数达到上限，停止轮询并清除定时器
+    if (count >= times) {
+      clearInterval(timerId)
+      console.log('Reached maximum execution count, stopping polling.')
+      return
+    }
+    // 执行传入的函数，并接收其返回值
+    const result = func()
+    // 如果返回值满足条件，则停止轮询并清除定时器
+    if (result === true) {
+      clearInterval(timerId)
+      console.log('Condition met, stopping polling.')
+      return
+    }
+    // 增加计数器
+    count++
+  }, interval)
+}
+        pollFunction(appendStyle, 5, 100)
+    window.addEventListener('DOMContentLoaded', (event) => {
+        let timer;
+        const observer = new MutationObserver(() => {
+
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                const saveCookie = document.querySelector(".cookie-accept-all-cta")
+                console.log(saveCookie, "=============")
+                if (saveCookie && saveCookie.querySelector("button")) {
+                    saveCookie.querySelector("button").click();
+
+                    observer.disconnect();
+                }
+            }, 200); // 延迟 300ms 检测
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+        // 设置超时自动停止（避免长期占用内存）
+        setTimeout(() => observer.disconnect(), 10000); // 10 秒后停止
+    })
+} catch (error) {
+    console.error(error, '================================');
+}
+console.log("pageStart===================>end")
+  `
   // 页面白屏检测js脚本
   static readonly whiteScreenScript= `console.log('webview白屏检测 =========')
 // 添加白屏计数器
