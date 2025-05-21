@@ -65,6 +65,19 @@
           "signAlg": "SHA256withECDSA",
           "storeFile": "./sign_abroad/ChenTuCommon.p12"
         }
+      },
+      {
+        "name": "visitDubaiDebug",
+        "type": "HarmonyOS",
+        "material": {
+          "storePassword": "000000198820A1FB3D4947B8A11E0BD2E3FA069EF4550CA76C98291FAD95ABD9850567C5D070A8F298",
+          "certpath": "D:/project/AtomicService_ZenHotel/sign/debug/visitDubai_debug.cer",
+          "keyAlias": "VISITDUBAI",
+          "keyPassword": "00000019C12A9241A5FCA35D35AA069326305CA6C063BF6409DBD0784DC1E3EC773856BB039FF90BC0",
+          "profile": "D:/project/AtomicService_ZenHotel/sign/debug/visitDubai_dubgDebug.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "D:/project/AtomicService_ZenHotel/sign/visitDubai_debug.p12"
+        }
       }
     ],
     "products": [
@@ -152,6 +165,23 @@
             }
           }
         }
+      },
+      {
+        "name": "visitDubaiDebug",
+        "signingConfig": "visitDubaiDebug",
+        "compatibleSdkVersion": "5.0.1(13)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          },
+          "arkOptions": {
+            "buildProfileFields": {
+              "isRunTest": true
+            }
+          }
+        }
       }
     ],
     "buildModeSet": [
@@ -175,7 +205,8 @@
             "ChenTu",
             "ChenTu_Debug",
             "Abroad",
-            "Abroad_Debug"
+            "Abroad_Debug",
+            "visitDubaiDebug",
           ]
         }
       ]
