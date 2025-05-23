@@ -50,7 +50,7 @@ struct PrivacyPage {
           .fontWeight(FontWeight.Medium)
           .fontFamily('HarmonyOS Sans SC-Medium')
         Text() {
-          Span('欢迎使用VisitDubai，我们非常重视您的个人信息和隐私保护，在您使用“VisitDubai”之前，请您仔细阅读')
+          Span('欢迎使用Visit Dubai - Official Guide，我们非常重视您的个人信息和隐私保护，在您使用“Visit Dubai - Official Guide”之前，请您仔细阅读')
           Span('《隐私政策》')
             .fontColor('rgba(0, 109, 242, 1)')
             .onClick((event) => {

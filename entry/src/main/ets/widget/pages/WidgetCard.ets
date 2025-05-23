@@ -4,7 +4,7 @@ struct WidgetCard {
   /*
    * The title.
    */
-  readonly TITLE: string = 'VisitDubai';
+  readonly TITLE: string = 'Visit Dubai - Official Guide';
   readonly SUB_TITLE: string = '欢迎探索迪拜无限可能';
   /*
    * The action type.
@@ -35,7 +35,7 @@ struct WidgetCard {
           .fontSize($r('app.float.font_size'))
           .fontWeight(FontWeight.Medium)
           .fontColor($r('app.color.item_title_font'))
-          .maxLines(1)
+          .maxLines(2)
         Text(this.SUB_TITLE)
           .fontSize(9)
           .lineHeight(12)

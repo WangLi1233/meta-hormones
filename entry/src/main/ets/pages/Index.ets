@@ -90,10 +90,10 @@ struct Index {
           left: { anchor: "home", align: HorizontalAlign.End },
           center: { anchor: "__container__", align: VerticalAlign.Center },
         })
-      Text("VisitDubai")
+      Text("Visit Dubai - Official Guide")
         .id("title")
         .fontColor('#FF000000')
-        .fontSize(20)
+        .fontSize(14)
         .fontFamily('HarmonyOS Sans SC-Bold')
         .fontWeight(500)
         .alignRules({
