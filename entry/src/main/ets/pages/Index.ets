@@ -90,7 +90,7 @@ struct Index {
           left: { anchor: "home", align: HorizontalAlign.End },
           center: { anchor: "__container__", align: VerticalAlign.Center },
         })
-      Text("迪拜旅游局")
+      Text("VisitDubai")
         .id("title")
         .fontColor('#FF000000')
         .fontSize(20)

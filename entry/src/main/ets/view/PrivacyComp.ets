@@ -5,6 +5,7 @@ import { WebBridge } from '../web/WebBridge'
 import { NoFastClick, PromptActionClass, WindowUtils } from 'commonbase'
 import { WebLayout } from './WebLayout'
 import { WebScript } from '../WebScript'
+import { PrivacyWebScript } from '../PrivacyWebScript'
 import { CustomLoadIntercept, CustomLoadIntercept2 } from '../web/intercept/CustomLoadIntercept'
 import { CustomRequestIntercept, CustomRequestIntercept2 } from '../web/intercept/CustomRequestIntercept'
 
@@ -23,6 +24,7 @@ export struct PrivacyComp {
     this.config.init(this.url, this.controller)
     this.config.getAttribute().width("100%").layoutWeight(1)
     this.config.setJSBridgeObj(this.webBridge)
+
   }
 
   build() {
@@ -32,9 +34,10 @@ export struct PrivacyComp {
         listener: this.listener,
         webDebug: true,
         config: this.config,
-        pageStartScript: WebScript.pageStartScript,
-        pageEndScript: WebScript.pageEndScript,
-        whiteScreenScript: WebScript.whiteScreenScript,
+        domEndScript:PrivacyWebScript.domEndScript,
+        pageStartScript: PrivacyWebScript.pageStartScript,
+        pageEndScript: PrivacyWebScript.pageEndScript,
+        whiteScreenScript: PrivacyWebScript.whiteScreenScript,
         loadInterceptList: [new CustomLoadIntercept(), new CustomLoadIntercept2()],
         requestIntercept: [new CustomRequestIntercept(), new CustomRequestIntercept2()]
       }).width("100%").layoutWeight(1)

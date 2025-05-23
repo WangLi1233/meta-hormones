@@ -10,7 +10,7 @@
     },
     {
       "name": "EntryAbility_label",
-      "value": "迪拜旅游局"
+      "value": "VisitDubai"
     },
     {
       "name": "EntryFormAbility_desc",
@@ -26,11 +26,11 @@
     },
     {
       "name": "widget_display_name",
-      "value": "迪拜旅游局"
+      "value": "VisitDubai"
     },
     {
       "name": "location_reason",
-      "value": "获取精确的定位用于应用内部分服务使用"
+      "value": "获取精确的定位用于周边的旅游景点"
     },
     {
       "name": "reason_background",

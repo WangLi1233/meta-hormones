@@ -36,9 +36,13 @@ try {
         const hiddenChatStyle = 'div[data-cy="happiness-meter"]{display:none!important}'
 
 
+        //语音播放的设置
+
+        const sandStyle = '#rslightbox_contentcontainer{width: calc(100vw - 40px)!important;}.main.overflowXClip{padding-bottom:100px;}'
+
 
         allStyle = hideCookieBox + hideTopCollectionTip + hideFooter + otherLoginMethod + hideBanner + hideRelatedWeb + emailAStyle + hideShareModule
-                   + updateSeeMoreBtnStyle + hideAppDownloadEntry + hideShareLinkInDeals + shareStyle + dislogStyle + hiddenChatStyle
+                   + updateSeeMoreBtnStyle + hideAppDownloadEntry + hideShareLinkInDeals + shareStyle + dislogStyle + hiddenChatStyle + sandStyle
         const styleId = 'webview-VisitDubai';
         let styleDom = document.getElementById(styleId);
         if (!styleDom) {
@@ -51,7 +55,20 @@ try {
   }
   appendStyle()
 
+
+
 const bookingObserver1 = new MutationObserver((mutationsList, observer) => {
+          // 通过类名选择所有目标<h3>元素
+          const h3Elements = document.querySelectorAll('h3.h3.titleText');
+          if (h3Elements) {
+            // 遍历元素并检查文本内容
+            h3Elements.forEach(element => {
+              if (element.textContent.trim() === '预订阿联酋航空航班') {
+                // 隐藏符合条件的父元素
+                element.parentElement.style.display = 'none';
+              }
+            });
+          }
 
             // 选择所有class为cc-summary的元素
            const loginImg1 = document.querySelector('img[src*="-/media/Common/icons-and-logos/navbar/login.svg"]')

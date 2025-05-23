@@ -99,6 +99,7 @@ export struct WebLayout {
         .verticalScrollBarAccess(false)
         .geolocationAccess(true)
         .multiWindowAccess(false)
+        .allowWindowOpenMethod(true)
         .onWindowNew((event) => {
           if (this.dialogController) {
             this.dialogController.close();
@@ -115,6 +116,19 @@ export struct WebLayout {
         })
         .allowWindowOpenMethod(false)
         .onLoadIntercept((event: OnLoadInterceptEvent) => {
+          Logger.info(TAG, "onLoadIntercept", event.data.getRequestUrl())
+          if(event.data.getRequestUrl().includes("tel")){
+            if (canIUse('SystemCapability.Applications.Contacts')) {
+              Logger.info(TAG, "tel", event.data.getRequestUrl().substring(4))
+              call.makeCall(event.data.getRequestUrl().substring(4), (err: BusinessError) => {
+                err && Toast.show('未知错误, 稍后重试！')
+              })
+            } else {
+              Logger.info(TAG, "onLoadIntercept", event.data.getRequestUrl())
+              Toast.show('该设备暂不支持拨打电话！')
+            }
+            return true
+          }
           const length = this.loadInterceptList?.length ?? 0
           if (this.loadInterceptList && length > 0) {
             for (let i = 0; i < length; i++) {
@@ -328,6 +342,21 @@ export struct NewWebViewComp {
           if (this.controller) {
             this.controller.close();
           }
+        })
+        .onLoadIntercept((event:OnLoadInterceptEvent)=>{
+          if(event.data.getRequestUrl().includes("tel")){
+            if (canIUse('SystemCapability.Applications.Contacts')) {
+              Logger.info(TAG, "tel", event.data.getRequestUrl().substring(4))
+              call.makeCall(event.data.getRequestUrl().substring(4), (err: BusinessError) => {
+                err && Toast.show('未知错误, 稍后重试！')
+              })
+            } else {
+              Logger.info(TAG, "onLoadIntercept", event.data.getRequestUrl())
+              Toast.show('该设备暂不支持拨打电话！')
+            }
+            return true
+          }
+          return false
         })
     }
   }

@@ -4,7 +4,8 @@ struct WidgetCard {
   /*
    * The title.
    */
-  readonly TITLE: string = '迪拜旅游局';
+  readonly TITLE: string = 'VisitDubai';
+  readonly SUB_TITLE: string = '欢迎探索迪拜无限可能';
   /*
    * The action type.
    */
@@ -28,12 +29,19 @@ struct WidgetCard {
 
   build() {
     Row({space: 6}) {
-      Image($r("app.media.icon")).width(32).aspectRatio(1).margin({ right:20 })
+      Image($r("app.media.icon")).width(32).aspectRatio(1).margin({ right:0 })
       Column({space: 4}) {
         Text(this.TITLE)
           .fontSize($r('app.float.font_size'))
           .fontWeight(FontWeight.Medium)
           .fontColor($r('app.color.item_title_font'))
+          .maxLines(1)
+        Text(this.SUB_TITLE)
+          .fontSize(9)
+          .lineHeight(12)
+          .fontColor('rgba(0, 0, 0, 0.5)')
+          .fontWeight(FontWeight.Regular)
+          .minFontSize(1)
           .maxLines(1)
       }
     }
