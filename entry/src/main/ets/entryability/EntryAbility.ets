@@ -28,11 +28,11 @@ export default class EntryAbility extends UIAbility {
       res.setWindowLayoutFullScreen(true)
     })
 
-    let flag: boolean = SPUtils.getBoolean(SPKey.privacyAuthInfo, false)
+    // let flag: boolean = SPUtils.getBoolean(SPKey.privacyAuthInfo, false)
 
-    let url = flag ? 'pages/Index' : 'pages/PrivacyPage'
+    // let url = flag ? 'pages/Index' : 'pages/PrivacyPage'
 
-    windowStage.loadContent(url, (err) => {
+    windowStage.loadContent('pages/Index', (err) => {
       if (err.code) {
         hilog.error(0x0000, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err) ?? '');
         return;
