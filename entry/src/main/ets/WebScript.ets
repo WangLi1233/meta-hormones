@@ -34,6 +34,8 @@ try {
         const dislogStyle = '.grecaptcha-badge{display:none!important}'
         //隐藏对话窗口
         const hiddenChatStyle = 'div[data-cy="happiness-meter"]{display:none!important}'
+        // 隐藏迪拜航空
+        const hiddenDubaiAirs = 'div:has(> div > div > div > div > div > .fly-dubai-widget){display: none !important}'
 
 
         //语音播放的设置
@@ -42,7 +44,7 @@ try {
 
 
         allStyle = hideCookieBox + hideTopCollectionTip + hideFooter + otherLoginMethod + hideBanner + hideRelatedWeb + emailAStyle + hideShareModule
-                   + updateSeeMoreBtnStyle + hideAppDownloadEntry + hideShareLinkInDeals + shareStyle + dislogStyle + hiddenChatStyle + sandStyle
+                   + updateSeeMoreBtnStyle + hideAppDownloadEntry + hideShareLinkInDeals + shareStyle + dislogStyle + hiddenChatStyle + sandStyle + hiddenDubaiAirs
         const styleId = 'webview-VisitDubai';
         let styleDom = document.getElementById(styleId);
         if (!styleDom) {
