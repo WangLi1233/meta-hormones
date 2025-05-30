@@ -4,7 +4,7 @@ struct WidgetCard {
   /*
    * The title.
    */
-  readonly TITLE: string = 'Visit Dubai - Official Guide';
+  readonly TITLE: string = 'Visit Dubai -\n Official Guide';
   readonly SUB_TITLE: string = '欢迎探索迪拜无限可能';
   /*
    * The action type.

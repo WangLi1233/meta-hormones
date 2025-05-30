@@ -24,6 +24,45 @@ struct Index {
     this.config.init(this.url, this.controller)
     this.config.getAttribute().width("100%").layoutWeight(1)
     this.config.setJSBridgeObj(this.webBridge)
+
+    AlertDialog.show(
+      {
+        title: '提醒',
+        message: '目前仅在非大陆地区（包含港澳台地区）提供服务器，请确认后使用',
+        autoCancel: true,
+        alignment: DialogAlignment.Bottom,
+        gridCount: 4,
+        offset: { dx: 0, dy: -20 },
+        primaryButton: {
+          value: '确认',
+          action: () => {
+
+          }
+        },
+        // secondaryButton: {
+        //   enabled: true,
+        //   defaultFocus: true,
+        //   style: DialogButtonStyle.HIGHLIGHT,
+        //   value: 'ok',
+        //   action: () => {
+        //     console.info('Callback when the second button is clicked');
+        //   }
+        // },
+        // cancel: () => {
+        //   console.info('Closed callbacks');
+        // },
+        onWillDismiss: (dismissDialogAction: DismissDialogAction) => {
+          console.info("reason=" + JSON.stringify(dismissDialogAction.reason))
+          console.log("dialog onWillDismiss")
+          if (dismissDialogAction.reason === DismissReason.PRESS_BACK) {
+            dismissDialogAction.dismiss();
+          }
+          if (dismissDialogAction.reason === DismissReason.TOUCH_OUTSIDE) {
+            dismissDialogAction.dismiss();
+          }
+        }
+      }
+    )
   }
 
   build() {
