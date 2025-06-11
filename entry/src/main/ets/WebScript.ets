@@ -57,8 +57,6 @@ try {
   }
   appendStyle()
 
-
-
 const bookingObserver1 = new MutationObserver((mutationsList, observer) => {
           // 通过类名选择所有目标<h3>元素
           const h3Elements = document.querySelectorAll('h3.h3.titleText');
