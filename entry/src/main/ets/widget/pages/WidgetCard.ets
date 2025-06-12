@@ -28,7 +28,7 @@ struct WidgetCard {
   readonly FULL_HEIGHT_PERCENT: string = '100%';
 
   // 新增背景图片URL
-  readonly BACKGROUND_IMAGE: Resource = $r('app.media.background'); // 或者使用网络图片URL
+  readonly BACKGROUND_IMAGE: Resource = $r('app.media.backBigCard'); // 或者使用网络图片URL
 
   build() {
     // 使用Stack布局来实现背景图片
@@ -55,7 +55,7 @@ struct WidgetCard {
             .maxLines(2)
 
           Text(this.SUB_TITLE)
-            .fontSize(4)
+            .fontSize(6)
             .lineHeight(12)
             .fontColor(Color.White) // 修改文字颜色以便在背景上更清晰
             .fontWeight(FontWeight.Regular)
