@@ -28,7 +28,7 @@ struct Index {
     AlertDialog.show(
       {
         title: '提醒',
-        message: '目前仅在非大陆地区（包含港澳台地区）提供服务器，请确认后使用',
+        message: '目前仅在非大陆地区（包含港澳台地区）提供服务，请确认后使用',
         autoCancel: true,
         alignment: DialogAlignment.Bottom,
         gridCount: 4,

@@ -58,6 +58,13 @@ try {
   appendStyle()
 
 const bookingObserver1 = new MutationObserver((mutationsList, observer) => {
+          // 修改国籍为国家地区
+        if(window.location.href === 'https://www.visitdubai.com/zh/plan-your-trip/visa-information'){
+              const targeNode = document.querySelector('#countrySelect')?.parentElement?.parentElement?.querySelector('label');
+              if(targeNode){
+                targeNode.textContent = '您的国家/地区'
+              }
+            }
           // 通过类名选择所有目标<h3>元素
           const h3Elements = document.querySelectorAll('h3.h3.titleText');
           if (h3Elements) {
@@ -96,7 +103,6 @@ const bookingObserver1 = new MutationObserver((mutationsList, observer) => {
         bookingObserver1.observe(document.body, { childList: true, subtree: true });
 
   function transImg(){
-
     var originFetch = window.fetch;
     window.fetch = function(...args){
         if(args[0].includes("https://Fid.visitdubai.com/api/account/Register")){
@@ -107,12 +113,6 @@ const bookingObserver1 = new MutationObserver((mutationsList, observer) => {
         }
         return originFetch.apply(this, args);
     }
-
-
-
-
-
-
     const aElements = document.querySelectorAll('a[href*="/plan-your-trip/dubai-apps"]');
     if (aElements.length > 0) {
       aElements.forEach(aElement => {
@@ -220,27 +220,27 @@ try {
     observer.observe(document.body, { childList: true, subtree: true });
 
     function pollFunction(func, times = 2, interval = 200) {
-  let count = 0
-  // 设置轮询定时器
-  const timerId = setInterval(() => {
-    // 如果执行次数达到上限，停止轮询并清除定时器
-    if (count >= times) {
-      clearInterval(timerId)
-      console.log('Reached maximum execution count, stopping polling.')
-      return
-    }
-    // 执行传入的函数，并接收其返回值
-    const result = func()
-    // 如果返回值满足条件，则停止轮询并清除定时器
-    if (result === true) {
-      clearInterval(timerId)
-      console.log('Condition met, stopping polling.')
-      return
-    }
-    // 增加计数器
-    count++
-  }, interval)
-}
+        let count = 0
+        // 设置轮询定时器
+        const timerId = setInterval(() => {
+          // 如果执行次数达到上限，停止轮询并清除定时器
+          if (count >= times) {
+            clearInterval(timerId)
+            console.log('Reached maximum execution count, stopping polling.')
+            return
+          }
+          // 执行传入的函数，并接收其返回值
+          const result = func()
+          // 如果返回值满足条件，则停止轮询并清除定时器
+          if (result === true) {
+            clearInterval(timerId)
+            console.log('Condition met, stopping polling.')
+            return
+          }
+          // 增加计数器
+          count++
+        }, interval)
+      }
         pollFunction(appendStyle, 5, 100)
     window.addEventListener('DOMContentLoaded', (event) => {
         let timer;

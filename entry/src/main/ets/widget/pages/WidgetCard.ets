@@ -4,8 +4,8 @@ struct WidgetCard {
   /*
    * The title.
    */
-  readonly TITLE: string = 'Visit Dubai -\n Official Guide';
-  readonly SUB_TITLE: string = '欢迎探索迪拜无限可能';
+  // readonly TITLE: string = 'Visit Dubai -\n Official Guide';
+  // readonly SUB_TITLE: string = '欢迎探索迪拜无限可能';
   /*
    * The action type.
    */
@@ -28,7 +28,7 @@ struct WidgetCard {
   readonly FULL_HEIGHT_PERCENT: string = '100%';
 
   // 新增背景图片URL
-  readonly BACKGROUND_IMAGE: Resource = $r('app.media.backBigCard'); // 或者使用网络图片URL
+  readonly BACKGROUND_IMAGE: Resource = $r('app.media.newBigBack'); // 或者使用网络图片URL
 
   build() {
     // 使用Stack布局来实现背景图片
@@ -42,25 +42,25 @@ struct WidgetCard {
 
       // 内容区域
       Row({space: 6}) {
-        Image($r("app.media.icon"))
-          .width(32)
-          .aspectRatio(1)
-          .margin({right: 0})
+        // Image($r("app.media.icon"))
+        //   .width(32)
+        //   .aspectRatio(1)
+        //   .margin({right: 0})
 
         Column({space: 4}) {
-          Text(this.TITLE)
-            .fontSize($r('app.float.font_size'))
-            .fontWeight(FontWeight.Medium)
-            .fontColor($r('app.color.item_title_font'))
-            .maxLines(2)
-
-          Text(this.SUB_TITLE)
-            .fontSize(6)
-            .lineHeight(12)
-            .fontColor(Color.White) // 修改文字颜色以便在背景上更清晰
-            .fontWeight(FontWeight.Regular)
-            .minFontSize(1)
-            .maxLines(1)
+          // Text(this.TITLE)
+          //   .fontSize($r('app.float.font_size'))
+          //   .fontWeight(FontWeight.Medium)
+          //   .fontColor($r('app.color.item_title_font'))
+          //   .maxLines(2)
+          //
+          // Text(this.SUB_TITLE)
+          //   .fontSize(6)
+          //   .lineHeight(12)
+          //   .fontColor(Color.White) // 修改文字颜色以便在背景上更清晰
+          //   .fontWeight(FontWeight.Regular)
+          //   .minFontSize(1)
+          //   .maxLines(1)
         }
         .layoutWeight(1) // 让Column占据剩余空间
       }
