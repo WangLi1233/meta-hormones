@@ -56,7 +56,7 @@ try {
         return true;
   }
   appendStyle()
-
+  // console.log('aa')
 const bookingObserver1 = new MutationObserver((mutationsList, observer) => {
           // 修改国籍为国家地区
         if(window.location.href === 'https://www.visitdubai.com/zh/plan-your-trip/visa-information'){
