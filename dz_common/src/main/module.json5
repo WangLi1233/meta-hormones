@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "dz_common",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "tablet"
+    ]
+  }
+}

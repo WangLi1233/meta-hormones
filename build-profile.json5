@@ -94,6 +94,10 @@
     {
       "name": "commonBase",
       "srcPath": "./common/commonBase",
+    },
+    {
+      "name": "dz_common",
+      "srcPath": "./dz_common",
     }
   ]
 }
