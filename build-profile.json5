@@ -1,38 +1,40 @@
 {
   "app": {
     "signingConfigs": [
+      // 境外_OneSiam_Debug
       {
-        "name": "default",
+        "name": "onesiam_abroad_debug",
         "type": "HarmonyOS",
         "material": {
-          "storePassword": "000000198820A1FB3D4947B8A11E0BD2E3FA069EF4550CA76C98291FAD95ABD9850567C5D070A8F298",
-          "certpath": "./sign/debug/visitDubai_debug.cer",
-          "keyAlias": "VISITDUBAI",
-          "keyPassword": "00000019C12A9241A5FCA35D35AA069326305CA6C063BF6409DBD0784DC1E3EC773856BB039FF90BC0",
-          "profile": "./sign/debug/visitDubai_dubgDebug.p7b",
+          "storeFile": "./onesiam_abroad_sign/onesiam_abroad.p12",
+          "storePassword": "000000183F36D2649A703489E65B3A899E79E206B1051F4ABDA71F50AB5E61DDDFD6171D6513A820",
+          "keyAlias": "onesiam_abroad",
+          "keyPassword": "00000018E9F6C354A3F3B600CA591D8984DEADD38820653E9BF42F4A93589EF8ADF873C03FEAD90E",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "./sign/visitDubai_debug.p12"
+          "profile": "./onesiam_abroad_sign/debug/onesiam_abroad_debug.p7b",
+          "certpath": "./onesiam_abroad_sign/debug/onesiam_abroad_debug.cer"
         }
       },
+      // 境外_OneSiam_Release
       {
-        "name": "Release",
+        "name": "onesiam_abroad_release",
         "type": "HarmonyOS",
         "material": {
-          "storePassword": "0000001984D81727803228F3CD98F2F574CAFC552343F0FC8C002EC259683A8571349D03B0854ED068",
-          "certpath": "./sign/release/visitDubai_release.cer",
-          "keyAlias": "VISITDUBAI",
-          "keyPassword": "00000019EC2E25320462A0EEC999D7543AF5A93EC87530A63759F1618778C3AC859D531399897C7148",
-          "profile": "./sign/release/visitDubai_releaseRelease.p7b",
+          "storeFile": "./onesiam_abroad_sign/onesiam_abroad.p12",
+          "storePassword": "000000183F36D2649A703489E65B3A899E79E206B1051F4ABDA71F50AB5E61DDDFD6171D6513A820",
+          "keyAlias": "onesiam_abroad",
+          "keyPassword": "00000018E9F6C354A3F3B600CA591D8984DEADD38820653E9BF42F4A93589EF8ADF873C03FEAD90E",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "./sign/visitDubai_debug.p12"
+          "profile": "./onesiam_abroad_sign/release/onesiam_abroad_release.p7b",
+          "certpath": "./onesiam_abroad_sign/release/onesiam_abroad_release.cer"
         }
       }
     ],
     "products": [
       {
         "name": "default",
-        "signingConfig": "default",
-        "compatibleSdkVersion": "5.0.1(13)",
+        "signingConfig": "onesiam_abroad_debug",
+        "compatibleSdkVersion": "5.0.2(14)",
         "runtimeOS": "HarmonyOS",
         "buildOption": {
           "strictMode": {
@@ -41,27 +43,77 @@
           },
           "arkOptions": {
             "buildProfileFields": {
-              "isRunTest": false
-            }
-          }
-        }
-      },
-      {
-        "name": "Release",
-        "signingConfig": "Release",
-        "compatibleSdkVersion": "5.0.1(13)",
-        "runtimeOS": "HarmonyOS",
-        "buildOption": {
-          "strictMode": {
-            "caseSensitiveCheck": true,
-            "useNormalizedOHMUrl": true
-          },
-          "arkOptions": {
-            "buildProfileFields": {
+              "clientId": "6917574512184538950",
+              "clientSecret": "43f62c1a81e675f301825399b6022a3ec53720db9ccf9c47be265b7912c647d5",
+              "baseApiUrl": "https://qa-api.onesiam.com",
+              "secretKey": "97a0ff89c2e0490093317fb22309688826747acee68a4c589d58ffca4df7f07c",
+              "hwOAuthLoginUrl": "https://oauth-login.cloud.huawei.com",
+              "hwAccountUrl": "https://account.cloud.huawei.com",
+              "httpTimeout": 10000,
+              "trackUrl": "https://statistics.chujingservice.com",
+              "path": "/open/event/pageLog/pageLogTest",
               "isRunTest": true
             }
           }
-        }
+        },
+        "bundleName": "com.atomicservice.6917574512184538950",
+        "bundleType": "atomicService",
+      },
+      {
+        "name": "onesiam_abroad_test_debug",
+        "signingConfig": "onesiam_abroad_debug",
+        "compatibleSdkVersion": "5.0.2(14)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          },
+          "arkOptions": {
+            "buildProfileFields": {
+              "clientId": "6917574512184538950",
+              "clientSecret": "43f62c1a81e675f301825399b6022a3ec53720db9ccf9c47be265b7912c647d5",
+              "baseApiUrl": "https://qa-api.onesiam.com",
+              "secretKey": "97a0ff89c2e0490093317fb22309688826747acee68a4c589d58ffca4df7f07c",
+              "hwOAuthLoginUrl": "https://oauth-login.cloud.huawei.com",
+              "hwAccountUrl": "https://account.cloud.huawei.com",
+              "httpTimeout": 10000,
+              "trackUrl": "https://statistics.chujingservice.com",
+              "path": "/open/event/pageLog/pageLogTest",
+              "isRunTest": true
+            }
+          }
+        },
+        "bundleName": "com.atomicservice.6917574512184538950",
+        "bundleType": "atomicService"
+      },
+      {
+        "name": "onesiam_abroad_test_release",
+        "signingConfig": "onesiam_abroad_release",
+        "compatibleSdkVersion": "5.0.2(14)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          },
+          "arkOptions": {
+            "buildProfileFields": {
+              "clientId": "6917574512184538950",
+              "clientSecret": "43f62c1a81e675f301825399b6022a3ec53720db9ccf9c47be265b7912c647d5",
+              "baseApiUrl": "https://spw-api.onesiam.com",
+              "secretKey": "b7e213815d4845abb920fe04f777ac952b3e13c98cc04bab97967732cd2f65d7",
+              "hwOAuthLoginUrl": "https://oauth-login.cloud.huawei.com",
+              "hwAccountUrl": "https://account.cloud.huawei.com",
+              "httpTimeout": 10000,
+              "trackUrl": "https://statistics.chujingservice.com",
+              "path": "/open/event/pageLog",
+              "isRunTest": true
+            }
+          }
+        },
+        "bundleName": "com.atomicservice.6917574512184538950",
+        "bundleType": "atomicService"
       }
     ],
     "buildModeSet": [
@@ -82,22 +134,24 @@
           "name": "default",
           "applyToProducts": [
             "default",
-            "Release",
+            "onesiam_abroad_test_debug",
+            "onesiam_abroad_test_release"
           ]
         }
       ]
-    },
-    {
-      "name": "commonWeb",
-      "srcPath": "./common/commonWeb"
     },
     {
       "name": "commonBase",
       "srcPath": "./common/commonBase",
     },
     {
+      "name": "commonWeb",
+      "srcPath": "./common/commonWeb",
+    },
+    {
       "name": "dz_common",
-      "srcPath": "./dz_common",
+      "srcPath": "./dz_common"
     }
+
   ]
 }
