@@ -1,0 +1,14 @@
+{
+  "scanDir": [
+    "src/main/ets/pages",
+    "src/main/ets/dialogs",
+    "src/main/ets/interceptors",
+    "src/main/ets/lifecycle",
+    "src/main/ets/widget"
+  ],
+  "saveGeneratedFile": true,
+  "autoObfuscation": true,
+  "defaultPageTemplate": "./PageAndDialogTemplate.ejs",
+  "customPageTemplate": [
+  ]
+}

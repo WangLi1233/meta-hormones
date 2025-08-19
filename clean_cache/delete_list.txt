@@ -1,0 +1,6 @@
+^oh_modules$
+^generated$
+^.idea$
+^.hvigor$
+^build$
+^oh-package-lock.*$

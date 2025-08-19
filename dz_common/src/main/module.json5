@@ -1,9 +1,11 @@
 {
   "module": {
     "name": "dz_common",
-    "type": "har",
+    "type": "shared",
+    "deliveryWithInstall": true,
+    "pages": "$profile:main_pages",
     "deviceTypes": [
-      "default",
+      "phone",
       "tablet"
     ]
   }

@@ -1,5 +1,6 @@
 /node_modules
 /oh_modules
+/local.properties
 /.idea
 **/build
 /.hvigor
@@ -9,8 +10,9 @@
 /.clang-tidy
 **/.test
 /.appanalyzer
-oh-package-lock.json5
-ts/temp
-_app
-_hap
-BuildProfile.ets
+**/BuildProfile.ets
+**/oh-package-lock.json5
+/dz_common/src/main/ets/generated
+**/hm_router_map.json
+hm_router_map.json
+/clean_cache/clean_log

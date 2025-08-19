@@ -1,6 +1,9 @@
 {
   "apiType": "stageMode",
   "buildOption": {
+    "arkOptions": {
+      "integratedHsp": true
+    }
   },
   "buildOptionSet": [
     {
@@ -13,9 +16,9 @@
               "./obfuscation-rules.txt"
             ]
           },
-          "consumerFiles": [
-            "./consumer-rules.txt"
-          ]
+          //          "consumerFiles": [
+          //            "./consumer-rules.txt"
+          //          ]
         }
       },
     },

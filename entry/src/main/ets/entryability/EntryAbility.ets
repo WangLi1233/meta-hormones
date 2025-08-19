@@ -3,12 +3,14 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 import { AppInit } from '../AppInit';
 import { webview } from '@kit.ArkWeb';
-import { SPUtils, WindowUtils } from 'commonbase';
+import { WindowUtils } from 'commonbase';
 import { AppConfig } from '../AppConfig';
-import { SPKey } from '../constant/Constant';
+import { AtomicDz } from 'dz_common';
+
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    AtomicDz.onCreate(this.context)
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
     AppInit.init(this.context)
     webview.WebviewController.initializeWebEngine()

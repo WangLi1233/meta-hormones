@@ -1,33 +1,38 @@
-import { LoginPrivacyAgreementComponent } from './LoginPrivacyAgreementComponent'
+import { LoginPrivacyAgreementComponent } from '../module/login/components/LoginPrivacyAgreementComponent'
 import { FunctionalButton, functionalButtonComponentManager } from '@kit.ScenarioFusionKit'
 import { promptAction } from '@kit.ArkUI'
-import { CommonLoginViewModel } from '../viewModel/CommonLoginViewModel'
-import { CommonLoginController } from '../controller/CommonLoginController'
-import { AtomicLoginHelper } from '../../../helper/AtomicLoginHelper'
+import { CommonLoginViewModel } from '../module/login/viewModel/CommonLoginViewModel'
+import { CommonLoginController } from '../module/login/controller/CommonLoginController'
+import { HMLifecycleState, HMRouter, HMRouterMgr } from '@hadss/hmrouter'
+import { PageConstant } from '../contants/PageContant'
 
+@HMRouter({ pageUrl: PageConstant.LoginContainerPage })
 @ComponentV2
-export struct CommonLoginComponent {
-  @Local vm: CommonLoginViewModel = new CommonLoginViewModel()
-  controller: CommonLoginController = new CommonLoginController(this.vm)
-  @Event onInitHelper: () => AtomicLoginHelper
-  @Param @Require appName: string
-  @Param @Require appIcon: ResourceStr
-  //隐私协议Url
-  @Param @Require privacyUrl: string
+export struct LoginContainerPage {
+  @Consumer('dzvm') vm: CommonLoginViewModel = new CommonLoginViewModel()
+  @Consumer('dzcontroller') controller: CommonLoginController = new CommonLoginController(this.vm)
 
   aboutToAppear(): void {
-    this.controller.setAtomicHelper(this.onInitHelper())
+    HMRouterMgr.getCurrentLifecycleOwner()?.addObserver(HMLifecycleState.onBackPressed, () => {
+      if (this.vm.showPrivacyModal) {
+        this.vm.showPrivacyModal = !this.vm.showPrivacyModal
+        return true
+      } else {
+        return false
+      }
+
+    })
   }
 
   build() {
     Column() {
       Column() {
-        Image(this.appIcon)
+        Image(this.vm.appInfo?.appIcon)
           .width(72)
           .aspectRatio(1)
           .margin({ bottom: 16 })
 
-        Text(`欢迎使用${this.appName}`)
+        Text(`欢迎使用${this.vm.appInfo?.appName}`)
           .fontColor("#1A1A1A")
           .fontWeight(FontWeight.Medium)
           .fontSize(24)
@@ -37,6 +42,19 @@ export struct CommonLoginComponent {
           .lineHeight(24)
           .margin({ bottom: 16 })
           .fontFamily("HarmonyOS Sans SC-Medium")
+
+        Column() {
+        }
+        .width("100%")
+        .height(100)
+        .backgroundColor(Color.Pink)
+        .onClick(() => {
+          try {
+            HMRouterMgr.push({ pageUrl: "page/home" })
+          } catch (e) {
+            promptAction.showToast({ message: `跳转失败${e}` })
+          }
+        })
 
         FunctionalButton({
           params: {
@@ -63,7 +81,10 @@ export struct CommonLoginComponent {
                 if (this.vm.isAgree) {
                   this.controller.agreeAuthorization(data)
                 } else {
-                  promptAction.showToast({ message: `请详细阅读《${this.appName}隐私政策》`, offset: { dx: 0, dy: 180 } })
+                  promptAction.showToast({
+                    message: `请详细阅读《${this.vm.appInfo?.appName}隐私政策》`,
+                    offset: { dx: 0, dy: 180 }
+                  })
                 }
               }
             })
@@ -83,7 +104,7 @@ export struct CommonLoginComponent {
           Text() {
             Span('已阅读并同意')
               .fontColor('#676767')
-            Span(`《${this.appName}隐私政策》`)
+            Span(`《${this.vm.appInfo?.appName}隐私政策》`)
               .fontColor('#4471FF')
               .onClick(() => {
                 this.vm.showPrivacyModal = true
@@ -97,7 +118,6 @@ export struct CommonLoginComponent {
     .bindContentCover($$this.vm.showPrivacyModal, this.privacyModal(), {
       backgroundColor: Color.White,
     })
-    .layoutWeight(1)
     .alignItems(HorizontalAlign.Center)
     .justifyContent(FlexAlign.Center)
     .padding({
@@ -115,7 +135,7 @@ export struct CommonLoginComponent {
   privacyModal() {
     Column() {
       LoginPrivacyAgreementComponent({
-        privacyUrl: this.privacyUrl,
+        privacyUrl: this.vm.appInfo?.privacyUrl,
         callback: () => {
           this.vm.showPrivacyModal = false
         }

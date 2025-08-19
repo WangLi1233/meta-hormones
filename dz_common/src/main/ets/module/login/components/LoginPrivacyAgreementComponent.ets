@@ -1,11 +1,17 @@
 import { webview } from '@kit.ArkWeb';
+import { ScreenUtil } from '../../../utils/ScreenUtil';
 import { CommonTitleBar } from './CommonTitleBar';
+import { promptAction } from '@kit.ArkUI';
 
 @ComponentV2
 export struct LoginPrivacyAgreementComponent {
   controller: webview.WebviewController = new webview.WebviewController();
   @Require @Param callback?: () => void
   @Require @Param privacyUrl: string
+
+  aboutToAppear(): void {
+    promptAction.showToast({ message: ScreenUtil.getNavIndicatorHeight().toString() })
+  }
 
   build() {
     Column() {
@@ -19,7 +25,7 @@ export struct LoginPrivacyAgreementComponent {
           showRefreshEntrance: false
         })
       }
-      .padding({ top: 48 })
+      .padding({ top: ScreenUtil.getNavIndicatorHeight() })
 
       Web({
         src: this.privacyUrl,

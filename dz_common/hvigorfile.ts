@@ -1,6 +1,7 @@
-import { harTasks } from '@ohos/hvigor-ohos-plugin';
+import { hspTasks } from "@ohos/hvigor-ohos-plugin";
+import { hspPlugin } from "@hadss/hmrouter-plugin";
 
 export default {
-  system: harTasks, /* Built-in plugin of Hvigor. It cannot be modified. */
-  plugins: []       /* Custom plugin to extend the functionality of Hvigor. */
-}
+  system: hspTasks,
+  plugins: [hspPlugin()], // 使用HMRouter框架中标签的模块均需要配置，与模块类型保持一致
+};

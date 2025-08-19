@@ -1,6 +1,6 @@
 import { authentication } from '@kit.AccountKit';
 import { util } from '@kit.ArkTS';
-import { LogUtil } from './LogUtil';
+import { LogUtil } from '../utils/LogUtil';
 
 let TAG: string = 'LoginStorageHandle'
 

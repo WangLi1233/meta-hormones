@@ -4,6 +4,7 @@ import { webview } from '@kit.ArkWeb';
 import { BaseWebConfig } from 'commonweb';
 import { WebBridge } from '../web/WebBridge';
 import { AppConfig } from '../AppConfig';
+
 import {
   AtomicHwAuthorizationImpl,
   AtomicLoginHelper,
@@ -11,8 +12,8 @@ import {
   IHuaweiLoginResponse,
   privacySubscribeUtil
 } from 'dz_common';
-import { promptAction } from '@kit.ArkUI';
 import { LogUtil } from 'dz_common/src/main/ets/utils/LogUtil';
+import { promptAction } from '@kit.ArkUI';
 
 const TAG: string = 'Index!!!!!!!!!!!!'
 
@@ -102,14 +103,6 @@ struct Index {
       //   requestIntercept: [new CustomRequestIntercept(), new CustomRequestIntercept2()]
       // }).width("100%").layoutWeight(1)
 
-
-      Column()
-        .width("100%")
-        .height(100)
-        .backgroundColor(Color.Pink)
-        .onClick(() => {
-          privacySubscribeUtil.unSetup()
-        })
 
       CommonLoginComponent({
         appName: "ONESIAM",

@@ -85,7 +85,8 @@
           }
         },
         "bundleName": "com.atomicservice.6917574512184538950",
-        "bundleType": "atomicService"
+        "bundleType": "atomicService",
+        "targetSdkVersion": "5.1.1(19)"
       },
       {
         "name": "onesiam_abroad_test_release",
@@ -150,8 +151,17 @@
     },
     {
       "name": "dz_common",
-      "srcPath": "./dz_common"
+      "srcPath": "./dz_common",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default",
+            "onesiam_abroad_test_debug",
+            "onesiam_abroad_test_release"
+          ]
+        }
+      ]
     }
-
   ]
 }

@@ -1,4 +1,4 @@
-export * from './src/main/ets/module/login/components/CommonLoginComponent'
+export * from './src/main/ets/pages/LoginContainerPage'
 
 export * from './src/main/ets/module/login/components/CommonTitleBar'
 
@@ -18,4 +18,8 @@ export * from './src/main/ets/models/ResponseModels'
 
 export * from './src/main/ets/utils/HttpUtil'
 
-export * from './src/main/ets/utils/PrivacySubscribeUtil'
+export * from './src/main/ets/entry/PrivacySubscribeUtil'
+
+export * from './src/main/ets/entry/AtomicDz'
+
+export * from './src/main/ets/entry/CommonLoginComponent'

@@ -1,7 +1,7 @@
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { commonEventManager } from '@kit.BasicServicesKit';
 import { privacyManager } from '@kit.StoreKit';
-import { LogUtil } from './LogUtil';
+import { LogUtil } from '../utils/LogUtil';
 
 const TAG = 'PrivacySubscribe';
 

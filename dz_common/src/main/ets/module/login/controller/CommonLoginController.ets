@@ -5,12 +5,28 @@ import { BaseController } from '../../../base/controller/BaseController';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { functionalButtonComponentManager } from '@kit.ScenarioFusionKit';
 import { IHuaweiLoginResponse } from '../../../models/ResponseModels';
+import { IAppInfo } from '../../../models/AppInfo';
 
 export class CommonLoginController extends BaseController<CommonLoginViewModel> {
   biz: CommonLoginBiz = new CommonLoginBiz()
 
   setAtomicHelper(helper: AtomicLoginHelper) {
     this.viewModel.helper = helper
+    return this
+  }
+
+
+  setAppInfo(appInfo: IAppInfo) {
+    this.viewModel.appInfo = appInfo
+    return this
+  }
+
+  getAtomicHelper() {
+    return this.viewModel.helper
+  }
+
+  getAppInfo() {
+    return this.viewModel.appInfo
   }
 
 
