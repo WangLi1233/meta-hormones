@@ -1,6 +1,6 @@
 export * from './src/main/ets/pages/LoginContainerPage'
 
-export * from './src/main/ets/module/login/components/CommonTitleBar'
+export * from './src/main/ets/entry/CommonTitleBar'
 
 export * from './src/main/ets/module/login/components/LoginPrivacyAgreementComponent'
 

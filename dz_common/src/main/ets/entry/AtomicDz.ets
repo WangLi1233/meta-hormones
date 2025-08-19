@@ -1,8 +1,7 @@
 import { HMRouterMgr } from '@hadss/hmrouter';
 import { common } from '@kit.AbilityKit';
-import { window } from '@kit.ArkUI';
+import { AppUtil } from '../utils/AppUtil';
 import { LogUtil } from '../utils/LogUtil';
-import { ScreenUtil } from '../utils/ScreenUtil';
 
 /**
  * @des 描述
@@ -23,11 +22,8 @@ export class AtomicDz {
       })
       LogUtil.i(TAG, 'AtomicDz onCreate')
     }
-    ScreenUtil.init(content)
+    AppUtil.init(content)
   }
-
-
-
 }
 
 export class AtomicSDKConfig {
