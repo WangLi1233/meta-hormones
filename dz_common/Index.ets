@@ -23,3 +23,5 @@ export * from './src/main/ets/entry/PrivacySubscribeUtil'
 export * from './src/main/ets/entry/AtomicDz'
 
 export * from './src/main/ets/entry/CommonLoginComponent'
+
+export { CommonLoginComponent } from './src/main/ets/entry/CommonLoginComponent'

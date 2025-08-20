@@ -3,7 +3,7 @@ import { FunctionalButton, functionalButtonComponentManager } from '@kit.Scenari
 import { promptAction } from '@kit.ArkUI'
 import { CommonLoginViewModel } from '../module/login/viewModel/CommonLoginViewModel'
 import { CommonLoginController } from '../module/login/controller/CommonLoginController'
-import { HMLifecycleState, HMRouter, HMRouterMgr } from '@hadss/hmrouter'
+import { HMRouter } from '@hadss/hmrouter'
 import { PageConstant } from '../contants/PageContant'
 
 @HMRouter({ pageUrl: PageConstant.LoginContainerPage })
@@ -12,17 +12,17 @@ export struct LoginContainerPage {
   @Consumer('dzvm') vm: CommonLoginViewModel = new CommonLoginViewModel()
   @Consumer('dzcontroller') controller: CommonLoginController = new CommonLoginController(this.vm)
 
-  aboutToAppear(): void {
-    HMRouterMgr.getCurrentLifecycleOwner()?.addObserver(HMLifecycleState.onBackPressed, () => {
-      if (this.vm.showPrivacyModal) {
-        this.vm.showPrivacyModal = !this.vm.showPrivacyModal
-        return true
-      } else {
-        return false
-      }
-
-    })
-  }
+  // aboutToAppear(): void {
+  //   HMRouterMgr.getCurrentLifecycleOwner()?.addObserver(HMLifecycleState.onBackPressed, () => {
+  //     // if (this.vm.showPrivacyModal) {
+  //     //   this.vm.showPrivacyModal = !this.vm.showPrivacyModal
+  //     //   return true
+  //     // } else {
+  //     //   return false
+  //     // }
+  //
+  //   })
+  // }
 
   build() {
     Column() {
@@ -31,6 +31,7 @@ export struct LoginContainerPage {
           .width(72)
           .aspectRatio(1)
           .margin({ bottom: 16 })
+
 
         Text(`欢迎使用${this.vm.appInfo?.appName}`)
           .fontColor("#1A1A1A")

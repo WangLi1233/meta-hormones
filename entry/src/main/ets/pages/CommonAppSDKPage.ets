@@ -18,11 +18,15 @@ import { promptAction } from '@kit.ArkUI';
 import { CommonWebSDKViewModel } from '../viewModel/CommonWebSDKViewModel';
 import { HMLifecycleState, HMRouter, HMRouterMgr } from '@hadss/hmrouter';
 import { LogUtil } from 'dz_common/src/main/ets/utils/LogUtil';
+import { AtomicHwAuthorizationImpl, AtomicLoginHelper, CommonLoginComponent, IHuaweiLoginResponse } from 'dz_common';
 
 const TAG: string = 'CommonAppSDKPage'
 
 
-@HMRouter({ pageUrl: 'page://HomePage' })
+@HMRouter({
+  pageUrl: 'page://HomePage',
+  singleton: true,
+})
 @ComponentV2
 export struct CommonAppSDKPage {
   /**
@@ -45,6 +49,7 @@ export struct CommonAppSDKPage {
   }
   @Local helper?: AtomicAppHelper
   appEvent: AtomicAppEvent = new AtomicAppEvent()
+  @Local isShowLogin: boolean = true
 
   aboutToAppear(): void {
     if (!this.launchInfo) {
@@ -99,10 +104,50 @@ export struct CommonAppSDKPage {
         isAsComponent: true,
         appEvent: this.appEvent
       })
+        .bindSheet($$this.isShowLogin, this.ProxyInfoBuilder(),
+          {
+            backgroundColor: Color.White,
+            blurStyle: BlurStyle.Thick,
+            showClose: false,
+            // onWillDismiss: ((DismissSheetAction: DismissSheetAction) => {
+            //   // do nothing : 特意留出来，防止点击非弹窗区域，弹窗消失
+            // }),
+            height: 320
+          }
+        )
+
 
     }
     .alignContent(Alignment.TopEnd)
     .width("100%")
     .height("100%")
+
+  }
+
+  @Builder
+  ProxyInfoBuilder() {
+
+    CommonLoginComponent({
+      appName: this.launchInfo?.appName,
+      appIcon: this.launchInfo?.appIcon,
+      privacyUrl: 'https://tourist.onesiam.com/ch/privacy-policy-ch/',
+      onInitHelper: () => {
+        let helper: AtomicLoginHelper = new AtomicLoginHelper()
+        helper
+          .setEventHwAuthorization(new AtomicHwAuthorizationImpl({
+            clientId: undefined,
+            clientSecret: undefined,
+            agreeAuthorization: (userInfo: IHuaweiLoginResponse) => {
+              promptAction.showToast({ message: '授权成功' })
+              LogUtil.i("phoneNumber1111111111111111111", userInfo)
+              // this.isShowLogin = false
+            },
+            rejectAuthorization: () => {
+              promptAction.showToast({ message: '授权失败' })
+            }
+          }))
+        return helper
+      }
+    })
   }
 }

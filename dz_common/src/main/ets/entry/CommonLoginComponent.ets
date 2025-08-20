@@ -7,7 +7,7 @@ import { CommonLoginViewModel } from '../module/login/viewModel/CommonLoginViewM
 
 @ComponentV2
 export struct CommonLoginComponent {
-  @Local navId: string = "111111111"
+  @Local navId: string = "MainNavigationId22"
   @Param modifier: NavModifier = new NavModifier();
   @Provider('dzvm') vm: CommonLoginViewModel = new CommonLoginViewModel()
   @Provider('dzcontroller') controller: CommonLoginController = new CommonLoginController(this.vm)

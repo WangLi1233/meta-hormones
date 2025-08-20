@@ -64,6 +64,8 @@
             }
           }
         },
+        "icon": "$media:icon_eyelash_216_216",
+        "label": "$string:app_name",
         "bundleName": "com.atomicservice.6917574512184538950",
         "bundleType": "atomicService",
         "targetSdkVersion": "5.1.1(19)"
@@ -83,6 +85,8 @@
             }
           }
         },
+        "icon": "$media:app_icon",
+        "label": "$string:app_name",
         "bundleName": "com.atomicservice.6917574512184538950",
         "bundleType": "atomicService"
       }
