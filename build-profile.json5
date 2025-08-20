@@ -43,16 +43,6 @@
           },
           "arkOptions": {
             "buildProfileFields": {
-              "clientId": "6917574512184538950",
-              "clientSecret": "43f62c1a81e675f301825399b6022a3ec53720db9ccf9c47be265b7912c647d5",
-              "baseApiUrl": "https://qa-api.onesiam.com",
-              "secretKey": "97a0ff89c2e0490093317fb22309688826747acee68a4c589d58ffca4df7f07c",
-              "hwOAuthLoginUrl": "https://oauth-login.cloud.huawei.com",
-              "hwAccountUrl": "https://account.cloud.huawei.com",
-              "httpTimeout": 10000,
-              "trackUrl": "https://statistics.chujingservice.com",
-              "path": "/open/event/pageLog/pageLogTest",
-              "isRunTest": true
             }
           }
         },
@@ -71,16 +61,6 @@
           },
           "arkOptions": {
             "buildProfileFields": {
-              "clientId": "6917574512184538950",
-              "clientSecret": "43f62c1a81e675f301825399b6022a3ec53720db9ccf9c47be265b7912c647d5",
-              "baseApiUrl": "https://qa-api.onesiam.com",
-              "secretKey": "97a0ff89c2e0490093317fb22309688826747acee68a4c589d58ffca4df7f07c",
-              "hwOAuthLoginUrl": "https://oauth-login.cloud.huawei.com",
-              "hwAccountUrl": "https://account.cloud.huawei.com",
-              "httpTimeout": 10000,
-              "trackUrl": "https://statistics.chujingservice.com",
-              "path": "/open/event/pageLog/pageLogTest",
-              "isRunTest": true
             }
           }
         },
@@ -100,16 +80,6 @@
           },
           "arkOptions": {
             "buildProfileFields": {
-              "clientId": "6917574512184538950",
-              "clientSecret": "43f62c1a81e675f301825399b6022a3ec53720db9ccf9c47be265b7912c647d5",
-              "baseApiUrl": "https://spw-api.onesiam.com",
-              "secretKey": "b7e213815d4845abb920fe04f777ac952b3e13c98cc04bab97967732cd2f65d7",
-              "hwOAuthLoginUrl": "https://oauth-login.cloud.huawei.com",
-              "hwAccountUrl": "https://account.cloud.huawei.com",
-              "httpTimeout": 10000,
-              "trackUrl": "https://statistics.chujingservice.com",
-              "path": "/open/event/pageLog",
-              "isRunTest": true
             }
           }
         },
@@ -140,14 +110,6 @@
           ]
         }
       ]
-    },
-    {
-      "name": "commonBase",
-      "srcPath": "./common/commonBase",
-    },
-    {
-      "name": "commonWeb",
-      "srcPath": "./common/commonWeb",
     },
     {
       "name": "dz_common",

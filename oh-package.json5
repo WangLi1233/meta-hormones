@@ -2,6 +2,7 @@
   "modelVersion": "5.0.1",
   "description": "Please describe the basic information.",
   "dependencies": {
+    "@hadss/hmrouter": "file:./libs/HMRouterLibrary.har"
   },
   "devDependencies": {
     "@ohos/hypium": "1.0.19",

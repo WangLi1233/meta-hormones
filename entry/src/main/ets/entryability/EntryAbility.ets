@@ -1,21 +1,21 @@
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
-import { AppInit } from '../AppInit';
 import { webview } from '@kit.ArkWeb';
-import { WindowUtils } from 'commonbase';
-import { AppConfig } from '../AppConfig';
-import { AtomicDz } from 'dz_common';
+import { AppUtil } from 'dz_common/src/main/ets/utils/AppUtil';
+import { HMRouterMgr } from '@hadss/hmrouter';
 
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    AtomicDz.onCreate(this.context)
+    HMRouterMgr.init({
+      context: this.context
+    })
+    AppUtil.init(this.context)
+    HMRouterMgr.openLog('DEBUG')
+    // AtomicDz.onCreate(this.context)
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
-    AppInit.init(this.context)
     webview.WebviewController.initializeWebEngine()
-    const url: string = AppConfig.webUrl
-    webview.WebviewController.prepareForPageLoad(url, true, 2)
   }
 
   onDestroy(): void {
@@ -25,20 +25,17 @@ export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage): void {
     // Main window is created, set main page for this ability
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
-    windowStage.getMainWindow().then((res) => {
-      WindowUtils.getEntryWindow().setWindowAvoidArea(res)
-      res.setWindowLayoutFullScreen(true)
-    })
 
     // let flag: boolean = SPUtils.getBoolean(SPKey.privacyAuthInfo, false)
 
     // let url = flag ? 'pages/Index' : 'pages/PrivacyPage'
 
-    windowStage.loadContent('pages/Index', (err) => {
+    windowStage.loadContent('pages/MainPage', (err) => {
       if (err.code) {
         hilog.error(0x0000, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err) ?? '');
         return;
       }
+      AppUtil.setStatusBar()
       hilog.info(0x0000, 'testTag', 'Succeeded in loading the content.');
     });
   }

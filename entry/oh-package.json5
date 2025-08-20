@@ -6,10 +6,7 @@
   "author": "",
   "license": "",
   "dependencies": {
-    //    "library": "file:../lib/library.har",
-    //    "the_http": "file:../lib/the_http.har",
-    "commonweb": "file:../common/commonWeb",
-    "commonbase": "file:../common/commonBase",
+    "fatomicwebsdk": "file:./libs/fatomicwebsdk-default.tgz",
     "dz_common": "file:../dz_common"
   }
 }

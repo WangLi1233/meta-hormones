@@ -43,18 +43,6 @@ export struct LoginContainerPage {
           .margin({ bottom: 16 })
           .fontFamily("HarmonyOS Sans SC-Medium")
 
-        Column() {
-        }
-        .width("100%")
-        .height(100)
-        .backgroundColor(Color.Pink)
-        .onClick(() => {
-          try {
-            HMRouterMgr.push({ pageUrl: "page/home" })
-          } catch (e) {
-            promptAction.showToast({ message: `跳转失败${e}` })
-          }
-        })
 
         FunctionalButton({
           params: {
