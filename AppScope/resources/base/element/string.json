@@ -2,7 +2,15 @@
   "string": [
     {
       "name": "app_name",
-      "value": "ONESIAM暹罗商圈"
+      "value": "Visit Dubai - Official"
+    },
+    {
+      "name": "widget_desc",
+      "value": "推广迪拜旅游，打造国际目的地"
+    },
+    {
+      "name": "widget_display_name",
+      "value": "Visit Dubai - Official Guide"
     }
   ]
 }

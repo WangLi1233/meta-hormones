@@ -19,28 +19,28 @@ struct WidgetCard2 {
         .opacity(0.8)
 
       // 优化后的内容区域
-      Row() {
-        // 左侧文本区域（添加权重优先布局）
-        Column() {
-          Text(this.TITLE)
-            .fontSize($r('app.float.font_size'))
-            .fontWeight(FontWeight.Medium)
-            .fontColor($r('app.color.item_title_font'))
-            .maxLines(2)
-            .textAlign(TextAlign.Start) // 左对齐
-        }
-        .layoutWeight(1) // 让文本区域占据剩余空间
-        .margin({ left: 15 })
-
-        // 右侧图标（固定宽度）
-        Image($r("app.media.icon"))
-          .width(32)
-          .height(32)
-          .margin({ right: 20 })
-      }
-      .width(this.FULL_WIDTH_PERCENT)
-      .height(this.FULL_HEIGHT_PERCENT)
-      .justifyContent(FlexAlign.SpaceBetween) // 左右两端对齐
+      // Row() {
+      //   // 左侧文本区域（添加权重优先布局）
+      //   Column() {
+      //     Text(this.TITLE)
+      //       .fontSize($r('app.float.font_size'))
+      //       .fontWeight(FontWeight.Medium)
+      //       .fontColor($r('app.color.item_title_font'))
+      //       .maxLines(2)
+      //       .textAlign(TextAlign.Start) // 左对齐
+      //   }
+      //   .layoutWeight(1) // 让文本区域占据剩余空间
+      //   .margin({ left: 15 })
+      //
+      //   // 右侧图标（固定宽度）
+      //   Image($r("app.media.icon"))
+      //     .width(32)
+      //     .height(32)
+      //     .margin({ right: 20 })
+      // }
+      // .width(this.FULL_WIDTH_PERCENT)
+      // .height(this.FULL_HEIGHT_PERCENT)
+      // .justifyContent(FlexAlign.SpaceBetween) // 左右两端对齐
     }
     .width(this.FULL_WIDTH_PERCENT)
     .height(this.FULL_HEIGHT_PERCENT)
