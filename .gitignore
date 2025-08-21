@@ -20,3 +20,4 @@ hm_router_map.json
 
 **/generated
 /scriptBuildFile
+/runScriptFile/config.txt

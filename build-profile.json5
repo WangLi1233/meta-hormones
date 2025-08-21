@@ -72,7 +72,8 @@
         },
         "bundleName": "com.atomicservice.6917574512184538950",
         "bundleType": "atomicService",
-        "targetSdkVersion": "5.1.1(19)"
+        "versionCode": 1000000,
+        "versionName": "1.0.0",
       },
       {
         "name": "onesiam_abroad_test_debug2",
@@ -97,7 +98,8 @@
         },
         "bundleName": "com.atomicservice.6917574512184538950",
         "bundleType": "atomicService",
-        "targetSdkVersion": "5.1.1(19)"
+        "versionCode": 1000000,
+        "versionName": "1.0.0",
       },
       {
         "name": "onesiam_abroad_test_release",
