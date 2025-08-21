@@ -7,8 +7,8 @@
   "license": "",
   "dependencies": {
     "dz_common": "file:../dz_common",
-    "app_01": "file:../features/app_01",
-    "app_02": "file:../features/app_02"
+    "hhpp_one": "file:../features/HHpp_one",
+    "hhpp_two": "file:../features/HHpp_two"
   }
 }
 

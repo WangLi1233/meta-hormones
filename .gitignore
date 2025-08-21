@@ -19,3 +19,4 @@ hm_router_map.json
 /entry/src/main/ets/generated
 
 **/generated
+/scriptBuildFile

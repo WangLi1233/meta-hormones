@@ -1,6 +1,6 @@
 {
   "module": {
-    "name": "app_02",
+    "name": "HHpp_one",
     "type": "shared",
     "description": "$string:shared_desc",
     "deviceTypes": [
