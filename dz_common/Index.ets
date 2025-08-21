@@ -25,3 +25,7 @@ export * from './src/main/ets/entry/AtomicDz'
 export * from './src/main/ets/entry/CommonLoginComponent'
 
 export { CommonLoginComponent } from './src/main/ets/entry/CommonLoginComponent'
+
+export { FileUtil } from './src/main/ets/utils/FileUtil'
+
+export { StrHelper } from './src/main/ets/utils/StrHelper'

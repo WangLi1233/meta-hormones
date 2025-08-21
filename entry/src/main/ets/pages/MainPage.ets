@@ -1,5 +1,6 @@
 import { AttributeUpdater } from '@kit.ArkUI';
 import { HMDefaultGlobalAnimator, HMNavigation } from '@hadss/hmrouter';
+import BuildProfile from 'BuildProfile';
 
 export let MAIN_NAVIGATION_ID: string = 'MainNavigationId'
 
@@ -14,7 +15,7 @@ struct MainPage {
       // 使用HMNavigation容器
       HMNavigation({
         navigationId: MAIN_NAVIGATION_ID,
-        homePageUrl: 'page://HomePage',
+        homePageUrl: BuildProfile.entrance,
         options: {
           standardAnimator: HMDefaultGlobalAnimator.STANDARD_ANIMATOR,
           dialogAnimator: HMDefaultGlobalAnimator.DIALOG_ANIMATOR,

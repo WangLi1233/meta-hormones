@@ -1,5 +1,13 @@
+import { HMLifecycleState, HMRouter, HMRouterMgr } from '@hadss/hmrouter';
 import {
-  AppLaunchInfo,
+  AtomicHwAuthorizationImpl,
+  AtomicLoginHelper,
+  CommonLoginComponent,
+  FileUtil,
+  IHuaweiLoginResponse
+} from 'dz_common';
+import {
+  AppInfo,
   AtomicAppBridge,
   AtomicAppEvent,
   AtomicAppHelper,
@@ -13,49 +21,32 @@ import {
   WebWindowImpl,
   ZWebController
 } from 'fatomicwebsdk';
-import { common } from '@kit.AbilityKit';
 import { promptAction } from '@kit.ArkUI';
-import { CommonWebSDKViewModel } from '../viewModel/CommonWebSDKViewModel';
-import { HMLifecycleState, HMRouter, HMRouterMgr } from '@hadss/hmrouter';
+import { common } from '@kit.AbilityKit';
 import { LogUtil } from 'dz_common/src/main/ets/utils/LogUtil';
-import { AtomicHwAuthorizationImpl, AtomicLoginHelper, CommonLoginComponent, IHuaweiLoginResponse } from 'dz_common';
 
-const TAG: string = 'CommonAppSDKPage'
-
-
-@HMRouter({
-  pageUrl: 'page://HomePage',
-  singleton: true,
-})
+@HMRouter({ pageUrl: "page://App01HomePage", singleton: true })
 @ComponentV2
-export struct CommonAppSDKPage {
+export struct App01HomePage {
   /**
    * @des 几乎所有的SDK实现都在AtomicAppHelper或者通过其中转，请谨慎操作
    * @author ZhangYiChi
    * @date 2025/4/7 14:23
    */
 
-  @Local viewModel: CommonWebSDKViewModel = new CommonWebSDKViewModel()
-  @Local launchInfo?: AppLaunchInfo = {
-    id: "1894589853927133186",
-    appName: "新加坡环球影城",
-    appIcon: "https://cdn.chujingservice.com/file/3a89aef5256d1599ef5a14e4fbcc36d0.png",
-    launchIcon: "https://cdn.chujingservice.com/file/aa4da683b4046b3bb4bfc20543b5dc83.gif",
-    url: "page://SgUniversalStudioPage",
-    typeName: "",
-    type: "",
-    abilityName: "",
-    appCoding: "app_ussingapore"
-  }
+  @Local info: AppInfo = new AppInfo()
   @Local helper?: AtomicAppHelper
   appEvent: AtomicAppEvent = new AtomicAppEvent()
   @Local isShowLogin: boolean = true
 
   aboutToAppear(): void {
-    if (!this.launchInfo) {
-      promptAction.showToast({ message: "意料之外的问题" })
-      return
-    }
+    const app01Js: string = FileUtil.getRawFileContentStrSync("app01_js.json")
+    this.info = JSON.parse(app01Js) as AppInfo
+
+    // if (!this.launchInfo) {
+    //   promptAction.showToast({ message: "意料之外的问题" })
+    //   return
+    // }
 
     AtomicSDK.onCreate(getContext() as common.UIAbilityContext, new AtomicSDKConfig())
     this.appEvent
@@ -78,7 +69,7 @@ export struct CommonAppSDKPage {
     Stack() {
       AtomicSDKEntryComponent({
         //enableNavigation: false,
-        launchInfo: this.launchInfo,
+        appInfo: this.info,
         onInitHelper: (navId, controller) => {
           let lController: ZWebController = controller ?? new ZWebController()
           this.helper = new AtomicAppHelper(navId, lController)
@@ -98,23 +89,27 @@ export struct CommonAppSDKPage {
             .setJSBridgeObj(new AtomicAppBridge(navId))
           return this.helper
         },
-        getAppInfo: async (helper, launchInfo: AppLaunchInfo) => {
-          return await this.viewModel.getWebConfigInfo(helper, launchInfo)
-        },
+        // getAppInfo: async (helper, launchInfo: AppLaunchInfo) => {
+        //   return await new Promise((resolve, reject) => {
+        //     setTimeout(() => {
+        //       resolve(this.info)
+        //     }, 3000)
+        //   })
+        // },
         isAsComponent: true,
         appEvent: this.appEvent
       })
-        .bindSheet($$this.isShowLogin, this.ProxyInfoBuilder(),
-          {
-            backgroundColor: Color.White,
-            blurStyle: BlurStyle.Thick,
-            showClose: false,
-            // onWillDismiss: ((DismissSheetAction: DismissSheetAction) => {
-            //   // do nothing : 特意留出来，防止点击非弹窗区域，弹窗消失
-            // }),
-            height: 320
-          }
-        )
+      // .bindSheet($$this.isShowLogin, this.ProxyInfoBuilder(),
+      //   {
+      //     backgroundColor: Color.White,
+      //     blurStyle: BlurStyle.Thick,
+      //     showClose: false,
+      //     // onWillDismiss: ((DismissSheetAction: DismissSheetAction) => {
+      //     //   // do nothing : 特意留出来，防止点击非弹窗区域，弹窗消失
+      //     // }),
+      //     height: 320
+      //   }
+      // )
 
 
     }
@@ -128,8 +123,8 @@ export struct CommonAppSDKPage {
   ProxyInfoBuilder() {
 
     CommonLoginComponent({
-      appName: this.launchInfo?.appName,
-      appIcon: this.launchInfo?.appIcon,
+      appName: "新加坡环球影城",
+      appIcon: "https://cdn.chujingservice.com/file/3a89aef5256d1599ef5a14e4fbcc36d0.png",
       privacyUrl: 'https://tourist.onesiam.com/ch/privacy-policy-ch/',
       onInitHelper: () => {
         let helper: AtomicLoginHelper = new AtomicLoginHelper()
@@ -139,11 +134,9 @@ export struct CommonAppSDKPage {
             clientSecret: undefined,
             agreeAuthorization: (userInfo: IHuaweiLoginResponse) => {
               promptAction.showToast({ message: '授权成功' })
-              LogUtil.i("phoneNumber1111111111111111111", userInfo)
-              // this.isShowLogin = false
+              this.isShowLogin = false
             },
             rejectAuthorization: () => {
-              promptAction.showToast({ message: '授权失败' })
             }
           }))
         return helper

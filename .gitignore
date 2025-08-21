@@ -17,3 +17,5 @@
 hm_router_map.json
 /clean_cache/clean_log
 /entry/src/main/ets/generated
+
+**/generated

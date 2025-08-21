@@ -61,6 +61,7 @@
           },
           "arkOptions": {
             "buildProfileFields": {
+              "entrance": "page://App01HomePage"
             }
           }
         },
@@ -85,6 +86,7 @@
           },
           "arkOptions": {
             "buildProfileFields": {
+              "entrance": "page://App02HomePage"
             }
           }
         },
@@ -152,6 +154,32 @@
             "onesiam_abroad_test_debug",
             "onesiam_abroad_test_debug2",
             "onesiam_abroad_test_release"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "app_01",
+      "srcPath": "./features/app_01",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "onesiam_abroad_test_debug",
+            "onesiam_abroad_test_debug2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "app_02",
+      "srcPath": "./features/app_02",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "onesiam_abroad_test_debug",
+            "onesiam_abroad_test_debug2"
           ]
         }
       ]

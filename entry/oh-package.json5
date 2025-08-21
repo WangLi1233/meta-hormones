@@ -6,8 +6,9 @@
   "author": "",
   "license": "",
   "dependencies": {
-    "fatomicwebsdk": "file:./libs/fatomicwebsdk-default.tgz",
-    "dz_common": "file:../dz_common"
+    "dz_common": "file:../dz_common",
+    "app_01": "file:../features/app_01",
+    "app_02": "file:../features/app_02"
   }
 }
 
