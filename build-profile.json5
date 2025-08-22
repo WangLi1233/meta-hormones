@@ -61,39 +61,13 @@
           },
           "arkOptions": {
             "buildProfileFields": {
-              "entrance": "page://App01HomePage"
+              "entrance": "page://TemplatePage"
             }
           }
         },
         "resource": {
           "directories": [
-            "./AppScope/resources"
-          ]
-        },
-        "bundleName": "com.atomicservice.6917574512184538950",
-        "bundleType": "atomicService",
-        "versionCode": 1000000,
-        "versionName": "1.0.0",
-      },
-      {
-        "name": "onesiam_abroad_test_debug2",
-        "signingConfig": "onesiam_abroad_debug",
-        "compatibleSdkVersion": "5.0.2(14)",
-        "runtimeOS": "HarmonyOS",
-        "buildOption": {
-          "strictMode": {
-            "caseSensitiveCheck": true,
-            "useNormalizedOHMUrl": true
-          },
-          "arkOptions": {
-            "buildProfileFields": {
-              "entrance": "page://App02HomePage"
-            }
-          }
-        },
-        "resource": {
-          "directories": [
-            "./AppScope/OneSiamRes"
+            "./AppScope/templateResources"
           ]
         },
         "bundleName": "com.atomicservice.6917574512184538950",
@@ -139,7 +113,6 @@
           "applyToProducts": [
             "default",
             "onesiam_abroad_test_debug",
-            "onesiam_abroad_test_debug2",
             "onesiam_abroad_test_release"
           ]
         }
@@ -154,34 +127,19 @@
           "applyToProducts": [
             "default",
             "onesiam_abroad_test_debug",
-            "onesiam_abroad_test_debug2",
             "onesiam_abroad_test_release"
           ]
         }
       ]
     },
     {
-      "name": "HHpp_one",
-      "srcPath": "./features/HHpp_one",
+      "name": "TemplateApp",
+      "srcPath": "./features/TemplateApp",
       "targets": [
         {
           "name": "default",
           "applyToProducts": [
-            "onesiam_abroad_test_debug",
-            "onesiam_abroad_test_debug2"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "HHpp_two",
-      "srcPath": "./features/HHpp_two",
-      "targets": [
-        {
-          "name": "default",
-          "applyToProducts": [
-            "onesiam_abroad_test_debug",
-            "onesiam_abroad_test_debug2"
+            "onesiam_abroad_test_debug"
           ]
         }
       ]
