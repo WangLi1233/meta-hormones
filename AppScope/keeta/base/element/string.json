@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Keeta"
+    },
+    {
+      "name": "widget_desc",
+      "value": "Keeta – 世界领先的食品配送服务"
+    },
+    {
+      "name": "widget_display_name",
+      "value": "Keeta"
+    }
+  ]
+}

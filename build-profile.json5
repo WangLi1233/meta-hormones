@@ -28,6 +28,19 @@
           "profile": "./onesiam_abroad_sign/release/onesiam_abroad_release.p7b",
           "certpath": "./onesiam_abroad_sign/release/onesiam_abroad_release.cer"
         }
+      },
+      {
+        "name": "keetaDebug",
+        "type": "HarmonyOS",
+        "material": {
+          "storeFile": "./keeta_abroad_sign/AtomicServiceKeetaDebug.p12",
+          "storePassword": "0000001B45F5AAC9D9EDEE6075E75B3325E404976EB0D199DCFD8F94D120BBAF467A2A5A4F752111E9014B",
+          "keyAlias": "Keeta",
+          "keyPassword": "0000001B087E419BD2EEEFEC61FBDD3E60FEE7A848384CA4435E34BC63E21017963BD9AEB044BAB9C49EB7",
+          "signAlg": "SHA256withECDSA",
+          "profile": "./keeta_abroad_sign/AtomicServiceKeetaDebugDebug.p7b",
+          "certpath": "./keeta_abroad_sign/AtomicServiceKeetaDebug.cer"
+        }
       }
     ],
     "products": [
@@ -92,6 +105,51 @@
         },
         "bundleName": "com.atomicservice.6917574512184538950",
         "bundleType": "atomicService"
+      },
+      {
+        "name": "Keeta_abroad_test_debug",
+        "signingConfig": "keetaDebug",
+        "compatibleSdkVersion": "5.0.2(14)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          },
+          "arkOptions": {
+            "buildProfileFields": {
+              "entrance": "page://Keeta"
+            }
+          }
+        },
+        "resource": {
+          "directories": [
+            "./AppScope/keeta"
+          ]
+        },
+        "bundleName": "com.atomicservice.6917583021987675817",
+        "bundleType": "atomicService",
+        "versionCode": 1000000,
+        "versionName": "1.0.0"
+      },
+      {
+        "name": "Keeta_abroad_test_release",
+        "signingConfig": "onesiam_abroad_release",
+        "compatibleSdkVersion": "5.0.2(14)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          },
+          "arkOptions": {
+            "buildProfileFields": {
+              "entrance": "page://TemplatePage"
+            }
+          }
+        },
+        "bundleName": "com.atomicservice.6917574512184538950",
+        "bundleType": "atomicService"
       }
     ],
     "buildModeSet": [
@@ -113,7 +171,9 @@
           "applyToProducts": [
             "default",
             "onesiam_abroad_test_debug",
-            "onesiam_abroad_test_release"
+            "onesiam_abroad_test_release",
+            "Keeta_abroad_test_debug",
+            "Keeta_abroad_test_release"
           ]
         }
       ]
@@ -127,7 +187,9 @@
           "applyToProducts": [
             "default",
             "onesiam_abroad_test_debug",
-            "onesiam_abroad_test_release"
+            "onesiam_abroad_test_release",
+            "Keeta_abroad_test_debug",
+            "Keeta_abroad_test_release"
           ]
         }
       ]
@@ -139,7 +201,27 @@
         {
           "name": "default",
           "applyToProducts": [
-            "onesiam_abroad_test_debug"
+            "default",
+            "onesiam_abroad_test_debug",
+            "onesiam_abroad_test_release",
+            "Keeta_abroad_test_debug",
+            "Keeta_abroad_test_release"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Keeta",
+      "srcPath": "./features/Keeta",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default",
+            "onesiam_abroad_test_debug",
+            "onesiam_abroad_test_release",
+            "Keeta_abroad_test_debug",
+            "Keeta_abroad_test_release"
           ]
         }
       ]
