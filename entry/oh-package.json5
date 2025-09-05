@@ -8,7 +8,6 @@
   "dependencies": {
     "dz_common": "file:../dz_common",
     "templateapp": "file:../features/TemplateApp",
-    "keeta": "file:../features/Keeta"
   }
 }
 
