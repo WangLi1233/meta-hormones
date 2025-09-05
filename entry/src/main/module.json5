@@ -76,6 +76,20 @@
           "when": "inuse"
         }
       },
+      {
+        "name": "ohos.permission.CAMERA",
+        "reason": "$string:CAMERA",
+        "usedScene": {
+          "when": "always"
+        }
+      },
+      {
+        "name": 'ohos.permission.MICROPHONE',
+        "reason": "$string:MICROPHONE",
+        "usedScene": {
+
+        }
+      },
       /*------------获取用户方向跟随------------------*/
       {
         "name": "ohos.permission.ACCELEROMETER"

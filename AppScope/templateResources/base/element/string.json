@@ -2,15 +2,23 @@
   "string": [
     {
       "name": "app_name",
-      "value": "Yas Island"
+      "value": "温超商城"
     },
     {
       "name": "widget_desc",
-      "value": "全家必去的阿布扎比景点"
+      "value": "便携购物"
     },
     {
       "name": "widget_display_name",
-      "value": "Yas Island"
+      "value": "温超商城"
+    },
+    {
+      "name": "CAMERA",
+      "value": "获取相机权限，用于应用内服务使用"
+    },
+    {
+      "name": "MICROPHONE",
+      "value": "获取麦克风权限，用于应用内服务使用"
     }
   ]
 }
