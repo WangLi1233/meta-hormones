@@ -41,6 +41,19 @@
           "profile": "./keeta_abroad_sign/AtomicServiceKeetaDebugDebug.p7b",
           "certpath": "./keeta_abroad_sign/AtomicServiceKeetaDebug.cer"
         }
+      },
+      {
+        "name": "keetaRelease",
+        "type": "HarmonyOS",
+        "material": {
+          "storeFile": "./keeta_abroad_sign/AtomicServiceKeetaRelease.p12",
+          "storePassword": "0000001B7E38F2F58C4705282CE9D4D001B2797359F690E4380BAD946776B399EDAFE949C44E561A11295E",
+          "keyAlias": "Keeta",
+          "keyPassword": "0000001B19BEC2FFE3A6B76310EB15C9794F1D87ECE3E3ACC70EF3C1A01CE283CD7FA7396DC07C199777C4",
+          "signAlg": "SHA256withECDSA",
+          "profile": "./keeta_abroad_sign/AtomicServeKeetaReleaseRelease.p7b",
+          "certpath": "./keeta_abroad_sign/AtomicServiceKeetaRelease.cer"
+        }
       }
     ],
     "products": [
@@ -100,11 +113,19 @@
           },
           "arkOptions": {
             "buildProfileFields": {
+              "entrance": "page://TemplatePage"
             }
           }
         },
+        "resource": {
+          "directories": [
+            "./AppScope/templateResources"
+          ]
+        },
         "bundleName": "com.atomicservice.6917574512184538950",
-        "bundleType": "atomicService"
+        "bundleType": "atomicService",
+        "versionCode": 1000000,
+        "versionName": "1.0.0"
       },
       {
         "name": "Keeta_abroad_test_debug",
@@ -134,7 +155,7 @@
       },
       {
         "name": "Keeta_abroad_test_release",
-        "signingConfig": "onesiam_abroad_release",
+        "signingConfig": "keetaRelease",
         "compatibleSdkVersion": "5.0.2(14)",
         "runtimeOS": "HarmonyOS",
         "buildOption": {
@@ -144,12 +165,19 @@
           },
           "arkOptions": {
             "buildProfileFields": {
-              "entrance": "page://TemplatePage"
+              "entrance": "page://Keeta"
             }
           }
         },
-        "bundleName": "com.atomicservice.6917574512184538950",
-        "bundleType": "atomicService"
+        "resource": {
+          "directories": [
+            "./AppScope/keeta"
+          ]
+        },
+        "bundleName": "com.atomicservice.6917583021987675817",
+        "bundleType": "atomicService",
+        "versionCode": 1000000,
+        "versionName": "1.0.0"
       }
     ],
     "buildModeSet": [
