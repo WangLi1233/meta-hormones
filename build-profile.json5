@@ -43,16 +43,16 @@
         }
       },
       {
-        "name": "keetaRelease",
+        "name": "newSdkModelDebug",
         "type": "HarmonyOS",
         "material": {
-          "storeFile": "./keeta_abroad_sign/AtomicServiceKeetaRelease.p12",
-          "storePassword": "0000001B7E38F2F58C4705282CE9D4D001B2797359F690E4380BAD946776B399EDAFE949C44E561A11295E",
-          "keyAlias": "Keeta",
-          "keyPassword": "0000001B19BEC2FFE3A6B76310EB15C9794F1D87ECE3E3ACC70EF3C1A01CE283CD7FA7396DC07C199777C4",
+          "storeFile": "D:/Project/XNHZ/AtomicService_ZenHotel/keeta_abroad_sign/newSdkModel.p12",
+          "storePassword": "0000001BE0649CEF4CBCD2D7EBD2913079C220CCB59F37670A23AF32B49322EB139A8CB785C3782305DAFB",
+          "keyAlias": "DURIANBB",
+          "keyPassword": "0000001B8F2D39266F326BD205B90652D1C13F0DA8D67DB8963F883C3656467959AE43742E9721C829E15E",
           "signAlg": "SHA256withECDSA",
-          "profile": "./keeta_abroad_sign/AtomicServeKeetaReleaseRelease.p7b",
-          "certpath": "./keeta_abroad_sign/AtomicServiceKeetaRelease.cer"
+          "profile": "D:/Project/XNHZ/AtomicService_ZenHotel/keeta_abroad_sign/debug/newSdkModelDebugDebug.p7b",
+          "certpath": "D:/Project/XNHZ/AtomicService_ZenHotel/keeta_abroad_sign/debug/newSdkModeDebug.cer"
         }
       }
     ],
@@ -154,8 +154,8 @@
         "versionName": "1.0.0"
       },
       {
-        "name": "Keeta_abroad_test_release",
-        "signingConfig": "keetaRelease",
+        "name": "newSdkModel_abroad_test_debug",
+        "signingConfig": "newSdkModelDebug",
         "compatibleSdkVersion": "5.0.2(14)",
         "runtimeOS": "HarmonyOS",
         "buildOption": {
@@ -165,16 +165,16 @@
           },
           "arkOptions": {
             "buildProfileFields": {
-              "entrance": "page://Keeta"
+              "entrance": "page://TemplatePage"
             }
           }
         },
         "resource": {
           "directories": [
-            "./AppScope/keeta"
+            "./AppScope/templateResources"
           ]
         },
-        "bundleName": "com.atomicservice.6917583021987675817",
+        "bundleName": "com.atomicservice.6917576733400044433",
         "bundleType": "atomicService",
         "versionCode": 1000000,
         "versionName": "1.0.0"
@@ -200,6 +200,7 @@
             "default",
             "onesiam_abroad_test_debug",
             "onesiam_abroad_test_release",
+            "newSdkModel_abroad_test_debug"
           ]
         }
       ]
@@ -214,6 +215,7 @@
             "default",
             "onesiam_abroad_test_debug",
             "onesiam_abroad_test_release",
+            "newSdkModel_abroad_test_debug"
           ]
         }
       ]
@@ -228,6 +230,7 @@
             "default",
             "onesiam_abroad_test_debug",
             "onesiam_abroad_test_release",
+            "newSdkModel_abroad_test_debug"
           ]
         }
       ]

@@ -2,15 +2,15 @@
   "string": [
     {
       "name": "app_name",
-      "value": "Visit Dubai - Official"
+      "value": "Yas Island"
     },
     {
       "name": "widget_desc",
-      "value": "推广迪拜旅游，打造国际目的地"
+      "value": "全家必去的阿布扎比景点"
     },
     {
       "name": "widget_display_name",
-      "value": "Visit Dubai - Official Guide"
+      "value": "Yas Island"
     }
   ]
 }
