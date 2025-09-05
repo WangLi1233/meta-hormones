@@ -4,8 +4,8 @@ struct WidgetCard {
   /*
    * The title.
    */
-  readonly TITLE: string = '温超商城';
-  readonly SUB_TITLE: string = '便携购物';
+  readonly TITLE: string = '榴莲宝宝';
+  readonly SUB_TITLE: string = '线上购买超简单';
   /*
    * The action type.
    */
@@ -55,7 +55,7 @@ struct WidgetCard {
             .maxLines(2)
 
           Text(this.SUB_TITLE)
-            .fontSize(6)
+            .fontSize($r('app.float.font_size'))
             .lineHeight(12)
             .fontColor(Color.White) // 修改文字颜色以便在背景上更清晰
             .fontWeight(FontWeight.Regular)
