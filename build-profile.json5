@@ -54,6 +54,19 @@
           "profile": "D:/Project/XNHZ/AtomicService_ZenHotel/keeta_abroad_sign/debug/newSdkModelDebugDebug.p7b",
           "certpath": "D:/Project/XNHZ/AtomicService_ZenHotel/keeta_abroad_sign/debug/newSdkModeDebug.cer"
         }
+      },
+      {
+        "name": "durianbbRelease",
+        "type": "HarmonyOS",
+        "material": {
+          "storeFile": "D:/Project/XNHZ/AtomicService_ZenHotel/keeta_abroad_sign/durianbb.p12",
+          "storePassword": "0000001B8C9FD017744F83F8226309A66BF08B9AB7E619E139C915F85FA0D1D186320D73D7D7744D34D37B",
+          "keyAlias": "DURIANBBRELEASE",
+          "keyPassword": "0000001BC91D702A8BF531B6245379C348F7BBD0E24340B68206883CB74CC0E91E566AFB40AE6C4AE8B57D",
+          "signAlg": "SHA256withECDSA",
+          "profile": "D:/Project/XNHZ/AtomicService_ZenHotel/keeta_abroad_sign/durianbbReleaseRelease.p7b",
+          "certpath": "D:/Project/XNHZ/AtomicService_ZenHotel/keeta_abroad_sign/durianbbRelease.cer"
+        }
       }
     ],
     "products": [
@@ -178,6 +191,32 @@
         "bundleType": "atomicService",
         "versionCode": 1000000,
         "versionName": "1.0.0"
+      },
+      {
+        "name": "durianbb_abroad_test_release",
+        "signingConfig": "durianbbRelease",
+        "compatibleSdkVersion": "5.0.2(14)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          },
+          "arkOptions": {
+            "buildProfileFields": {
+              "entrance": "page://TemplatePage"
+            }
+          }
+        },
+        "resource": {
+          "directories": [
+            "./AppScope/templateResources"
+          ]
+        },
+        "bundleName": "com.atomicservice.6917582502792795374",
+        "bundleType": "atomicService",
+        "versionCode": 1000000,
+        "versionName": "1.0.0"
       }
     ],
     "buildModeSet": [
@@ -200,7 +239,8 @@
             "default",
             "onesiam_abroad_test_debug",
             "onesiam_abroad_test_release",
-            "newSdkModel_abroad_test_debug"
+            "newSdkModel_abroad_test_debug",
+            "durianbb_abroad_test_release"
           ]
         }
       ]
@@ -215,7 +255,8 @@
             "default",
             "onesiam_abroad_test_debug",
             "onesiam_abroad_test_release",
-            "newSdkModel_abroad_test_debug"
+            "newSdkModel_abroad_test_debug",
+            "durianbb_abroad_test_release"
           ]
         }
       ]
@@ -230,7 +271,8 @@
             "default",
             "onesiam_abroad_test_debug",
             "onesiam_abroad_test_release",
-            "newSdkModel_abroad_test_debug"
+            "newSdkModel_abroad_test_debug",
+            "durianbb_abroad_test_release"
           ]
         }
       ]
