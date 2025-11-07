@@ -15,7 +15,7 @@ struct MainPage {
       // 使用HMNavigation容器
       HMNavigation({
         navigationId: MAIN_NAVIGATION_ID,
-        homePageUrl: BuildProfile.entrance,
+        homePageUrl: "page://PlaceholderPage",
         options: {
           standardAnimator: HMDefaultGlobalAnimator.STANDARD_ANIMATOR,
           dialogAnimator: HMDefaultGlobalAnimator.DIALOG_ANIMATOR,
