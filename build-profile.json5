@@ -189,8 +189,8 @@
         },
         "bundleName": "com.atomicservice.6917576733400044433",
         "bundleType": "atomicService",
-        "versionCode": 1000000,
-        "versionName": "1.0.0"
+        "versionCode": 1000100,
+        "versionName": "1.0.1"
       },
       {
         "name": "durianbb_abroad_test_release",
@@ -215,8 +215,8 @@
         },
         "bundleName": "com.atomicservice.6917582502792795374",
         "bundleType": "atomicService",
-        "versionCode": 1000000,
-        "versionName": "1.0.0"
+        "versionCode": 1000100,
+        "versionName": "1.0.1"
       }
     ],
     "buildModeSet": [
