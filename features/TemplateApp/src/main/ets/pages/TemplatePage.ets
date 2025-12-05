@@ -34,7 +34,12 @@ export struct TemplatePage {
     AtomicSDK.onCreate(getContext() as common.UIAbilityContext, new AtomicSDKConfig())
     this.appEvent
       .setOnBackHomeClick(() => {
-        HMRouterMgr.pop()
+        // HMRouterMgr.pop()
+        try {
+          this.helper?.getController()?.loadUrl("https://durianbbworld.com/zh?isFirst=1")
+        }catch (e) {
+          LogUtil.e("setOnBackHomeClick",e)
+        }
       })
       .setOnBackPress(new AtomicAppOnBackPress())
 
