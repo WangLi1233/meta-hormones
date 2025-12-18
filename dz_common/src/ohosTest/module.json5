@@ -3,8 +3,7 @@
     "name": "dz_common_test",
     "type": "feature",
     "deviceTypes": [
-      "default",
-      "tablet"
+      "default"
     ],
     "deliveryWithInstall": true,
     "installationFree": true

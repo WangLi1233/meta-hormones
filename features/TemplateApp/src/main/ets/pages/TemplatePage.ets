@@ -36,7 +36,7 @@ export struct TemplatePage {
       .setOnBackHomeClick(() => {
         // HMRouterMgr.pop()
         try {
-          this.helper?.getController()?.loadUrl("https://durianbbworld.com/zh?isFirst=1")
+          this.helper?.getController()?.loadUrl("https://durianbbworld.com/zh")
         }catch (e) {
           LogUtil.e("setOnBackHomeClick",e)
         }
