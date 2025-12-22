@@ -5,7 +5,8 @@
     "deliveryWithInstall": true,
     "pages": "$profile:main_pages",
     "deviceTypes": [
-      "phone"
+      "phone",
+      "tablet"
     ]
   }
 }
