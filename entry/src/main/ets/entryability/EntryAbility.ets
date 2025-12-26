@@ -16,8 +16,13 @@ export default class EntryAbility extends UIAbility {
     // AtomicDz.onCreate(this.context)
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
     webview.WebviewController.initializeWebEngine()
-  }
+    AppStorage.setOrCreate("SDK_PARENT_FROM", (want?.parameters?.["ohos.aafwk.param.callerBundleName"] ?? "") as string)
 
+  }
+  onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    AppStorage.setOrCreate("SDK_PARENT_FROM", (want?.parameters?.["ohos.aafwk.param.callerBundleName"] ?? "") as string)
+    
+  }
   onDestroy(): void {
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onDestroy');
   }
