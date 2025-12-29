@@ -3,6 +3,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 import { webview } from '@kit.ArkWeb';
 import { AppUtil } from 'dz_common/src/main/ets/utils/AppUtil';
+import { SPUtils } from 'dz_common';
 import { HMRouterMgr } from '@hadss/hmrouter';
 
 
@@ -12,6 +13,8 @@ export default class EntryAbility extends UIAbility {
       context: this.context
     })
     AppUtil.init(this.context)
+    SPUtils.setContext(this.context.getApplicationContext())
+
     HMRouterMgr.openLog('DEBUG')
     // AtomicDz.onCreate(this.context)
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
