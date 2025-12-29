@@ -3,7 +3,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 import { webview } from '@kit.ArkWeb';
 import { AppUtil } from 'dz_common/src/main/ets/utils/AppUtil';
-import { SPUtils } from 'dz_common';
+import { SPUtils, UserUtil } from 'dz_common';
 import { HMRouterMgr } from '@hadss/hmrouter';
 
 
@@ -54,6 +54,7 @@ export default class EntryAbility extends UIAbility {
   }
 
   onForeground(): void {
+    UserUtil.loginWithHuaweiID()
     // Ability has brought to foreground
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onForeground');
   }
