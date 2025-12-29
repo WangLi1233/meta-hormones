@@ -31,3 +31,5 @@ export { FileUtil } from './src/main/ets/utils/FileUtil'
 export { StrHelper } from './src/main/ets/utils/StrHelper'
 
 export { UserUtil } from './src/main/ets/utils/UserUtil'
+
+export { SPUtils } from './src/main/ets/utils/SPUtils'

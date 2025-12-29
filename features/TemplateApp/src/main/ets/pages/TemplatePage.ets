@@ -20,8 +20,6 @@ import {
 import { common } from '@kit.AbilityKit';
 import { LogUtil } from 'dz_common/src/main/ets/utils/LogUtil';
 import BuildProfile from 'BuildProfile';
-import { SPUtils } from 'dz_common/src/main/ets/utils/SPUtils';
-
 @HMRouter({ pageUrl: "page://TemplatePage", singleton: true })
 @ComponentV2
 export struct TemplatePage {
