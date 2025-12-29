@@ -1,6 +1,6 @@
 import { HMLifecycleState, HMRouter, HMRouterMgr } from '@hadss/hmrouter';
 import {
-  FileUtil
+  FileUtil, UserUtil
 } from 'dz_common';
 import {
   AppInfo,
@@ -19,6 +19,8 @@ import {
 } from 'fatomicwebsdk';
 import { common } from '@kit.AbilityKit';
 import { LogUtil } from 'dz_common/src/main/ets/utils/LogUtil';
+import BuildProfile from 'BuildProfile';
+import { SPUtils } from 'dz_common/src/main/ets/utils/SPUtils';
 
 @HMRouter({ pageUrl: "page://TemplatePage", singleton: true })
 @ComponentV2
@@ -31,14 +33,21 @@ export struct TemplatePage {
   aboutToAppear(): void {
     const app01Js: string = FileUtil.getRawFileContentStrSync("templateJs.json")
     this.info = JSON.parse(app01Js) as AppInfo
-    AtomicSDK.onCreate(getContext() as common.UIAbilityContext, new AtomicSDKConfig())
+    AtomicSDK.onCreate(getContext() as common.UIAbilityContext, AtomicSDKConfig
+      .create()
+      .setEnableOpenInsideSameNav(true)
+      .setFrom("durianbb")
+      .setDebug(BuildProfile.DEBUG ?? false)
+      .setOpenid(async () => {
+        return UserUtil.getOpenId()
+      }))
     this.appEvent
       .setOnBackHomeClick(() => {
         // HMRouterMgr.pop()
         try {
           this.helper?.getController()?.loadUrl("https://durianbbworld.com/zh")
-        }catch (e) {
-          LogUtil.e("setOnBackHomeClick",e)
+        } catch (e) {
+          LogUtil.e("setOnBackHomeClick", e)
         }
       })
       .setOnBackPress(new AtomicAppOnBackPress())
