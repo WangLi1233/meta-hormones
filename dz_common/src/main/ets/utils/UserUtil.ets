@@ -23,11 +23,12 @@ export class UserUtil {
       let authCode = loginWithHuaweiIDResponse.data?.authorizationCode;
       // Send authCode to the backend in exchange for unionID, session
       UserUtil.setOpenId(loginWithHuaweiIDResponse?.data?.openID ?? "")
+      LogUtil.e('UserUtil', 'success: ', loginWithHuaweiIDResponse?.data?.openID ?? "");
+
     }).catch((error: BusinessError) => {
       LogUtil.e('UserUtil', 'error: %{public}s', JSON.stringify(error));
       if (error.code == authentication.AuthenticationErrorCode.ACCOUNT_NOT_LOGGED_IN) {
         // HUAWEI ID is not logged in, it is recommended to jump to the login guide page
-
       }
     });
   }

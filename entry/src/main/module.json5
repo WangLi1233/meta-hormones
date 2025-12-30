@@ -11,6 +11,12 @@
     "deliveryWithInstall": true,
     "installationFree": true,
     "pages": "$profile:main_pages",
+    "metadata": [
+      {
+        "name": "client_id",
+        "value": "6917582502792795374"
+      }
+    ],
     "abilities": [
       {
         "name": "EntryAbility",
@@ -42,7 +48,7 @@
     ],
     "querySchemes": [
       "alipays",
-      "weixin",
+      "weixin"
     ],
     "requestPermissions": [
       /*------------获取网络权限权限------------------*/
