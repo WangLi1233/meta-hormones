@@ -18,13 +18,13 @@
         "name": "durianbbRelease",
         "type": "HarmonyOS",
         "material": {
-          "storeFile": "D:/Project/XNHZ/AtomicService_ZenHotel/keeta_abroad_sign/durianbb.p12",
+          "storeFile": "./keeta_abroad_sign/durianbb.p12",
           "storePassword": "0000001B8C9FD017744F83F8226309A66BF08B9AB7E619E139C915F85FA0D1D186320D73D7D7744D34D37B",
           "keyAlias": "DURIANBBRELEASE",
           "keyPassword": "0000001BC91D702A8BF531B6245379C348F7BBD0E24340B68206883CB74CC0E91E566AFB40AE6C4AE8B57D",
           "signAlg": "SHA256withECDSA",
-          "profile": "D:/Project/XNHZ/AtomicService_ZenHotel/keeta_abroad_sign/durianbbReleaseRelease.p7b",
-          "certpath": "D:/Project/XNHZ/AtomicService_ZenHotel/keeta_abroad_sign/durianbbRelease.cer"
+          "profile": "./keeta_abroad_sign/durianbbReleaseRelease.p7b",
+          "certpath": "./keeta_abroad_sign/durianbbRelease.cer"
         }
       }
     ],
@@ -78,8 +78,8 @@
         },
         "bundleName": "com.atomicservice.6917582502792795374",
         "bundleType": "atomicService",
-        "versionCode": 1001002,
-        "versionName": "1.1.2"
+        "versionCode": 1002000,
+        "versionName": "1.2.0"
       }
     ],
     "buildModeSet": [
