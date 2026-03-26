@@ -1,0 +1,17 @@
+{
+  "name": "gitex",
+  "bundleName": "com.atomicservice.6917576733400044433",
+  "bundleType": "atomicService",
+  "versionCode": 1000100,
+  "versionName": "1.0.1",
+  "compatibleSdkVersion": "5.0.2(14)",
+  "signingConfig": {
+    "storeFile": "./variants/gitex/sign/newSdkModel.p12",
+    "storePassword": "0000001BE0649CEF4CBCD2D7EBD2913079C220CCB59F37670A23AF32B49322EB139A8CB785C3782305DAFB",
+    "keyAlias": "DURIANBB",
+    "keyPassword": "0000001B8F2D39266F326BD205B90652D1C13F0DA8D67DB8963F883C3656467959AE43742E9721C829E15E",
+    "signAlg": "SHA256withECDSA",
+    "debugProfile": "./variants/gitex/sign/debug/newSdkModelDebugDebug.p7b",
+    "debugCert": "./variants/gitex/sign/debug/newSdkModeDebug.cer"
+  }
+}

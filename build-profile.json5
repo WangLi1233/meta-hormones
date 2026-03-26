@@ -2,36 +2,23 @@
   "app": {
     "signingConfigs": [
       {
-        "name": "default",
+        "name": "gitexDebug",
         "type": "HarmonyOS",
         "material": {
-          "storeFile": "./keeta_abroad_sign/newSdkModel.p12",
+          "storeFile": "./variants/gitex/sign/newSdkModel.p12",
           "storePassword": "0000001BE0649CEF4CBCD2D7EBD2913079C220CCB59F37670A23AF32B49322EB139A8CB785C3782305DAFB",
           "keyAlias": "DURIANBB",
           "keyPassword": "0000001B8F2D39266F326BD205B90652D1C13F0DA8D67DB8963F883C3656467959AE43742E9721C829E15E",
           "signAlg": "SHA256withECDSA",
-          "profile": "./keeta_abroad_sign/debug/newSdkModelDebugDebug.p7b",
-          "certpath": "./keeta_abroad_sign/debug/newSdkModeDebug.cer"
-        }
-      },
-      {
-        "name": "durianbbRelease",
-        "type": "HarmonyOS",
-        "material": {
-          "storeFile": "./keeta_abroad_sign/durianbb.p12",
-          "storePassword": "0000001B8C9FD017744F83F8226309A66BF08B9AB7E619E139C915F85FA0D1D186320D73D7D7744D34D37B",
-          "keyAlias": "DURIANBBRELEASE",
-          "keyPassword": "0000001BC91D702A8BF531B6245379C348F7BBD0E24340B68206883CB74CC0E91E566AFB40AE6C4AE8B57D",
-          "signAlg": "SHA256withECDSA",
-          "profile": "./keeta_abroad_sign/durianbbReleaseRelease.p7b",
-          "certpath": "./keeta_abroad_sign/durianbbRelease.cer"
+          "profile": "./variants/gitex/sign/debug/newSdkModelDebugDebug.p7b",
+          "certpath": "./variants/gitex/sign/debug/newSdkModeDebug.cer"
         }
       }
     ],
     "products": [
       {
         "name": "default",
-        "signingConfig": "default",
+        "signingConfig": "gitexDebug",
         "compatibleSdkVersion": "5.0.2(14)",
         "runtimeOS": "HarmonyOS",
         "buildOption": {
@@ -47,39 +34,13 @@
         },
         "resource": {
           "directories": [
-            "./AppScope/templateResources"
+            "./variants/gitex/appscope_resources"
           ]
         },
         "bundleName": "com.atomicservice.6917576733400044433",
         "bundleType": "atomicService",
         "versionCode": 1000100,
         "versionName": "1.0.1"
-      },
-      {
-        "name": "durianbb_abroad_test_release",
-        "signingConfig": "durianbbRelease",
-        "compatibleSdkVersion": "5.0.2(14)",
-        "runtimeOS": "HarmonyOS",
-        "buildOption": {
-          "strictMode": {
-            "caseSensitiveCheck": true,
-            "useNormalizedOHMUrl": true
-          },
-          "arkOptions": {
-            "buildProfileFields": {
-              "entrance": "page://TemplatePage"
-            }
-          }
-        },
-        "resource": {
-          "directories": [
-            "./AppScope/templateResources"
-          ]
-        },
-        "bundleName": "com.atomicservice.6917582502792795374",
-        "bundleType": "atomicService",
-        "versionCode": 1002001,
-        "versionName": "1.2.1"
       }
     ],
     "buildModeSet": [
@@ -97,10 +58,9 @@
       "srcPath": "./entry",
       "targets": [
         {
-          "name": "default",
+          "name": "target_gitex",
           "applyToProducts": [
-            "default",
-            "durianbb_abroad_test_release"
+            "default"
           ]
         }
       ]
@@ -112,8 +72,7 @@
         {
           "name": "default",
           "applyToProducts": [
-            "default",
-            "durianbb_abroad_test_release"
+            "default"
           ]
         }
       ]
@@ -125,8 +84,7 @@
         {
           "name": "default",
           "applyToProducts": [
-            "default",
-            "durianbb_abroad_test_release"
+            "default"
           ]
         }
       ]

@@ -19,7 +19,13 @@
   ],
   "targets": [
     {
-      "name": "default"
+      "name": "target_gitex",
+      "resource": {
+        "directories": [
+          "./src/main/resources",
+          "../variants/gitex/entry_resources"
+        ]
+      }
     },
     {
       "name": "ohosTest",

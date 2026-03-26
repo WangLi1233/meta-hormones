@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find D:/Project/XNHZ/AtomicService_ZenHotel/common/commonWeb/src -type f -name *.ets)",
+      "Bash(xargs wc:*)",
+      "Bash(find /d/Project/XNHZ/AtomicService_ZenHotel -name *.bat -type f)",
+      "Bash(find /d/Project/XNHZ/AtomicService_ZenHotel -name *.oh-package.json5 -type f)",
+      "Bash(find /d/Project/XNHZ/AtomicService_ZenHotel/Feature -type f -name *.json5)",
+      "Bash(git -C \"D:/Project/XNHZ/AtomicService_ZenHotel\" branch --list)",
+      "Bash(mkdir -p variants/gitex/sign/debug)",
+      "Bash(mkdir -p variants/gitex/entry_resources/rawfile)",
+      "Bash(mkdir -p variants/gitex/appscope_resources)",
+      "Bash(cd:*)",
+      "Bash(cp keeta_abroad_sign/newSdkModel.p12 keeta_abroad_sign/newSdkModel.csr variants/gitex/sign/)",
+      "Bash(cp keeta_abroad_sign/debug/newSdkModelDebugDebug.p7b keeta_abroad_sign/debug/newSdkModeDebug.cer variants/gitex/sign/debug/)",
+      "Bash(cp:*)"
+    ]
+  }
+}

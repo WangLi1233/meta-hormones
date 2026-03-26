@@ -34,7 +34,7 @@ export struct TemplatePage {
     AtomicSDK.onCreate(getContext() as common.UIAbilityContext, AtomicSDKConfig
       .create()
       .setEnableOpenInsideSameNav(true)
-      .setFrom("durianbb")
+      .setFrom(this.info.title?.toLowerCase() ?? "app")
       .setDebug(BuildProfile.DEBUG ?? false)
       .setOpenid(async () => {
         return UserUtil.getOpenId()
@@ -43,7 +43,7 @@ export struct TemplatePage {
       .setOnBackHomeClick(() => {
         // HMRouterMgr.pop()
         try {
-          this.helper?.getController()?.loadUrl("https://durianbbworld.com/zh")
+          this.helper?.getController()?.loadUrl(this.info.url)
         } catch (e) {
           LogUtil.e("setOnBackHomeClick", e)
         }
