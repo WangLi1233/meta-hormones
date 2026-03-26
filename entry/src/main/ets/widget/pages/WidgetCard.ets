@@ -4,8 +4,8 @@ struct WidgetCard {
   /*
    * The title.
    */
-  readonly TITLE: string = '榴莲宝宝';
-  readonly SUB_TITLE: string = '线上购买超简单';
+  readonly TITLE: string = 'Gitex';
+  readonly SUB_TITLE: string = 'Gitex';
   /*
    * The action type.
    */

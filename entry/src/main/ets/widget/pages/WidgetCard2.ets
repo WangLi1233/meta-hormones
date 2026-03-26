@@ -1,7 +1,7 @@
 @Entry
 @Component
 struct WidgetCard2 {
-  readonly TITLE: string = '榴莲宝宝';
+  readonly TITLE: string = 'Gitex';
   readonly ACTION_TYPE: string = 'router';
   readonly ABILITY_NAME: string = 'EntryAbility';
   readonly MESSAGE: string = 'add detail';
