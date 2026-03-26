@@ -1,7 +1,7 @@
 @Entry
 @Component
 struct WidgetCard2 {
-  readonly TITLE: string = 'Gitex';
+  readonly TITLE: Resource = $r('app.string.app_name');
   readonly ACTION_TYPE: string = 'router';
   readonly ABILITY_NAME: string = 'EntryAbility';
   readonly MESSAGE: string = 'add detail';

@@ -19,6 +19,15 @@
   ],
   "targets": [
     {
+      "name": "target_dodopizza",
+      "resource": {
+        "directories": [
+          "./src/main/resources",
+          "../variants/dodopizza/entry_resources"
+        ]
+      }
+    },
+    {
       "name": "target_gitex",
       "resource": {
         "directories": [

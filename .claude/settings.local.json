@@ -13,7 +13,11 @@
       "Bash(cd:*)",
       "Bash(cp keeta_abroad_sign/newSdkModel.p12 keeta_abroad_sign/newSdkModel.csr variants/gitex/sign/)",
       "Bash(cp keeta_abroad_sign/debug/newSdkModelDebugDebug.p7b keeta_abroad_sign/debug/newSdkModeDebug.cer variants/gitex/sign/debug/)",
-      "Bash(cp:*)"
+      "Bash(cp:*)",
+      "Read(//d/Project/XNHZ/AtomicPlatformScript/dist/GOVUK/**)",
+      "Read(//d/CP拓展资料汇总/dodopizza/**)",
+      "Bash(cp \"D:/CP拓展资料汇总/dodopizza/app_icon.png\" \"D:/Project/XNHZ/AtomicService_ZenHotel/variants/dodopizza/appscope_resources/base/media/app_icon.png\")",
+      "Bash(cp \"D:/CP拓展资料汇总/dodopizza/startIcon.png\" \"D:/Project/XNHZ/AtomicService_ZenHotel/variants/dodopizza/appscope_resources/base/media/startIcon.png\")"
     ]
   }
 }

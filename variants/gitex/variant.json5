@@ -5,13 +5,15 @@
   "versionCode": 1000100,
   "versionName": "1.0.1",
   "compatibleSdkVersion": "5.0.2(14)",
-  "signingConfig": {
-    "storeFile": "./variants/gitex/sign/newSdkModel.p12",
-    "storePassword": "0000001BE0649CEF4CBCD2D7EBD2913079C220CCB59F37670A23AF32B49322EB139A8CB785C3782305DAFB",
-    "keyAlias": "DURIANBB",
-    "keyPassword": "0000001B8F2D39266F326BD205B90652D1C13F0DA8D67DB8963F883C3656467959AE43742E9721C829E15E",
+  // release 签名配置（可选，仅上线构建时需要）
+  // 未配置时使用公共 debug 测试证书
+  "releaseSigningConfig": {
+    "storeFile": "./variants/gitex/sign/release/gitex.p12",
+    "storePassword": "",
+    "keyAlias": "",
+    "keyPassword": "",
     "signAlg": "SHA256withECDSA",
-    "debugProfile": "./variants/gitex/sign/debug/newSdkModelDebugDebug.p7b",
-    "debugCert": "./variants/gitex/sign/debug/newSdkModeDebug.cer"
+    "profile": "./variants/gitex/sign/release/gitexRelease.p7b",
+    "certpath": "./variants/gitex/sign/release/gitexRelease.cer"
   }
 }

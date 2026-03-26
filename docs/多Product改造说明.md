@@ -23,61 +23,80 @@
 
 利用 HarmonyOS 原生的 **多 Product + 资源目录覆盖（Resource Overlay）** 机制，将所有应用变体统一到一个分支管理。
 
-**核心原理**：
+### 核心原理
 
-1. 根 `build-profile.json5` 中定义多个 product，每个 product 有独立的 bundleName、版本、签名和 AppScope 资源目录
-2. `entry/build-profile.json5` 中为每个 product 定义独立的 target，指定不同的资源覆盖目录
+1. 根 `build-profile.json5` 定义多个 product，每个 product 有独立的 bundleName、版本和 AppScope 资源目录
+2. `entry/build-profile.json5` 为每个 product 定义独立的 target，指定资源覆盖目录
 3. 构建时资源覆盖机制自动将变体的 `templateJs.json` 替换默认资源
 4. 代码中 `FileUtil.getRawFileContentStrSync("templateJs.json")` **无需任何改动**
 
-**重要约束**（改造中发现）：
+### 签名策略
 
-- HarmonyOS 构建系统要求 products 中**必须存在**一个 `name` 为 `"default"` 的 product
-- `applyToProducts` 字段**只能**写在根 `build-profile.json5` 的 modules 部分，**不能**写在模块级 `entry/build-profile.json5` 中
-- 签名目录中的 `material/` 子目录（含密钥材料文件）必须和 `.p12` 文件在同一目录下，否则签名失败
+- **Debug（开发测试）**：所有变体**共用一套测试证书**（`keeta_abroad_sign/`），无需为每个应用单独配置
+- **Release（上线发布）**：每个变体配置独立的 release 证书，仅在需要发布时配置
+
+### 重要约束（开发中踩坑）
+
+| 约束 | 说明 |
+|------|------|
+| Product 必须有 `"default"` | HarmonyOS 构建系统强制要求，第一个变体自动命名为 `"default"` |
+| `applyToProducts` 位置 | **只能**写在根 `build-profile.json5` 的 modules 中，不能写在模块级配置中 |
+| 签名 `material/` 目录 | 必须和 `.p12` 文件在同一目录下，迁移签名时不能遗漏 |
 
 ---
 
-## 三、目录结构变更
+## 三、目录结构
 
-### 3.1 新增 `variants/` 目录
-
-每个应用变体拥有独立子目录，包含该应用的所有差异化文件：
+### 整体结构
 
 ```
-variants/
-  gitex/                                     # 变体名称
-    variant.json5                            # 变体元信息（bundleName、版本、签名等）
-    sign/                                    # 签名证书（完整目录）
-      newSdkModel.p12                        # 密钥库
-      newSdkModel.csr                        # 证书请求
-      material/                              # ⚠️ 密钥材料（必须包含）
-        ac/caf920a270e84afcb49ffaa3bacd7e84
-        ce/f9f88fd2da7843db944a99910da4dee9
-        fd/0/2bbce8fa464c4f82aa463180cd704ad0
-        fd/1/cf52a2a10df84b03bd50734639748ca3
-        fd/2/fd58d46d99324780949492507203c7df
-      debug/                                 # Debug 签名
-        newSdkModelDebugDebug.p7b
-        newSdkModeDebug.cer
-    entry_resources/                         # 覆盖 entry 模块资源
-      rawfile/
-        templateJs.json                      # 该应用的 Web 配置
-    appscope_resources/                      # 覆盖 AppScope 资源
-      base/
-        element/
-          string.json                        # app_name 等字符串
-        media/
-          app_icon.png                       # 应用图标
-          startIcon.png                      # 启动图标
+项目根目录/
+├── keeta_abroad_sign/                   # 📌 共享测试证书（所有变体 debug 通用）
+│   ├── newSdkModel.p12
+│   ├── material/                        # 密钥材料（必须存在）
+│   └── debug/
+│       ├── newSdkModelDebugDebug.p7b
+│       └── newSdkModeDebug.cer
+│
+├── variants/                            # 📌 各应用变体目录
+│   ├── gitex/
+│   │   ├── variant.json5                # 变体元信息
+│   │   ├── sign/                        # release 签名（可选，仅上线时需要）
+│   │   │   └── release/
+│   │   │       ├── gitex.p12
+│   │   │       ├── material/
+│   │   │       ├── gitexRelease.p7b
+│   │   │       └── gitexRelease.cer
+│   │   ├── entry_resources/             # entry 资源覆盖
+│   │   │   └── rawfile/
+│   │   │       └── templateJs.json      # Web 应用配置
+│   │   └── appscope_resources/          # AppScope 资源覆盖
+│   │       └── base/
+│   │           ├── element/
+│   │           │   └── string.json      # app_name 等
+│   │           └── media/
+│   │               ├── app_icon.png     # 应用图标
+│   │               └── startIcon.png    # 启动图
+│   ├── durianbb/                        # 另一个变体（结构相同）
+│   └── keeta/                           # ...
+│
+├── tools/
+│   └── generate_build_profile.ts        # 自动生成构建配置
+│
+├── build-profile.json5                  # 根构建配置（由脚本生成）
+└── entry/build-profile.json5            # entry 模块配置（由脚本生成）
 ```
 
-### 3.2 新增 `tools/` 目录
+### 每个变体只需提供
 
-```
-tools/
-  generate_build_profile.ts                  # 自动生成构建配置的脚本
-```
+| 文件 | 必须 | 说明 |
+|------|------|------|
+| `variant.json5` | 是 | bundleName、版本号等元信息 |
+| `entry_resources/rawfile/templateJs.json` | 是 | Web 应用配置 |
+| `appscope_resources/base/element/string.json` | 是 | app_name、widget 字符串 |
+| `appscope_resources/base/media/app_icon.png` | 是 | 应用图标 |
+| `appscope_resources/base/media/startIcon.png` | 是 | 启动图标 |
+| `sign/release/` | 否 | release 签名证书（仅上线时需要） |
 
 ---
 
@@ -86,14 +105,15 @@ tools/
 | 文件路径 | 操作 | 说明 |
 |---------|------|------|
 | `variants/gitex/variant.json5` | 新增 | Gitex 变体元信息 |
-| `variants/gitex/sign/` | 新增 | 从 `keeta_abroad_sign/` 迁移，含 material 目录 |
-| `variants/gitex/entry_resources/rawfile/templateJs.json` | 新增 | 从 `entry/src/main/resources/rawfile/` 迁移 |
-| `variants/gitex/appscope_resources/` | 新增 | 从 `AppScope/templateResources/` 迁移 |
+| `variants/gitex/entry_resources/rawfile/templateJs.json` | 新增 | 从 entry 迁移 |
+| `variants/gitex/appscope_resources/` | 新增 | 从 AppScope/templateResources 迁移 |
 | `tools/generate_build_profile.ts` | 新增 | 自动化配置生成脚本 |
-| `build-profile.json5` | 修改 | 重构为多 Product 架构 |
-| `entry/build-profile.json5` | 修改 | 新增 `target_gitex` 资源覆盖 |
-| `features/TemplateApp/src/main/ets/pages/TemplatePage.ets` | 修改 | 修复 2 处硬编码 |
-| `entry/src/main/resources/rawfile/templateJs.json` | 删除 | 已迁移至 variants |
+| `build-profile.json5` | 修改 | 重构为多 Product + 共享 debug 签名 |
+| `entry/build-profile.json5` | 修改 | 新增 target_gitex 资源覆盖 |
+| `TemplatePage.ets` | 修改 | 修复 2 处硬编码 |
+| `WidgetCard.ets` | 修改 | TITLE/SUB_TITLE 改为读资源字符串 |
+| `WidgetCard2.ets` | 修改 | TITLE 改为读资源字符串 |
+| `entry/.../rawfile/templateJs.json` | 删除 | 已迁移至 variants |
 
 ---
 
@@ -101,180 +121,137 @@ tools/
 
 ### 5.1 build-profile.json5（根目录）
 
-**改造前**：
+**签名配置**：从每个变体独立签名改为共享 debug 签名
 
 ```json5
-{
-  "app": {
-    "signingConfigs": [
-      { "name": "default", "material": { "storeFile": "./keeta_abroad_sign/newSdkModel.p12", ... } },
-      { "name": "durianbbRelease", "material": { "storeFile": "./keeta_abroad_sign/durianbb.p12", ... } }
-    ],
-    "products": [
-      { "name": "default", "bundleName": "com.atomicservice.6917576733400044433", ... },
-      { "name": "durianbb_abroad_test_release", "bundleName": "com.atomicservice.6917582502792795374", ... }
-    ]
-  },
-  "modules": [
-    { "name": "entry", "targets": [{ "name": "default", "applyToProducts": ["default", "durianbb_abroad_test_release"] }] },
-    ...
-  ]
-}
-```
-
-**改造后**：
-
-```json5
-{
-  "app": {
-    "signingConfigs": [
-      {
-        "name": "gitexDebug",
-        "type": "HarmonyOS",
-        "material": {
-          "storeFile": "./variants/gitex/sign/newSdkModel.p12",  // 路径指向 variants
-          ...
-        }
-      }
-    ],
-    "products": [
-      {
-        "name": "default",           // ⚠️ 必须为 "default"
-        "signingConfig": "gitexDebug",
-        "resource": { "directories": ["./variants/gitex/appscope_resources"] },
-        "bundleName": "com.atomicservice.6917576733400044433",
-        ...
-      }
-    ]
-  },
-  "modules": [
-    {
-      "name": "entry",
-      "targets": [{ "name": "target_gitex", "applyToProducts": ["default"] }]
-      //                                                         ↑ 对应 product name
-    },
-    {
-      "name": "dz_common",
-      "targets": [{ "name": "default", "applyToProducts": ["default"] }]
-    },
-    {
-      "name": "TemplateApp",
-      "targets": [{ "name": "default", "applyToProducts": ["default"] }]
+"signingConfigs": [
+  {
+    "name": "default",                              // 共享测试证书
+    "type": "HarmonyOS",
+    "material": {
+      "storeFile": "./keeta_abroad_sign/newSdkModel.p12",  // 公共路径
+      ...
     }
-  ]
-}
+  }
+  // release 签名按需添加（由生成脚本根据 variant.json5 自动生成）
+]
 ```
 
-**关键变更**：
-- 签名路径从 `keeta_abroad_sign/` 改为 `variants/gitex/sign/`
-- AppScope 资源目录从 `AppScope/templateResources` 改为 `variants/gitex/appscope_resources`
-- entry 模块使用独立 target `target_gitex`（用于绑定资源覆盖）
+**Product 配置**：所有变体统一使用 `"default"` 签名
+
+```json5
+"products": [
+  {
+    "name": "default",                               // 第一个变体 = default
+    "signingConfig": "default",                      // 使用共享测试证书
+    "resource": { "directories": ["./variants/gitex/appscope_resources"] },
+    "bundleName": "com.atomicservice.6917576733400044433",
+    ...
+  }
+]
+```
 
 ### 5.2 entry/build-profile.json5
 
-**改造前**：
+为每个变体定义 target 资源覆盖（**不含** `applyToProducts`，该字段在根配置中）：
 
 ```json5
-{
-  "targets": [
-    { "name": "default" },
-    { "name": "ohosTest" }
-  ]
-}
+"targets": [
+  {
+    "name": "target_gitex",
+    "resource": {
+      "directories": [
+        "./src/main/resources",                     // 基础资源
+        "../variants/gitex/entry_resources"          // 覆盖 templateJs.json
+      ]
+    }
+  }
+]
 ```
-
-**改造后**：
-
-```json5
-{
-  "targets": [
-    {
-      "name": "target_gitex",
-      "resource": {
-        "directories": [
-          "./src/main/resources",              // 基础资源
-          "../variants/gitex/entry_resources"   // 变体覆盖（templateJs.json）
-        ]
-      }
-    },
-    { "name": "ohosTest" }
-  ]
-}
-```
-
-> **注意**：模块级 build-profile.json5 中 **不能** 使用 `applyToProducts`，target 与 product 的绑定关系在根 `build-profile.json5` 的 modules 部分定义。
 
 ### 5.3 TemplatePage.ets
 
-修复 2 处硬编码值，使其从 `templateJs.json` 动态读取：
+修复硬编码，使其适配任意变体：
 
 ```typescript
-// -------- 修改前 --------
-.setFrom("durianbb")                                          // 第 37 行
-this.helper?.getController()?.loadUrl("https://durianbbworld.com/zh")  // 第 46 行
+// 修改前
+.setFrom("durianbb")
+this.helper?.getController()?.loadUrl("https://durianbbworld.com/zh")
 
-// -------- 修改后 --------
-.setFrom(this.info.title?.toLowerCase() ?? "app")             // 第 37 行
-this.helper?.getController()?.loadUrl(this.info.url)           // 第 46 行
+// 修改后（从 templateJs.json 动态读取）
+.setFrom(this.info.title?.toLowerCase() ?? "app")
+this.helper?.getController()?.loadUrl(this.info.url)
 ```
 
-`this.info` 来自 `templateJs.json` 的解析结果，每个变体有各自的 `title` 和 `url`，无需再为不同应用修改代码。
+### 5.4 WidgetCard.ets / WidgetCard2.ets
+
+卡片标题从硬编码改为读取资源字符串，自动跟随变体的 `app_name`：
+
+```typescript
+// 修改前
+readonly TITLE: string = 'Gitex';
+readonly SUB_TITLE: string = 'Gitex';
+
+// 修改后（自动读取各变体 string.json 中的 app_name）
+readonly TITLE: Resource = $r('app.string.app_name');
+readonly SUB_TITLE: Resource = $r('app.string.app_name');
+```
+
+卡片中的 `$r("app.media.app_icon")` 同理，会自动使用各变体 `appscope_resources/base/media/app_icon.png`。
 
 ---
 
 ## 六、variant.json5 字段说明
 
-每个变体目录下的 `variant.json5` 定义该应用的构建元信息，供自动化脚本读取：
-
 ```json5
 {
-  "name": "gitex",                             // 变体名称，用于目录和 target 命名
+  "name": "gitex",                             // 变体名称
   "bundleName": "com.atomicservice.xxx",       // 应用包名
   "bundleType": "atomicService",               // 包类型
-  "versionCode": 1000100,                      // 版本号（整数）
-  "versionName": "1.0.1",                      // 版本名（字符串）
-  "compatibleSdkVersion": "5.0.2(14)",         // 最低兼容 SDK 版本
-  "signingConfig": {
-    "storeFile": "./variants/gitex/sign/xxx.p12",         // 密钥库文件路径
-    "storePassword": "...",                                // 密钥库密码（加密后的十六进制）
-    "keyAlias": "DURIANBB",                                // 密钥别名
-    "keyPassword": "...",                                  // 密钥密码（加密后的十六进制）
-    "signAlg": "SHA256withECDSA",                          // 签名算法
-    "debugProfile": "./variants/gitex/sign/debug/xxx.p7b", // Debug 描述文件
-    "debugCert": "./variants/gitex/sign/debug/xxx.cer",    // Debug 证书
-    "releaseProfile": "...",                               // Release 描述文件（可选）
-    "releaseCert": "..."                                   // Release 证书（可选）
+  "versionCode": 1000100,                      // 版本号
+  "versionName": "1.0.1",                      // 版本名
+  "compatibleSdkVersion": "5.0.2(14)",         // 最低兼容 SDK
+
+  // release 签名（可选 —— 仅上线构建时需要，开发阶段不配置）
+  "releaseSigningConfig": {
+    "storeFile": "./variants/gitex/sign/release/gitex.p12",
+    "storePassword": "...",
+    "keyAlias": "...",
+    "keyPassword": "...",
+    "signAlg": "SHA256withECDSA",
+    "profile": "./variants/gitex/sign/release/gitexRelease.p7b",
+    "certpath": "./variants/gitex/sign/release/gitexRelease.cer"
   }
 }
 ```
+
+**开发阶段**：不需要配置 `releaseSigningConfig`，所有变体使用共享测试证书即可调试。
+**上线阶段**：填写 `releaseSigningConfig`，在 DevEco Studio 中将签名切换为对应的 release 配置。
 
 ---
 
 ## 七、自动化脚本
 
-### 7.1 功能说明
+### 功能
 
 `tools/generate_build_profile.ts` 扫描 `variants/*/variant.json5`，自动生成：
-- 根 `build-profile.json5`（所有 product、签名配置、模块映射）
-- `entry/build-profile.json5`（所有 target 和资源覆盖目录）
+- 根 `build-profile.json5`（含共享 debug 签名 + 各变体 release 签名 + 所有 product + 模块映射）
+- `entry/build-profile.json5`（含所有 target 和资源覆盖目录）
 
-**自动处理**：
-- 第一个变体的 product 名自动设为 `"default"`（HarmonyOS 强制要求）
-- 后续变体使用自身 `name` 作为 product 名称
-
-### 7.2 运行方式
+### 运行
 
 ```bash
 npx ts-node tools/generate_build_profile.ts
 ```
 
-### 7.3 输出示例
+### 输出示例
 
 ```
 === 多 Product 构建配置生成器 ===
 
 项目根目录: D:\Project\XNHZ\AtomicService_ZenHotel
 扫描目录: D:\Project\XNHZ\AtomicService_ZenHotel\variants
+共享 Debug 签名: ./keeta_abroad_sign/newSdkModel.p12
 
   发现变体: gitex (com.atomicservice.6917576733400044433)
 
@@ -285,27 +262,40 @@ npx ts-node tools/generate_build_profile.ts
 
 === 完成！共生成 1 个 product 配置 ===
 
+签名策略:
+  Debug (所有变体): ./keeta_abroad_sign/newSdkModel.p12
+
 构建命令示例:
   注意: 第一个变体 (gitex) 的 product 名称为 "default"
-  hvigorw assembleHap -p product=default -p buildMode=release  # gitex
+
+  # gitex (debug)
+  hvigorw assembleHap -p product=default -p buildMode=debug
 ```
 
 ---
 
 ## 八、构建方式
 
-### DevEco Studio
+### Debug 构建（开发测试）
 
-项目 Sync 后，在 Product 下拉列表中选择对应的 product 即可构建。
-
-### 命令行
+所有变体共用测试证书，直接切换 Product 即可：
 
 ```bash
-# 构建 gitex（第一个变体 = default）
-hvigorw assembleHap -p product=default -p buildMode=release
+# DevEco Studio: Product 下拉选择对应变体 → Run
+# 命令行:
+hvigorw assembleHap -p product=default -p buildMode=debug
+```
 
-# 未来新增的其他变体使用自身名称
-hvigorw assembleHap -p product=durianbb -p buildMode=release
+### Release 构建（上线发布）
+
+1. 确保 `variant.json5` 中已配置 `releaseSigningConfig`
+2. 运行生成脚本重新生成配置
+3. 在 DevEco Studio 中将签名切换为 `xxxRelease`
+4. 构建 release 包
+
+```bash
+npx ts-node tools/generate_build_profile.ts
+hvigorw assembleHap -p product=default -p buildMode=release
 ```
 
 ---
@@ -316,74 +306,43 @@ hvigorw assembleHap -p product=durianbb -p buildMode=release
 |------|----------------|---------------------|
 | 新增应用 | 创建分支 → 改模板 → 改签名 → 改配置 | 添加 variants 目录 → 运行脚本 |
 | 公共代码更新 | 逐分支 merge/rebase | 改一次，所有应用生效 |
-| 签名管理 | 散落在不同分支 | 统一在 `variants/<app>/sign/` |
-| 模板管理 | 同一文件不同分支不同内容 | 各自独立目录，互不干扰 |
+| 签名管理 | 每个分支各自配置 | debug 共享，release 按需配置 |
+| 模板管理 | 同一文件不同分支 | 各自独立目录 |
+| 图标/卡片 | 每个分支各自替换 | 资源覆盖自动切换 |
 | 构建方式 | 切换分支 → 构建 | 切换 Product → 构建 |
-| CI/CD | 需要 checkout 不同分支 | 一条命令指定 `-p product=xxx` |
+| CI/CD | checkout 不同分支 | `-p product=xxx` |
 
 ---
 
-## 十、注意事项与踩坑记录
+## 十、注意事项
 
-### 10.1 Product 命名
+1. **Product 命名**：HarmonyOS 强制要求有 `"default"` product。生成脚本自动将第一个变体（按目录名字母排序）设为 `"default"`。
 
-HarmonyOS 构建系统**强制要求**必须存在一个名为 `"default"` 的 product，否则报错：
+2. **applyToProducts 位置**：只能在根 `build-profile.json5` → `modules` → `targets` 中使用。写在模块级 `entry/build-profile.json5` 会导致 Schema 校验失败。
 
-> Unable to find the default product. Add one to the build-profile.json5 file.
+3. **签名 material 目录**：`.p12` 文件依赖同目录下的 `material/` 子目录。迁移签名时必须完整复制。
 
-生成脚本已自动将第一个变体设为 `"default"`。
+4. **卡片自动适配**：`WidgetCard.ets` 中的标题和图标已改为读取资源引用（`$r('app.string.app_name')`、`$r("app.media.app_icon")`），会自动使用各变体的资源。如需不同的卡片背景图，在变体的 `entry_resources/base/media/` 或 `appscope_resources/base/media/` 中放入同名图片即可。
 
-### 10.2 applyToProducts 位置
-
-`applyToProducts` **只能**出现在根 `build-profile.json5` → `modules` → `targets` 中。
-写在模块级 `entry/build-profile.json5` 会报 Schema 校验错误：
-
-> ERROR: 00303038 Configuration Error - Schema validate failed
-
-### 10.3 签名 material 目录
-
-`.p12` 密钥库文件依赖同目录下的 `material/` 子目录（含密钥材料碎片文件）。
-迁移签名文件时**必须完整复制** `material/` 目录，否则签名阶段报错：
-
-> ENOENT: no such file or directory, stat '...variants/gitex/sign/material'
-
-### 10.4 rawfile overlay
-
-如果资源覆盖机制对 rawfile 不生效，备选方案是在 `entry/hvigorfile.ts` 中添加构建前钩子，根据 productName 复制对应的 templateJs.json。
-
-### 10.5 旧分支迁移
-
-其他应用分支可逐步迁移：提取各分支的 templateJs.json、签名文件（含 material）和 AppScope 资源到对应的 `variants/<app>/` 目录。
-
-### 10.6 旧目录清理
-
-`AppScope/templateResources/`、`AppScope/keeta/`、`keeta_abroad_sign/`、`durianbb_sign/`、`sign/` 等旧目录在所有应用迁移完成后可统一清理。
+5. **rawfile overlay 备选**：如果资源覆盖对 rawfile 不生效，可在 `entry/hvigorfile.ts` 中添加构建钩子复制文件。
 
 ---
 
 ## 附录：新增应用操作指南
 
-以新增 `visitdubai` 应用为例：
+以新增 `visitdubai` 为例：
 
-### 步骤 1：创建变体目录
+### 步骤 1：创建目录
 
 ```bash
-mkdir -p variants/visitdubai/{sign/debug,entry_resources/rawfile,appscope_resources/base/{element,media}}
+mkdir -p variants/visitdubai/{sign/release,entry_resources/rawfile,appscope_resources/base/{element,media}}
 ```
 
-### 步骤 2：准备差异化文件
+### 步骤 2：准备文件
 
-| 文件 | 来源 | 说明 |
-|------|------|------|
-| `entry_resources/rawfile/templateJs.json` | 业务方 | Web 应用配置 |
-| `appscope_resources/base/element/string.json` | 手动创建 | app_name 等字符串 |
-| `appscope_resources/base/media/app_icon.png` | 设计 | 应用图标 |
-| `appscope_resources/base/media/startIcon.png` | 设计 | 启动图标 |
-| `sign/*.p12` + `sign/material/` | 证书管理 | 密钥库 + 密钥材料 |
-| `sign/debug/*.p7b, *.cer` | 证书管理 | Debug 签名 |
-| `sign/release/*.p7b, *.cer`（可选） | 证书管理 | Release 签名 |
+**templateJs.json** — 放入 `variants/visitdubai/entry_resources/rawfile/`
 
-**string.json 模板**：
+**string.json** — 放入 `variants/visitdubai/appscope_resources/base/element/`：
 
 ```json
 {
@@ -397,33 +356,38 @@ mkdir -p variants/visitdubai/{sign/debug,entry_resources/rawfile,appscope_resour
 }
 ```
 
-### 步骤 3：创建 variant.json5
+**图标** — 放入 `variants/visitdubai/appscope_resources/base/media/`：
+- `app_icon.png`（应用图标）
+- `startIcon.png`（启动图标）
 
-复制 `variants/gitex/variant.json5`，修改以下字段：
+### 步骤 3：创建 variant.json5
 
 ```json5
 {
-  "name": "visitdubai",                              // 变体名称
-  "bundleName": "com.atomicservice.xxxxxxxxxxxx",    // 新的包名
-  "versionCode": 1000000,                            // 版本号
-  "versionName": "1.0.0",                            // 版本名
-  "signingConfig": {
-    "storeFile": "./variants/visitdubai/sign/xxx.p12",  // 新的密钥库路径
-    // ... 其他签名字段
-  }
+  "name": "visitdubai",
+  "bundleName": "com.atomicservice.xxxxxxxxxxxx",
+  "bundleType": "atomicService",
+  "versionCode": 1000000,
+  "versionName": "1.0.0",
+  "compatibleSdkVersion": "5.0.2(14)"
+  // 开发阶段无需配置 releaseSigningConfig
 }
 ```
 
-### 步骤 4：生成构建配置
+### 步骤 4：生成配置
 
 ```bash
 npx ts-node tools/generate_build_profile.ts
 ```
 
-### 步骤 5：Sync & 构建
+### 步骤 5：构建
 
 ```bash
-# DevEco Studio: Sync 项目后在 Product 下拉选择 visitdubai
+# DevEco Studio: Sync → Product 下拉选择 visitdubai → Run
 # 命令行:
-hvigorw assembleHap -p product=visitdubai -p buildMode=release
+hvigorw assembleHap -p product=visitdubai -p buildMode=debug
 ```
+
+### 步骤 6（上线时）：配置 release 签名
+
+在 `variant.json5` 中添加 `releaseSigningConfig`，放入 release 证书到 `sign/release/`，重新运行生成脚本。

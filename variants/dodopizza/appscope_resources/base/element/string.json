@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Gitex"
+    },
+    {
+      "name": "widget_desc",
+      "value": "Gitex"
+    },
+    {
+      "name": "widget_display_name",
+      "value": "Gitex"
+    },
+    {
+      "name": "CAMERA",
+      "value": "获取相机权限，用于应用内服务使用"
+    },
+    {
+      "name": "MICROPHONE",
+      "value": "获取麦克风权限，用于应用内服务使用"
+    }
+  ]
+}

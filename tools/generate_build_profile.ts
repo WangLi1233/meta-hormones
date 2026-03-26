@@ -7,6 +7,10 @@
  *   node tools/generate_build_profile.js  (编译后)
  *
  * 扫描 variants/*/variant.json5，为每个变体生成对应的 product 和 target 配置。
+ *
+ * 签名策略：
+ *   - Debug: 所有变体共用一套测试证书（配置在 shared_debug_sign/ 目录）
+ *   - Release: 每个变体可配置独立的 release 证书（在 variant.json5 的 releaseSigningConfig 中）
  */
 
 import * as fs from 'fs';
@@ -14,16 +18,14 @@ import * as path from 'path';
 
 // ============ 类型定义 ============
 
-interface SigningConfig {
+interface ReleaseSigningConfig {
   storeFile: string;
   storePassword: string;
   keyAlias: string;
   keyPassword: string;
   signAlg: string;
-  debugProfile: string;
-  debugCert: string;
-  releaseProfile?: string;
-  releaseCert?: string;
+  profile: string;
+  certpath: string;
 }
 
 interface VariantConfig {
@@ -33,19 +35,28 @@ interface VariantConfig {
   versionCode: number;
   versionName: string;
   compatibleSdkVersion: string;
-  signingConfig: SigningConfig;
-  entrance?: string; // 默认 "page://TemplatePage"
+  releaseSigningConfig?: ReleaseSigningConfig;
+  entrance?: string;
+}
+
+interface SharedDebugSign {
+  storeFile: string;
+  storePassword: string;
+  keyAlias: string;
+  keyPassword: string;
+  signAlg: string;
+  profile: string;
+  certpath: string;
 }
 
 // ============ 工具函数 ============
 
 function readJson5(filePath: string): any {
   const content = fs.readFileSync(filePath, 'utf-8');
-  // 简单的 JSON5 解析：去除注释和尾逗号
   const cleaned = content
-    .replace(/\/\/.*$/gm, '')           // 去除单行注释
-    .replace(/\/\*[\s\S]*?\*\//g, '')   // 去除多行注释
-    .replace(/,\s*([}\]])/g, '$1');     // 去除尾逗号
+    .replace(/\/\/.*$/gm, '')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/,\s*([}\]])/g, '$1');
   return JSON.parse(cleaned);
 }
 
@@ -53,6 +64,18 @@ function writeJson5(filePath: string, content: string): void {
   fs.writeFileSync(filePath, content, 'utf-8');
   console.log(`  -> 已生成: ${filePath}`);
 }
+
+// ============ 共享 Debug 签名配置 ============
+
+const SHARED_DEBUG_SIGN: SharedDebugSign = {
+  storeFile: "./keeta_abroad_sign/newSdkModel.p12",
+  storePassword: "0000001BE0649CEF4CBCD2D7EBD2913079C220CCB59F37670A23AF32B49322EB139A8CB785C3782305DAFB",
+  keyAlias: "DURIANBB",
+  keyPassword: "0000001B8F2D39266F326BD205B90652D1C13F0DA8D67DB8963F883C3656467959AE43742E9721C829E15E",
+  signAlg: "SHA256withECDSA",
+  profile: "./keeta_abroad_sign/debug/newSdkModelDebugDebug.p7b",
+  certpath: "./keeta_abroad_sign/debug/newSdkModeDebug.cer"
+};
 
 // ============ 扫描 variants ============
 
@@ -78,47 +101,43 @@ function scanVariants(variantsDir: string): VariantConfig[] {
 
     const config = readJson5(variantFile) as VariantConfig;
 
-    // 验证必要字段
-    if (!config.name || !config.bundleName || !config.signingConfig) {
-      console.warn(`  跳过: ${dir}/ (variant.json5 缺少必要字段: name, bundleName, signingConfig)`);
+    if (!config.name || !config.bundleName) {
+      console.warn(`  跳过: ${dir}/ (variant.json5 缺少必要字段: name, bundleName)`);
       continue;
     }
 
-    // 验证资源目录存在
-    const entryResDir = path.join(variantsDir, dir, 'entry_resources', 'rawfile', 'templateJs.json');
-    if (!fs.existsSync(entryResDir)) {
+    const entryResFile = path.join(variantsDir, dir, 'entry_resources', 'rawfile', 'templateJs.json');
+    if (!fs.existsSync(entryResFile)) {
       console.warn(`  警告: ${dir}/ 缺少 entry_resources/rawfile/templateJs.json`);
     }
 
+    const hasRelease = !!(config.releaseSigningConfig?.storeFile);
     variants.push(config);
-    console.log(`  发现变体: ${config.name} (${config.bundleName})`);
+    console.log(`  发现变体: ${config.name} (${config.bundleName})${hasRelease ? ' [含 release 签名]' : ''}`);
   }
 
   return variants;
 }
 
-// ============ 辅助：获取 product 名称 ============
-// 第一个变体作为 "default" product（HarmonyOS 要求必须有 default）
-// 其余变体使用自身 name 作为 product 名称
+// ============ 辅助函数 ============
 
-function getProductName(variant: VariantConfig, index: number): string {
+// 第一个变体作为 "default" product（HarmonyOS 强制要求）
+function getProductName(index: number, variant: VariantConfig): string {
   return index === 0 ? 'default' : variant.name;
 }
 
 // ============ 生成根 build-profile.json5 ============
 
 function generateRootBuildProfile(variants: VariantConfig[]): string {
-  const allProductNames = variants.map((v, i) => getProductName(v, i));
+  const allProductNames = variants.map((v, i) => getProductName(i, v));
+  const sign = SHARED_DEBUG_SIGN;
 
-  // 生成签名配置
-  const signingConfigs = variants.flatMap((v, i) => {
-    const configs: string[] = [];
-    const sign = v.signingConfig;
-    const productName = getProductName(v, i);
+  // 签名配置：1 个共享 debug + 每个有 release 配置的变体各 1 个
+  const signingConfigs: string[] = [];
 
-    // Debug 签名
-    configs.push(`      {
-        "name": "${productName}Debug",
+  // 共享 debug 签名
+  signingConfigs.push(`      {
+        "name": "default",
         "type": "HarmonyOS",
         "material": {
           "storeFile": "${sign.storeFile}",
@@ -126,38 +145,39 @@ function generateRootBuildProfile(variants: VariantConfig[]): string {
           "keyAlias": "${sign.keyAlias}",
           "keyPassword": "${sign.keyPassword}",
           "signAlg": "${sign.signAlg}",
-          "profile": "${sign.debugProfile}",
-          "certpath": "${sign.debugCert}"
+          "profile": "${sign.profile}",
+          "certpath": "${sign.certpath}"
         }
       }`);
 
-    // Release 签名（如果有）
-    if (sign.releaseProfile && sign.releaseCert) {
-      configs.push(`      {
+  // 各变体的 release 签名（如果有）
+  variants.forEach((v, i) => {
+    const rs = v.releaseSigningConfig;
+    if (rs?.storeFile) {
+      const productName = getProductName(i, v);
+      signingConfigs.push(`      {
         "name": "${productName}Release",
         "type": "HarmonyOS",
         "material": {
-          "storeFile": "${sign.storeFile}",
-          "storePassword": "${sign.storePassword}",
-          "keyAlias": "${sign.keyAlias}",
-          "keyPassword": "${sign.keyPassword}",
-          "signAlg": "${sign.signAlg}",
-          "profile": "${sign.releaseProfile}",
-          "certpath": "${sign.releaseCert}"
+          "storeFile": "${rs.storeFile}",
+          "storePassword": "${rs.storePassword}",
+          "keyAlias": "${rs.keyAlias}",
+          "keyPassword": "${rs.keyPassword}",
+          "signAlg": "${rs.signAlg}",
+          "profile": "${rs.profile}",
+          "certpath": "${rs.certpath}"
         }
       }`);
     }
-
-    return configs;
   });
 
-  // 生成 products
+  // 生成 products（全部使用共享 debug 签名）
   const products = variants.map((v, i) => {
     const entrance = v.entrance ?? "page://TemplatePage";
-    const productName = getProductName(v, i);
+    const productName = getProductName(i, v);
     return `      {
         "name": "${productName}",
-        "signingConfig": "${productName}Debug",
+        "signingConfig": "default",
         "compatibleSdkVersion": "${v.compatibleSdkVersion}",
         "runtimeOS": "HarmonyOS",
         "buildOption": {
@@ -183,9 +203,9 @@ function generateRootBuildProfile(variants: VariantConfig[]): string {
       }`;
   });
 
-  // 生成 entry module targets（每个 product 一个 target）
+  // entry module targets
   const entryTargets = variants.map((v, i) => {
-    const productName = getProductName(v, i);
+    const productName = getProductName(i, v);
     return `        {
           "name": "target_${v.name}",
           "applyToProducts": [
@@ -194,7 +214,6 @@ function generateRootBuildProfile(variants: VariantConfig[]): string {
         }`;
   });
 
-  // dz_common 和 TemplateApp 共用 default target
   const allProductsJson = allProductNames.map(n => `            "${n}"`).join(',\n');
 
   return `{
@@ -303,9 +322,9 @@ function main(): void {
 
   console.log('=== 多 Product 构建配置生成器 ===\n');
   console.log(`项目根目录: ${projectRoot}`);
-  console.log(`扫描目录: ${variantsDir}\n`);
+  console.log(`扫描目录: ${variantsDir}`);
+  console.log(`共享 Debug 签名: ${SHARED_DEBUG_SIGN.storeFile}\n`);
 
-  // 扫描所有变体
   const variants = scanVariants(variantsDir);
 
   if (variants.length === 0) {
@@ -315,20 +334,32 @@ function main(): void {
 
   console.log(`\n共发现 ${variants.length} 个变体，开始生成配置...\n`);
 
-  // 生成根 build-profile.json5
   const rootProfile = generateRootBuildProfile(variants);
   writeJson5(path.join(projectRoot, 'build-profile.json5'), rootProfile);
 
-  // 生成 entry/build-profile.json5
   const entryProfile = generateEntryBuildProfile(variants);
   writeJson5(path.join(projectRoot, 'entry', 'build-profile.json5'), entryProfile);
 
   console.log(`\n=== 完成！共生成 ${variants.length} 个 product 配置 ===`);
-  console.log('\n构建命令示例:');
-  console.log(`  注意: 第一个变体 (${variants[0].name}) 的 product 名称为 "default"`);
+  console.log('\n签名策略:');
+  console.log(`  Debug (所有变体): ${SHARED_DEBUG_SIGN.storeFile}`);
   variants.forEach((v, i) => {
-    const productName = getProductName(v, i);
-    console.log(`  hvigorw assembleHap -p product=${productName} -p buildMode=release  # ${v.name}`);
+    if (v.releaseSigningConfig?.storeFile) {
+      console.log(`  Release (${v.name}): ${v.releaseSigningConfig.storeFile}`);
+    }
+  });
+
+  console.log('\n构建命令示例:');
+  console.log(`  注意: 第一个变体 (${variants[0].name}) 的 product 名称为 "default"\n`);
+  variants.forEach((v, i) => {
+    const productName = getProductName(i, v);
+    console.log(`  # ${v.name} (debug)`);
+    console.log(`  hvigorw assembleHap -p product=${productName} -p buildMode=debug`);
+    if (v.releaseSigningConfig?.storeFile) {
+      console.log(`  # ${v.name} (release) - 需先在 DevEco 中切换签名为 ${productName}Release`);
+      console.log(`  hvigorw assembleHap -p product=${productName} -p buildMode=release`);
+    }
+    console.log('');
   });
 }
 

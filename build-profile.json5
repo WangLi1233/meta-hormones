@@ -2,23 +2,49 @@
   "app": {
     "signingConfigs": [
       {
-        "name": "gitexDebug",
+        "name": "default",
         "type": "HarmonyOS",
         "material": {
-          "storeFile": "./variants/gitex/sign/newSdkModel.p12",
+          "storeFile": "./keeta_abroad_sign/newSdkModel.p12",
           "storePassword": "0000001BE0649CEF4CBCD2D7EBD2913079C220CCB59F37670A23AF32B49322EB139A8CB785C3782305DAFB",
           "keyAlias": "DURIANBB",
           "keyPassword": "0000001B8F2D39266F326BD205B90652D1C13F0DA8D67DB8963F883C3656467959AE43742E9721C829E15E",
           "signAlg": "SHA256withECDSA",
-          "profile": "./variants/gitex/sign/debug/newSdkModelDebugDebug.p7b",
-          "certpath": "./variants/gitex/sign/debug/newSdkModeDebug.cer"
+          "profile": "./keeta_abroad_sign/debug/newSdkModelDebugDebug.p7b",
+          "certpath": "./keeta_abroad_sign/debug/newSdkModeDebug.cer"
         }
       }
     ],
     "products": [
       {
         "name": "default",
-        "signingConfig": "gitexDebug",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.2(14)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          },
+          "arkOptions": {
+            "buildProfileFields": {
+              "entrance": "page://TemplatePage"
+            }
+          }
+        },
+        "resource": {
+          "directories": [
+            "./variants/dodopizza/appscope_resources"
+          ]
+        },
+        "bundleName": "com.atomicservice.6917576733400044433",
+        "bundleType": "atomicService",
+        "versionCode": 1000100,
+        "versionName": "1.0.1"
+      },
+      {
+        "name": "gitex",
+        "signingConfig": "default",
         "compatibleSdkVersion": "5.0.2(14)",
         "runtimeOS": "HarmonyOS",
         "buildOption": {
@@ -58,9 +84,15 @@
       "srcPath": "./entry",
       "targets": [
         {
-          "name": "target_gitex",
+          "name": "target_dodopizza",
           "applyToProducts": [
             "default"
+          ]
+        },
+        {
+          "name": "target_gitex",
+          "applyToProducts": [
+            "gitex"
           ]
         }
       ]
@@ -72,7 +104,8 @@
         {
           "name": "default",
           "applyToProducts": [
-            "default"
+            "default",
+            "gitex"
           ]
         }
       ]
@@ -84,7 +117,8 @@
         {
           "name": "default",
           "applyToProducts": [
-            "default"
+            "default",
+            "gitex"
           ]
         }
       ]

@@ -4,8 +4,8 @@ struct WidgetCard {
   /*
    * The title.
    */
-  readonly TITLE: string = 'Gitex';
-  readonly SUB_TITLE: string = 'Gitex';
+  readonly TITLE: Resource = $r('app.string.app_name');
+  readonly SUB_TITLE: Resource = $r('app.string.app_name');
   /*
    * The action type.
    */
